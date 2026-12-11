@@ -362,12 +362,6 @@
         "iconUrl": ""
       },
       {
-        "portalName": "SharePoint URL decoder and link cleaner",
-        "primaryURL": "https://ksj.lv/en/sharepoint-tools/clean-sharepoint-link/",
-        "note": "Free, runs in your browser",
-        "iconUrl": ""
-      },
-      {
         "portalName": "sub2tenant - Find the tenant for an Azure subscription ID",
         "primaryURL": "https://sub2tenant.com/",
         "iconUrl": ""
