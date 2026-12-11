@@ -138,6 +138,12 @@
         "iconUrl": ""
       },
       {
+        "portalName": "fivenumber tools",
+        "primaryURL": "https://tools.fivenumber.com/",
+        "note": "Free browser tools for Microsoft 365 and SharePoint admins",
+        "iconUrl": ""
+      },
+      {
         "portalName": "Generate autounattend.xml files for Windows 10/11",
         "primaryURL": "https://schneegans.de/windows/unattend-generator/",
         "iconUrl": ""
