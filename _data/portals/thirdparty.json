@@ -292,6 +292,18 @@
         "iconUrl": ""
       },
       {
+        "portalName": "MicrosoftRadar",
+        "primaryURL": "https://microsoftradar.com/",
+        "note": "Independent Microsoft service status",
+        "secondaryURLs": [
+          {
+            "icon": "All services",
+            "url": "https://microsoftradar.com/status/"
+          }
+        ],
+        "iconUrl": ""
+      },
+      {
         "portalName": "Microsoft365DSC",
         "primaryURL": "https://microsoft365dsc.com/",
         "iconUrl": ""
