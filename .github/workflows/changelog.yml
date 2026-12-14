@@ -1,0 +1,59 @@
+name: Update Changelog
+
+# After portal JSON changes land on master, record what was added, removed or
+# given a new URL in _data/changelog.json (shown on /changelog/ and in the header).
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - '_data/portals/*.json'
+
+permissions:
+  contents: write   # commit _data/changelog.json
+  pages: write      # request a Pages build afterwards
+
+concurrency:
+  group: changelog
+  cancel-in-progress: false
+
+jobs:
+  update-changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master   # latest master, so an earlier run's changelog commit is included
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Update changelog
+        run: python .github/scripts/update_changelog.py "${{ github.event.before }}" "${{ github.sha }}"
+
+      - name: Commit changelog
+        id: commit
+        run: |
+          if git diff --quiet -- _data/changelog.json; then
+            echo "No portal changes to record."
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _data/changelog.json
+          git commit -m "Update changelog"
+          # Another push may have landed while this ran
+          git pull --rebase origin master
+          git push origin HEAD:master
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+
+      # Pushes made with GITHUB_TOKEN don't trigger a GitHub Pages build on their own:
+      # https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+      - name: Rebuild GitHub Pages
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds"

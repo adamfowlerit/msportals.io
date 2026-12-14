@@ -147,6 +147,28 @@
   font-size: 0.9em;
 }
 
+.portal-counter-row {
+  flex-wrap: wrap;
+}
+
+a.portal-whatsnew {
+  text-decoration: none;
+}
+
+a.portal-whatsnew:hover {
+  background: rgba(181, 232, 83, 0.18);
+}
+
+.changelog-day ul {
+  margin-top: 0;
+}
+
+.changelog-where {
+  opacity: 0.65;
+  font-size: 0.85em;
+  word-break: break-all;
+}
+
 @media (prefers-color-scheme: light) {
   body {
     color: #111;
