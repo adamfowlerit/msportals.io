@@ -51,6 +51,18 @@
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
+        "portalName": "Agent 365 Business Analytics",
+        "primaryURL": "https://a365analytics.cloud.microsoft",
+        "secondaryURLs": [
+          {
+            "icon": "aka.ms",
+            "url": "https://aka.ms/a365analytics"
+          }
+        ],
+        "note": "Frontier preview",
+        "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
+      },
+      {
         "portalName": "Azure AI Content Safety Studio",
         "primaryURL": "https://contentsafety.cognitive.azure.com/",
         "iconUrl": "https://getyako.com/ms/logos/azure/azure.png"
