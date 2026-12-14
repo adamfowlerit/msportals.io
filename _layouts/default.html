@@ -52,6 +52,11 @@
                 <span class="portal-count-divider">•</span>
                 <span class="portal-count">{{ section_count }} in {{ page.portal_label }}</span>
               {% endif %}
+              {% assign latest = site.data.changelog | first %}
+              {% if latest %}
+                <span class="portal-count-divider">•</span>
+                <a class="portal-count portal-whatsnew" href="{{ '/changelog/' | relative_url }}">What's new: last change {{ latest.date | date: "%-d %b %Y" }}{% if latest.added.size > 0 %} ({{ latest.added.size }} added){% endif %}</a>
+              {% endif %}
             </div>
 
             <button type="button" class="menu-toggle btn" aria-expanded="false" aria-controls="downloads">☰ Menu</button>
