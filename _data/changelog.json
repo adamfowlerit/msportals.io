@@ -1,5 +1,32 @@
 [
   {
+    "date": "2026-12-16",
+    "added": [],
+    "removed": [
+      {
+        "name": "Microsoft Garage",
+        "url": "https://www.microsoft.com/garage/",
+        "section": "Consumer",
+        "group": "Consumer - Other"
+      },
+      {
+        "name": "Administrator Expert (MS-102)",
+        "url": "https://learn.microsoft.com/credentials/certifications/m365-administrator-expert",
+        "section": "Training",
+        "group": "Microsoft Certified: AI Business Solutions"
+      }
+    ],
+    "updated": [
+      {
+        "name": "Purview trials hub",
+        "url": "https://purview.microsoft.com/home/trials?sku=ComplianceE5&ref=DocsRef",
+        "section": "Admin",
+        "group": "Admin - Microsoft Trials",
+        "oldUrl": "https://compliance.microsoft.com/trialHorizontalHub?sku=ComplianceE5&ref=DocsRef"
+      }
+    ]
+  },
+  {
     "date": "2026-12-11",
     "added": [
       {
