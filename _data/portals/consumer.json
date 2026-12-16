@@ -319,11 +319,6 @@
         "portalName": "Microsoft Services Agreement",
         "primaryURL": "https://www.microsoft.com/servicesagreement",
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
-      },
-      {
-        "portalName": "Microsoft Garage",
-        "primaryURL": "https://www.microsoft.com/garage/",
-        "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       }
     ]
   }
