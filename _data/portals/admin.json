@@ -385,7 +385,7 @@
       {
         "portalName": "Microsoft Purview",
         "primaryURL": "https://web.purview.azure.com/",
-        "note": "Azure and Fabric Governance",
+        "note": "Azure and Fabric Governance. Retiring 12 November 2027",
         "iconUrl": "https://getyako.com/ms/logos/purview/purview-scalable.svg"
       },
       {
@@ -2405,7 +2405,7 @@
       },
       {
         "portalName": "Purview trials hub",
-        "primaryURL": "https://compliance.microsoft.com/trialHorizontalHub?sku=ComplianceE5&ref=DocsRef",
+        "primaryURL": "https://purview.microsoft.com/home/trials?sku=ComplianceE5&ref=DocsRef",
         "iconUrl": "https://getyako.com/ms/logos/purview/purview-scalable.svg"
       },
       {

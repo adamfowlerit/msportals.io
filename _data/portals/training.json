@@ -281,8 +281,10 @@
       {
         "portalName": "DevOps Engineer Expert (AZ-400)",
         "primaryURL": "https://learn.microsoft.com/credentials/certifications/devops-engineer",
+        "note": "Retiring February 1, 2027.",
         "iconUrl": "https://getyako.com/ms/logos/azure-devops/10261-icon-service-azure-devops.svg",
-        "status": "active"
+        "status": "retiring",
+        "retirementDate": "2027-02-01"
       },
       {
         "portalName": "Agentic DevOps Engineer Expert (AZ-401)",
@@ -376,14 +378,6 @@
         "status": "active"
       },
       {
-        "portalName": "Administrator Expert (MS-102)",
-        "primaryURL": "https://learn.microsoft.com/credentials/certifications/m365-administrator-expert",
-        "note": "Retiring November 30, 2026.",
-        "iconUrl": "https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png",
-        "status": "retiring",
-        "retirementDate": "2026-11-30"
-      },
-      {
         "portalName": "Teams Administrator Associate (MS-700)",
         "primaryURL": "https://learn.microsoft.com/credentials/certifications/m365-teams-administrator-associate/",
         "iconUrl": "https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png",
@@ -456,8 +450,10 @@
       {
         "portalName": "Dynamics 365 Supply Chain Management Functional Consultant Associate (MB-330)",
         "primaryURL": "https://learn.microsoft.com/credentials/certifications/d365-functional-consultant-supply-chain-management/",
+        "note": "Retiring February 1, 2027.",
         "iconUrl": "https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg",
-        "status": "active"
+        "status": "retiring",
+        "retirementDate": "2027-02-01"
       },
       {
         "portalName": "Dynamics 365 Finance Functional Consultant Associate (MB-310)",
