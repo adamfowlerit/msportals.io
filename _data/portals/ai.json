@@ -30,7 +30,8 @@
         "iconUrl": "https://getyako.com/ms/logos/copilot-studio/copilotstudio-scalable.svg"
       },
       {
-        "portalName": "Copilot Studio agent usage estimator",
+        "portalName": "Copilot Credit Estimator",
+        "note": "Copilot Studio agents",
         "primaryURL": "https://microsoft.github.io/copilot-studio-estimator/",
         "iconUrl": "https://getyako.com/ms/logos/copilot-studio/copilotstudio-scalable.svg"
       },
@@ -66,7 +67,8 @@
         "iconUrl": "https://getyako.com/ms/logos/azure-bot-service/10165-icon-service-bot-services.svg"
       },
       {
-        "portalName": "AI FInOps Estimator",
+        "portalName": "Copilot Credit Estimator",
+        "note": "Cowork and Work IQ scenarios",
         "primaryURL": "https://nptnlopppecostweb.azurewebsites.net",
         "iconUrl": ""
       },
