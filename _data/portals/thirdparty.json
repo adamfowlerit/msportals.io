@@ -9,7 +9,8 @@
       },
       {
         "portalName": "AADInternals Tenant information OSINT",
-        "primaryURL": "https://aadinternals.com/osint/",
+        "primaryURL": "https://osint.aadinternals.com/",
+        "note": "Sign-in required",
         "iconUrl": ""
       },
       {
