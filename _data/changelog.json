@@ -1,5 +1,19 @@
 [
   {
+    "date": "2026-12-22",
+    "added": [],
+    "removed": [],
+    "updated": [
+      {
+        "name": "AADInternals Tenant information OSINT",
+        "url": "https://osint.aadinternals.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals",
+        "oldUrl": "https://aadinternals.com/osint/"
+      }
+    ]
+  },
+  {
     "date": "2026-12-16",
     "added": [],
     "removed": [
