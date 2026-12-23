@@ -1,0 +1,57 @@
+name: Weekly link check
+
+# Every Monday morning (Adelaide time), request every listed link. Dead ones go in a single
+# issue, which is updated each week and closed once nothing is dead.
+
+on:
+  schedule:
+    - cron: '30 20 * * 0'
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/scripts/check_links.py'
+      - '.github/workflows/linkcheck.yml'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: linkcheck
+
+jobs:
+  check-links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Check links
+        id: check
+        run: python .github/scripts/check_links.py _data/portals report.md
+
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DEAD: ${{ steps.check.outputs.dead }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title="Weekly link check: dead links"
+          printf '\nLinks that moved or could not be checked are in the [run summary](%s).\n' "$RUN_URL" >> report.md
+          number=$(gh issue list --state open --author "app/github-actions" --limit 100 --json number,title \
+            --jq "map(select(.title == \"$title\"))[0].number // empty")
+          if [ "$DEAD" -gt 0 ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --body-file report.md
+            else
+              gh issue create --title "$title" --body-file report.md
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --comment "No dead links in the latest check: $RUN_URL"
+          fi
