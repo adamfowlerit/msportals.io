@@ -1055,7 +1055,13 @@
       },
       {
         "portalName": "Microsoft Call Quality Dashboard (Teams)",
-        "primaryURL": "https://cqd.teams.microsoft.com",
+        "primaryURL": "https://cqd.teams.cloud.microsoft",
+        "secondaryURLs": [
+          {
+            "icon": "Old 🔗",
+            "url": "https://cqd.teams.microsoft.com"
+          }
+        ],
         "iconUrl": "https://getyako.com/ms/logos/teams/teams-512.png"
       },
       {
@@ -1184,11 +1190,6 @@
         "portalName": "Enterprise Skills Initiative",
         "primaryURL": "https://esi.microsoft.com/",
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
-      },
-      {
-        "portalName": "Entra Suite - Training hub",
-        "primaryURL": "https://microsoft.github.io/EntraSuite-Training/",
-        "iconUrl": "https://getyako.com/ms/logos/entra/microsoft-entra-product-family.svg"
       },
       {
         "portalName": "Feedback",

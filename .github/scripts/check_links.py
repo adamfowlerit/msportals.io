@@ -84,7 +84,9 @@ def fetch(url):
             # EAI_AGAIN is a temporary lookup failure, not proof the name is gone
             return ('unsure' if reason.errno == socket.EAI_AGAIN else 'dead'), 'the address does not exist'
         if isinstance(reason, ssl.SSLCertVerificationError):
-            return 'dead', f'certificate problem: {reason.verify_message}'
+            # 20 = the site doesn't send its full certificate chain, which browsers work around
+            status = 'unsure' if reason.verify_code == 20 else 'dead'
+            return status, f'certificate problem: {reason.verify_message}'
         return 'unsure', str(reason)[:120]
     except (OSError, http.client.HTTPException, ValueError) as e:
         return 'unsure', (str(e) or type(e).__name__)[:120]

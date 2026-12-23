@@ -138,13 +138,7 @@
       },
       {
         "portalName": "Reading Coach",
-        "primaryURL": "https://coach.edu.cloud.microsoft/",
-        "secondaryURLs": [
-          {
-            "icon": "Old 🔗",
-            "url": "https://coach.microsoft.com/"
-          }
-        ],
+        "primaryURL": "https://coach.microsoft.com/",
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
@@ -260,8 +254,8 @@
     "groupName": "Microsoft Learning/Training links for students/university/college (Microsoft and 3rd Party)",
     "portals": [
       {
-        "portalName": "Year 13",
-        "primaryURL": "https://year13.com.au/academy",
+        "portalName": "Anyway (previously Year 13)",
+        "primaryURL": "https://anyway.ai/au/learn",
         "note": "Free Online Learning Tool for School Leavers",
         "iconUrl": ""
       },
