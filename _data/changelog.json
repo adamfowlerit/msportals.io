@@ -1,5 +1,52 @@
 [
   {
+    "date": "2026-12-23",
+    "added": [
+      {
+        "name": "Anyway (previously Year 13)",
+        "url": "https://anyway.ai/au/learn",
+        "section": "Edu",
+        "group": "Microsoft Learning/Training links for students/university/college (Microsoft and 3rd Party)"
+      }
+    ],
+    "removed": [
+      {
+        "name": "Entra Suite - Training hub",
+        "url": "https://microsoft.github.io/EntraSuite-Training/",
+        "section": "Admin",
+        "group": "Admin - Other Useful Microsoft Portals"
+      },
+      {
+        "name": "Year 13",
+        "url": "https://year13.com.au/academy",
+        "section": "Edu",
+        "group": "Microsoft Learning/Training links for students/university/college (Microsoft and 3rd Party)"
+      },
+      {
+        "name": "Real Or Not",
+        "url": "https://www.realornotquiz.com/",
+        "section": "Consumer",
+        "group": "Consumer - Other"
+      }
+    ],
+    "updated": [
+      {
+        "name": "Microsoft Call Quality Dashboard (Teams)",
+        "url": "https://cqd.teams.cloud.microsoft",
+        "section": "Admin",
+        "group": "Admin - Health / Status Portals",
+        "oldUrl": "https://cqd.teams.microsoft.com"
+      },
+      {
+        "name": "Reading Coach",
+        "url": "https://coach.microsoft.com/",
+        "section": "Edu",
+        "group": "Microsoft 365 Student Education Links",
+        "oldUrl": "https://coach.edu.cloud.microsoft/"
+      }
+    ]
+  },
+  {
     "date": "2026-12-22",
     "added": [],
     "removed": [],
