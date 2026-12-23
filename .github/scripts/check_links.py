@@ -30,6 +30,7 @@ from urllib.parse import quote, urlsplit
 TIMEOUT = 25
 WORKERS = 16
 RETRY_WAIT = 20
+GITHUB_GAP = 0.7  # seconds between github.com requests, which it limits when they come too fast
 AGENT = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) '
          'Chrome/140.0 Safari/537.36')
 SIGN_IN = ('login.', 'signin.', 'account.live.com', 'accounts.google.com')
@@ -102,14 +103,36 @@ def fetch(url):
         return 'unsure', (str(e) or type(e).__name__)[:120]
 
 
+def fetch_github(urls):
+    """Check github.com links one at a time, waiting whenever GitHub says to slow down."""
+    results = {}
+    for url in urls:
+        for _ in range(4):
+            results[url] = fetch(url)
+            if results[url][1] != 'HTTP 429':
+                break
+            time.sleep(60)
+        time.sleep(GITHUB_GAP)
+    return results
+
+
+def fetch_all(urls):
+    github = [u for u in urls if urlsplit(u).hostname == 'github.com']
+    others = [u for u in urls if urlsplit(u).hostname != 'github.com']
+    with ThreadPoolExecutor(WORKERS + 1) as pool:
+        slow = pool.submit(fetch_github, github)
+        results = dict(zip(others, pool.map(fetch, others)))
+        results.update(slow.result())
+    return results
+
+
 def main():
     links = load(sys.argv[1])
     report = sys.argv[2] if len(sys.argv) > 2 else 'link-report.md'
-    with ThreadPoolExecutor(WORKERS) as pool:
-        results = dict(zip(links, pool.map(fetch, links)))
-        again = [u for u, r in results.items() if r[0] in ('dead', 'unsure')]
-        time.sleep(RETRY_WAIT if again else 0)
-        results.update(zip(again, pool.map(fetch, again)))
+    results = fetch_all(links)
+    again = [u for u, r in results.items() if r[0] in ('dead', 'unsure')]
+    time.sleep(RETRY_WAIT if again else 0)
+    results.update(fetch_all(again))
 
     def rows(status):
         found = sorted((links[u][0].lower(), u, r[1]) for u, r in results.items() if r[0] == status)
