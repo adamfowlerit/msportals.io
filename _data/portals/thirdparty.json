@@ -239,11 +239,6 @@
         "iconUrl": ""
       },
       {
-        "portalName": "Message Header Analyzer",
-        "primaryURL": "https://mha.azurewebsites.net",
-        "iconUrl": ""
-      },
-      {
         "portalName": "Microsoft 365 Custom CSS Designer",
         "primaryURL": "https://ms365-css-designer.vercel.app",
         "secondaryURLs": [
@@ -262,11 +257,6 @@
       {
         "portalName": "Microsoft Acronyms Glossary",
         "primaryURL": "https://tpm.ms/TLA",
-        "iconUrl": ""
-      },
-      {
-        "portalName": "Microsoft App Control Policy Wizard",
-        "primaryURL": "https://webapp-wdac-wizard.azurewebsites.net/",
         "iconUrl": ""
       },
       {
@@ -392,11 +382,6 @@
       {
         "portalName": "What is my Microsoft Azure and Office 365 tenant ID ?",
         "primaryURL": "https://www.whatismytenantid.com",
-        "iconUrl": ""
-      },
-      {
-        "portalName": "Where's My Tenant ?",
-        "primaryURL": "https://gettenantpartitionweb.azurewebsites.net/",
         "iconUrl": ""
       },
       {
