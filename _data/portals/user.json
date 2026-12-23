@@ -479,6 +479,10 @@
             "icon": "Alt 🔗 2"
           },
           {
+            "url": "https://myaccount.cloud.microsoft",
+            "icon": "New 🔗"
+          },
+          {
             "icon": "B2B",
             "url": "https://myaccount.microsoft.com/?tenantId={tenant_id}"
           }
