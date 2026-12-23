@@ -44,8 +44,8 @@ jobs:
         run: |
           title="Weekly link check: dead links"
           printf '\nLinks that moved or could not be checked are in the [run summary](%s).\n' "$RUN_URL" >> report.md
-          number=$(gh issue list --state open --author "app/github-actions" --limit 100 --json number,title \
-            --jq "map(select(.title == \"$title\"))[0].number // empty")
+          number=$(gh api "repos/$GH_REPO/issues?state=open&per_page=100" \
+            --jq "map(select(.title == \"$title\" and .user.login == \"github-actions[bot]\"))[0].number // empty")
           if [ "$DEAD" -gt 0 ]; then
             if [ -n "$number" ]; then
               gh issue edit "$number" --body-file report.md
