@@ -6,8 +6,8 @@ Reads the portal JSON files in a folder, or the "const tools = [...]" list in
 the tools site's index.html. Writes a Markdown report and, on GitHub Actions,
 sets the output "dead" to the number of dead links.
 
-Dead     = the host doesn't exist, the certificate is bad, or the page is 404/410,
-           on two tries.
+Dead     = the host doesn't exist, the certificate is bad, the page is 404/410, or
+           Azure says the site has been stopped, on two tries.
 Unsure   = refused (401, 403, 429), server error or timeout. Many sites refuse
            automated checks, so these are listed in the run summary only.
 Moved    = ends up on a different host. Also in the run summary only, because
@@ -65,6 +65,14 @@ def load(source):
     return links
 
 
+def error_page(error):
+    """Return the body of an error page, or nothing if it can't be read."""
+    try:
+        return error.read(20000)
+    except (OSError, http.client.HTTPException):
+        return b''
+
+
 def fetch(url):
     """Return (status, detail), where status is ok, moved, unsure or dead."""
     request = urllib.request.Request(quote(url, safe="%/:=&?~#+!$,;'@()*[]"), headers={
@@ -77,6 +85,8 @@ def fetch(url):
                 return 'moved', f'now goes to {after}'
             return 'ok', ''
     except urllib.error.HTTPError as e:
+        if e.code == 403 and b'web app is stopped' in error_page(e):
+            return 'dead', 'the owner has stopped this site'
         return ('dead' if e.code in (404, 410) else 'unsure'), f'HTTP {e.code}'
     except urllib.error.URLError as e:
         reason = e.reason

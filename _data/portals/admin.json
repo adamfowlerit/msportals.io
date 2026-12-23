@@ -441,7 +441,7 @@
       },
       {
         "portalName": "Microsoft FastTrack",
-        "primaryURL": "https://fasttrack.microsoft.com",
+        "primaryURL": "https://www.microsoft.com/fasttrack",
         "note": "Includes App Assure",
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
@@ -456,11 +456,6 @@
         ],
         "note": "Formerly Services Hub",
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
-      },
-      {
-        "portalName": "Microsoft Volume Licensing eAgreements",
-        "primaryURL": "https://eagreements.microsoft.com/",
-        "iconUrl": "https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png"
       },
       {
         "portalName": "Next Generation Volume Licensing",
@@ -705,11 +700,6 @@
           }
         ],
         "iconUrl": "https://getyako.com/ms/logos/graph/microsoft-graph-icon-1-small.png"
-      },
-      {
-        "portalName": "JWT/MS Token Decoder",
-        "primaryURL": "https://jwt.ms/",
-        "iconUrl": "https://getyako.com/ms/logos/entra-id/microsoft-entra-id-filled-bw-icon.svg"
       },
       {
         "portalName": "Visual Studio (VS) Code in the Web",
@@ -1141,11 +1131,6 @@
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
-        "portalName": "Einvoice",
-        "primaryURL": "https://einvoice.microsoft.com",
-        "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
-      },
-      {
         "portalName": "SupplierWeb",
         "primaryURL": "https://supplier.microsoft.com/",
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
@@ -1249,11 +1234,6 @@
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
-        "portalName": "Microsoft Community",
-        "primaryURL": "https://answers.microsoft.com",
-        "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
-      },
-      {
         "portalName": "Microsoft Documentation",
         "primaryURL": "https://learn.microsoft.com/docs/",
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
@@ -1302,7 +1282,7 @@
       },
       {
         "portalName": "Microsoft Security Response Center",
-        "primaryURL": "https://msrc-blog.microsoft.com/",
+        "primaryURL": "https://www.microsoft.com/msrc/blog/",
         "secondaryURLs": [
           {
             "icon": "aka.ms",
@@ -1318,7 +1298,7 @@
       },
       {
         "portalName": "Microsoft for Startups Founders Hub",
-        "primaryURL": "https://foundershub.startups.microsoft.com/",
+        "primaryURL": "https://portal.startups.microsoft.com/",
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
@@ -2478,7 +2458,7 @@
       },
       {
         "portalName": "Dynamics 365 Trials (30 days)",
-        "primaryURL": "https://trials.dynamics.com",
+        "primaryURL": "https://www.microsoft.com/dynamics-365/free-trial",
         "iconUrl": "https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg"
       },
       {
