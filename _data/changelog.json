@@ -27,6 +27,30 @@
         "url": "https://www.realornotquiz.com/",
         "section": "Consumer",
         "group": "Consumer - Other"
+      },
+      {
+        "name": "Microsoft Volume Licensing eAgreements",
+        "url": "https://eagreements.microsoft.com/",
+        "section": "Admin",
+        "group": "Admin - Microsoft Licensing/Support Portals"
+      },
+      {
+        "name": "JWT/MS Token Decoder",
+        "url": "https://jwt.ms/",
+        "section": "Admin",
+        "group": "Admin - Developer Portals"
+      },
+      {
+        "name": "Einvoice",
+        "url": "https://einvoice.microsoft.com",
+        "section": "Admin",
+        "group": "Admin - Microsoft Partner / MSP Portals"
+      },
+      {
+        "name": "Microsoft Community",
+        "url": "https://answers.microsoft.com",
+        "section": "Admin",
+        "group": "Admin - Other Useful Microsoft Portals"
       }
     ],
     "updated": [
@@ -43,6 +67,34 @@
         "section": "Edu",
         "group": "Microsoft 365 Student Education Links",
         "oldUrl": "https://coach.edu.cloud.microsoft/"
+      },
+      {
+        "name": "Microsoft FastTrack",
+        "url": "https://www.microsoft.com/fasttrack",
+        "section": "Admin",
+        "group": "Admin - Microsoft Licensing/Support Portals",
+        "oldUrl": "https://fasttrack.microsoft.com"
+      },
+      {
+        "name": "Microsoft Security Response Center",
+        "url": "https://www.microsoft.com/msrc/blog/",
+        "section": "Admin",
+        "group": "Admin - Other Useful Microsoft Portals",
+        "oldUrl": "https://msrc-blog.microsoft.com/"
+      },
+      {
+        "name": "Microsoft for Startups Founders Hub",
+        "url": "https://portal.startups.microsoft.com/",
+        "section": "Admin",
+        "group": "Admin - Other Useful Microsoft Portals",
+        "oldUrl": "https://foundershub.startups.microsoft.com/"
+      },
+      {
+        "name": "Dynamics 365 Trials (30 days)",
+        "url": "https://www.microsoft.com/dynamics-365/free-trial",
+        "section": "Admin",
+        "group": "Admin - Microsoft Trials",
+        "oldUrl": "https://trials.dynamics.com"
       }
     ]
   },
