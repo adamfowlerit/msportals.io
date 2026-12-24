@@ -103,7 +103,12 @@
     function writeSearchToHistory() {
       let theURL = new URL(window.location.toString());
       theURL.search = window.location.search.substring(1); // copy current search-parameters without the '#' AS search-parameters
-      theURL.searchParams.set("search", this.value);
+      // Leave a blank search out of the address: adding it makes Analytics count a second page view
+      if (this.value) {
+        theURL.searchParams.set("search", this.value);
+      } else {
+        theURL.searchParams.delete("search");
+      }
 
       if (window.location.toString() !== theURL.href) {
         window.history.replaceState({}, "", theURL.href);
