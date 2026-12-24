@@ -337,6 +337,30 @@
         "portalName": "Copilot Prompt Gallery",
         "primaryURL": "https://copilot.cloud.microsoft/prompts",
         "iconUrl": "https://getyako.com/ms/logos/copilot/microsoft-365-copilot/2024-2026/microsoft-365-copilot-badge.svg"
+      },
+      {
+        "portalName": "Dragon Copilot",
+        "primaryURL": "https://www.copilot.us.dragon.com",
+        "secondaryURLs": [
+          {
+            "icon": "UK",
+            "url": "https://www.copilot.uk2.dragon.com"
+          },
+          {
+            "icon": "Canada",
+            "url": "https://www.copilot.ca.dragon.com"
+          },
+          {
+            "icon": "Germany",
+            "url": "https://www.copilot.de.dragon.com"
+          },
+          {
+            "icon": "France",
+            "url": "https://www.copilot.fr.dragon.com"
+          }
+        ],
+        "note": "For clinicians. Main link is the US address",
+        "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       }
     ]
   },
