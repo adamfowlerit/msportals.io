@@ -1448,6 +1448,7 @@
       {
         "portalName": "Azure - Microsoft Sentinel",
         "primaryURL": "https://portal.azure.com/#blade/Microsoft_Azure_Security_Insights/WorkspaceSelectorBlade",
+        "note": "Retiring 31 March 2027 - moving to the Defender portal",
         "iconUrl": "https://getyako.com/ms/logos/azure/azure.png"
       },
       {
