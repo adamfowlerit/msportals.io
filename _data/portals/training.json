@@ -641,12 +641,6 @@
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
-        "portalName": "Kusto Detective Agency",
-        "primaryURL": "https://detective.kusto.io/",
-        "note": "Offline since December 2026",
-        "iconUrl": "https://getyako.com/ms/logos/azure-data-explorer/10145-icon-service-azure-data-explorer-clusters.svg"
-      },
-      {
         "portalName": "Must Learn KQL",
         "primaryURL": "https://github.com/rod-trent/MustLearnKQL",
         "iconUrl": ""
