@@ -1,5 +1,55 @@
 [
   {
+    "date": "2026-12-24",
+    "added": [
+      {
+        "name": "Agent 365 Business Analytics",
+        "url": "https://a365analytics.cloud.microsoft",
+        "section": "AI",
+        "group": "Admin - AI Portals"
+      },
+      {
+        "name": "Microsoft Discovery Studio",
+        "url": "https://studio.discovery.microsoft.com",
+        "section": "AI",
+        "group": "Admin - AI Portals"
+      },
+      {
+        "name": "Opal admin portal",
+        "url": "https://opal.frontier.microsoft365.com/admin",
+        "section": "AI",
+        "group": "Admin - AI Portals"
+      },
+      {
+        "name": "Vision Studio",
+        "url": "https://portal.vision.cognitive.azure.com",
+        "section": "AI",
+        "group": "Admin - AI Portals"
+      },
+      {
+        "name": "GitHub MCP Registry",
+        "url": "https://github.com/mcp",
+        "section": "AI",
+        "group": "Admin - AI Portals"
+      }
+    ],
+    "removed": [
+      {
+        "name": "Cowork Credit Planning Model",
+        "url": "https://nptnlopppecostweb.azurewebsites.net/#/cowork",
+        "section": "AI",
+        "group": "Admin - AI Portals"
+      },
+      {
+        "name": "GitHub Models",
+        "url": "https://github.com/marketplace?type=models",
+        "section": "AI",
+        "group": "Admin - AI Portals"
+      }
+    ],
+    "updated": []
+  },
+  {
     "date": "2026-12-23",
     "added": [
       {
