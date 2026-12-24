@@ -60,6 +60,7 @@
         const link = event.currentTarget;
         // Keep the click from Analytics' own link tracking, which would send the full address
         event.stopPropagation();
+        if (event.button === 2) return; // a right click only opens the menu
         gtag("event", "click", {
             link_url: link.getAttribute("data-tenant_id-template").replace(/(\{|%7B)tenant_id(\}|%7D)/gi, "(redacted)"),
             link_domain: link.hostname,
@@ -75,7 +76,10 @@
         for (let i = 0; i < links.length; i++) {
             links[i].setAttribute('data-tenant_id-template', links[i].href);
             // Analytics can only redact query parameters, so links with the tenant ID in the path report their own click
-            if (/^[^?#]*(\{|%7B)tenant_id/i.test(links[i].href)) links[i].addEventListener("click", reportClickWithoutTenantId);
+            if (/^[^?#]*(\{|%7B)tenant_id/i.test(links[i].href)) {
+                links[i].addEventListener("click", reportClickWithoutTenantId);
+                links[i].addEventListener("auxclick", reportClickWithoutTenantId); // middle click
+            }
         }
 
         let theURL = new URL("https://dummy.com");
