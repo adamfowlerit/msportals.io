@@ -51,6 +51,12 @@
         "url": "https://github.com/marketplace?type=models",
         "section": "AI",
         "group": "Admin - AI Portals"
+      },
+      {
+        "name": "Kusto Detective Agency",
+        "url": "https://detective.kusto.io/",
+        "section": "Training",
+        "group": "Other Training Resources (including third party)"
       }
     ],
     "updated": []
