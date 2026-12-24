@@ -1,0 +1,26 @@
+---
+layout: none
+sitemap: false
+---
+{%- comment -%} Every portal as JSON, rebuilt from _data/portals each time the site is built {%- endcomment -%}
+{%- assign portal_count = 0 -%}
+{%- assign portal_pages = site.pages | where_exp: "p", "p.portal_key" | sort: "url" -%}
+{%- for p in portal_pages -%}{%- for group in site.data.portals[p.portal_key] -%}{%- assign portal_count = portal_count | plus: group.portals.size -%}{%- endfor -%}{%- endfor -%}
+{%- assign first = true -%}
+{
+"name": "MSPortals.io",
+"description": "A community directory of Microsoft portals. Not run by Microsoft.",
+"source": "https://msportals.io/",
+"updated": {{ site.time | date: "%Y-%m-%d" | jsonify }},
+"help": "In otherLinks, {tenant_id} stands for a customer's tenant ID or domain. The same portal can appear in more than one section.",
+"count": {{ portal_count }},
+"portals": [
+{%- for p in portal_pages -%}{%- for group in site.data.portals[p.portal_key] -%}{%- for portal in group.portals -%}
+{%- unless first -%},{%- endunless -%}{%- assign first = false %}
+{"name": {{ portal.portalName | strip | jsonify }}, "url": {{ portal.primaryURL | strip | jsonify }}, "section": {{ p.title | jsonify }}, "group": {{ group.groupName | strip | jsonify }}
+{%- if portal.note and portal.note != "" -%}, "note": {{ portal.note | strip | jsonify }}{%- endif -%}
+{%- if portal.secondaryURLs.size > 0 -%}, "otherLinks": [{%- for s in portal.secondaryURLs -%}{"label": {{ s.icon | remove: "🔗" | strip | jsonify }}, "url": {{ s.url | strip | jsonify }}}{%- unless forloop.last -%}, {% endunless -%}{%- endfor -%}]{%- endif -%}
+}
+{%- endfor -%}{%- endfor -%}{%- endfor %}
+]
+}

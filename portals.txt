@@ -1,0 +1,19 @@
+---
+layout: none
+sitemap: false
+---
+{%- comment -%} Every portal as plain text, rebuilt from _data/portals each time the site is built {%- endcomment -%}
+# MSPortals.io: every portal
+
+A community directory of Microsoft portals. Not run by Microsoft. Updated {{ site.time | date: "%Y-%m-%d" }}.
+Each line is: name | address | note. The same list as JSON, with short links and partner links: https://msportals.io/portals.json
+{% assign portal_pages = site.pages | where_exp: "p", "p.portal_key" | sort: "url" -%}
+{%- for p in portal_pages %}
+## {{ p.title }}
+{% for group in site.data.portals[p.portal_key] %}
+### {{ group.groupName | strip }}
+{% for portal in group.portals -%}
+- {{ portal.portalName | strip }} | {{ portal.primaryURL | strip }}{% if portal.note and portal.note != "" %} | {{ portal.note | strip }}{% endif %}
+{% endfor -%}
+{%- endfor -%}
+{%- endfor -%}
