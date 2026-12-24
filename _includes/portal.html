@@ -52,7 +52,15 @@
             <span class="portal-url">
                 <a href="{{portal.primaryURL}}" target="_blank" title="{{ portal.primaryURL | escape }}">{{ url_text }}</a>
             </span>
-            {% if portal.secondaryURLs %}
+            {% if portal.menu and portal.secondaryURLs %}
+            {% comment %} "menu": "region" shows the secondary URLs as a drop-down. favorites.js remembers the last one picked {% endcomment %}
+            <details class="portal-menu" data-menu="{{ portal.menu | escape }}">
+                <summary class="btn-secondary btn">Pick a {{ portal.menu | escape }}</summary>
+                <span class="portal-menu-list">{% for secondary in portal.secondaryURLs %}
+                    <a href="{{secondary.url}}" target="_blank">{{secondary.icon}}</a>{% endfor %}
+                </span>
+            </details>
+            {% elsif portal.secondaryURLs %}
             <span class="portal-secondary-urls">
                 &ensp;• {% for secondary in portal.secondaryURLs %}<a class="btn-{{secondary.icon}} btn-secondary btn"
                     href="{{secondary.url}}" target="_blank">{{secondary.icon}}</a>&thinsp;{% endfor %}

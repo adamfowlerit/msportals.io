@@ -230,50 +230,79 @@
       {
         "portalName": "Dynamics 365 Customer Insights Admin Center",
         "primaryURL": "https://public-usa.mkt.dynamics.com/fre",
+        "menu": "region",
         "secondaryURLs": [
           {
-            "icon": "apj",
+            "icon": "Asia Pacific",
             "url": "https://public-apj.mkt.dynamics.com/fre"
           },
           {
-            "icon": "oce",
-            "url": "https://public-oce.mkt.dynamics.com/fre"
-          },
-          {
-            "icon": "can",
+            "icon": "Canada",
             "url": "https://public-can.mkt.dynamics.com/fre"
           },
           {
-            "icon": "eur",
+            "icon": "Europe",
             "url": "https://public-eur.mkt.dynamics.com/fre"
           },
           {
-            "icon": "fra",
+            "icon": "France",
             "url": "https://public-fra.mkt.dynamics.com/fre"
           },
           {
-            "icon": "ind",
+            "icon": "Germany",
+            "url": "https://public-deu.mkt.dynamics.com/fre"
+          },
+          {
+            "icon": "India",
             "url": "https://public-ind.mkt.dynamics.com/fre"
           },
           {
-            "icon": "jpn",
+            "icon": "Japan",
             "url": "https://public-jpn.mkt.dynamics.com/fre"
           },
           {
-            "icon": "sam",
+            "icon": "Norway",
+            "url": "https://public-nor.mkt.dynamics.com/fre"
+          },
+          {
+            "icon": "Oceania",
+            "url": "https://public-oce.mkt.dynamics.com/fre"
+          },
+          {
+            "icon": "Singapore",
+            "url": "https://public-sgp.mkt.dynamics.com/fre"
+          },
+          {
+            "icon": "South Africa",
+            "url": "https://public-zaf.mkt.dynamics.com/fre"
+          },
+          {
+            "icon": "South America",
             "url": "https://public-sam.mkt.dynamics.com/fre"
           },
           {
-            "icon": "che",
+            "icon": "South Korea",
+            "url": "https://public-kor.mkt.dynamics.com/fre"
+          },
+          {
+            "icon": "Sweden",
+            "url": "https://public-swe.mkt.dynamics.com/fre"
+          },
+          {
+            "icon": "Switzerland",
             "url": "https://public-che.mkt.dynamics.com/fre"
           },
           {
-            "icon": "uae",
+            "icon": "United Arab Emirates",
             "url": "https://public-uae.mkt.dynamics.com/fre"
           },
           {
-            "icon": "gbr",
+            "icon": "United Kingdom",
             "url": "https://public-gbr.mkt.dynamics.com/fre"
+          },
+          {
+            "icon": "United States",
+            "url": "https://public-usa.mkt.dynamics.com/fre"
           }
         ],
         "iconUrl": "https://getyako.com/ms/logos/dynamics-365-customer-insights/customerinsights-scalable.svg"

@@ -101,6 +101,67 @@
   box-shadow: 0 1px #444444;
 }
 
+/* Drop-down of links on a portal row, e.g. one per region */
+.portal-menu {
+  position: relative;
+  margin: 0 0 0 8px;
+  text-align: left;
+}
+
+.portal-menu summary {
+  display: inline;
+  cursor: pointer;
+  list-style: none;
+}
+
+.portal-menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.portal-menu summary::after {
+  content: " \25BE";
+}
+
+.portal-menu-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 20;
+  max-height: 60vh;
+  line-height: 1.3;
+  overflow-y: auto;
+  padding: 4px 0;
+  background: #1c1c1c;
+  border: 1px solid rgba(181, 232, 83, 0.35);
+  border-radius: 6px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
+}
+
+.portal-menu-list a {
+  display: block;
+  padding: 6px 16px;
+}
+
+.portal-menu-list a[aria-current] {
+  font-weight: bold;
+}
+
+.portal-menu-list a[aria-current]::after {
+  content: " \2713";
+}
+
+@media (prefers-color-scheme: light) {
+  .portal-menu-list {
+    background: #ffffff;
+    border-color: #8aa84f;
+  }
+}
+
+/* let the open list hang outside its row */
+.portal-details:has(.portal-menu[open]) {
+  overflow: visible;
+}
+
 @media (min-width: 1024px) {
   .quickfilter {
     width: 25%;
@@ -116,6 +177,11 @@
   
   .portal-details {
     max-width:50%
+  }
+
+  .portal-menu-list {
+    left: auto;
+    right: 0;
   }
 
   .portal-url::before {

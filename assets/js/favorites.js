@@ -179,7 +179,9 @@ function generateSavedLinksHTML() {
         portalURLSpan.appendChild(portalURL);
         portalDetails.appendChild(portalURLSpan);
 
-        if (portal.secondaryURLs) {
+        if (portal.menu && portal.secondaryURLs) {
+          portalDetails.appendChild(createPortalMenu(portal));
+        } else if (portal.secondaryURLs) {
           portalSecondaryURLs = document.createElement("span");
           portalSecondaryURLs.classList = "portal-secondary-urls";
           portalSecondaryURLs.innerHTML = "&ensp;• ";
@@ -200,6 +202,8 @@ function generateSavedLinksHTML() {
       });
     });
 
+    applyMenuPicks();
+
     Array.from(document.getElementsByClassName("portal-remove")).forEach((e) =>
       e.addEventListener("click", (event) => {
         let removePortalURL = event.currentTarget.dataset.href;
@@ -214,6 +218,94 @@ function generateSavedLinksHTML() {
     generateSavedLinksToolbar(entry, false);
   }
 }
+
+// --- Drop-down menus, e.g. one address per region ---------------------------
+// The last pick is kept in this browser only: { "region|first link in the menu": "picked link" }
+const menuPicksKey = "menuPicks";
+
+// Same markup as _includes/portal.html
+function createPortalMenu(portal) {
+  const menu = document.createElement("details");
+  menu.className = "portal-menu";
+  menu.dataset.menu = portal.menu;
+  const summary = document.createElement("summary");
+  summary.className = "btn-secondary btn";
+  menu.appendChild(summary);
+  const list = document.createElement("span");
+  list.className = "portal-menu-list";
+  portal.secondaryURLs.forEach((url) => {
+    const link = document.createElement("a");
+    link.href = url.url;
+    link.target = "_blank";
+    link.textContent = url.icon;
+    list.appendChild(link);
+  });
+  menu.appendChild(list);
+  return menu;
+}
+
+function menuKey(menu) {
+  return menu.dataset.menu + "|" + menu.querySelector("a").href;
+}
+
+// Point each row's main link at the last pick, or hide it until something is picked
+function applyMenuPicks() {
+  const picks = readLocalStorageToArray(menuPicksKey) || {};
+  document.querySelectorAll(".portal-menu").forEach((menu) => {
+    const row = menu.closest(".portal");
+    const picked = Array.from(menu.querySelectorAll("a")).find((a) => a.href === picks[menuKey(menu)]);
+    menu.querySelectorAll("a").forEach((a) => {
+      if (a === picked) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
+    });
+    menu.querySelector("summary").textContent = picked ? picked.textContent : "Pick a " + menu.dataset.menu;
+    row.querySelector(".portal-url").hidden = !picked;
+    const copy = row.querySelector(".portal-copy");
+    copy.hidden = !picked;
+    if (picked) {
+      const link = row.querySelector(".portal-url a");
+      link.href = picked.href;
+      link.title = picked.href;
+      link.textContent = shortUrlText(picked.href);
+      if (copy.dataset.url) copy.dataset.url = picked.href;
+    }
+  });
+}
+
+function rememberMenuPick(event) {
+  const link = event.target.closest(".portal-menu-list a");
+  if (!link || event.button > 1) return; // not a right-click
+  const menu = link.closest(".portal-menu");
+  const picks = readLocalStorageToArray(menuPicksKey) || {};
+  picks[menuKey(menu)] = link.href;
+  try {
+    writeArrayToLocalStorage(menuPicksKey, picks);
+  } catch (e) {
+    // storage is blocked: the link still opens
+  }
+  // after the click has opened the link
+  setTimeout(() => {
+    menu.open = false;
+    applyMenuPicks();
+  }, 0);
+}
+
+document.addEventListener("DOMContentLoaded", applyMenuPicks);
+document.addEventListener("click", rememberMenuPick);
+document.addEventListener("auxclick", rememberMenuPick);
+// Close an open menu on Escape or a click elsewhere
+document.addEventListener("click", (event) => {
+  document.querySelectorAll(".portal-menu[open]").forEach((menu) => {
+    if (!menu.contains(event.target)) menu.open = false;
+  });
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key !== "Escape") return;
+  document.querySelectorAll(".portal-menu[open]").forEach((menu) => {
+    menu.open = false;
+    menu.querySelector("summary").focus();
+  });
+});
 
 function removeSavedLinksHTML() {
   document.getElementsByClassName("entry")[0].innerHTML = "";
