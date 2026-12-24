@@ -31,6 +31,12 @@
         "url": "https://github.com/mcp",
         "section": "AI",
         "group": "Admin - AI Portals"
+      },
+      {
+        "name": "Dragon Copilot",
+        "url": "https://www.copilot.us.dragon.com",
+        "section": "End User",
+        "group": "End User Portals - AI"
       }
     ],
     "removed": [
