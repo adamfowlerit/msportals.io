@@ -8,8 +8,9 @@
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
-        "portalName": "Microsoft Dragon Copilot",
+        "portalName": "Dragon admin center",
         "primaryURL": "https://admin.healthplatform.microsoft.com",
+        "note": "Manage Microsoft Dragon Copilot",
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
@@ -25,9 +26,20 @@
         "iconUrl": "https://getyako.com/ms/logos/agent-365/agent-365-scalable.svg"
       },
       {
+        "portalName": "Entra - Agent ID",
+        "primaryURL": "https://entra.microsoft.com/#view/Microsoft_AAD_RegisteredApps/AllAgents.MenuView/~/overview",
+        "iconUrl": "https://getyako.com/ms/logos/entra/microsoft-entra-product-family.svg"
+      },
+      {
         "portalName": "Copilot Studio",
         "primaryURL": "https://copilotstudio.microsoft.com/",
         "iconUrl": "https://getyako.com/ms/logos/copilot-studio/copilotstudio-scalable.svg"
+      },
+      {
+        "portalName": "Power Apps Vibe",
+        "primaryURL": "https://vibe.powerapps.com",
+        "note": "AI-native app-building experience in Power Apps",
+        "iconUrl": "https://getyako.com/ms/logos/power-apps/2020-2025-powerapps-scalable.svg"
       },
       {
         "portalName": "Copilot Credit Estimator",
@@ -52,6 +64,18 @@
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
+        "portalName": "Agent 365 Business Analytics",
+        "primaryURL": "https://a365analytics.cloud.microsoft",
+        "secondaryURLs": [
+          {
+            "icon": "aka.ms",
+            "url": "https://aka.ms/a365analytics"
+          }
+        ],
+        "note": "Frontier preview",
+        "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
+      },
+      {
         "portalName": "Azure AI Content Safety Studio",
         "primaryURL": "https://contentsafety.cognitive.azure.com/",
         "iconUrl": "https://getyako.com/ms/logos/azure/azure.png"
@@ -62,13 +86,19 @@
         "iconUrl": "https://getyako.com/ms/logos/azure/azure.png"
       },
       {
+        "portalName": "Azure SRE Agent",
+        "primaryURL": "https://sre.azure.com/",
+        "iconUrl": "https://getyako.com/ms/logos/azure/azure.png"
+      },
+      {
         "portalName": "Bot Framework Dev Portal",
         "primaryURL": "https://dev.botframework.com",
+        "note": "Bot Framework SDK support ended December 2025",
         "iconUrl": "https://getyako.com/ms/logos/azure-bot-service/10165-icon-service-bot-services.svg"
       },
       {
         "portalName": "Copilot Credit Estimator",
-        "note": "Cowork and Work IQ scenarios",
+        "note": "Cowork, Autopilot, Work IQ, Dynamics 365 and more",
         "primaryURL": "https://nptnlopppecostweb.azurewebsites.net",
         "iconUrl": ""
       },
@@ -84,11 +114,6 @@
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
-        "portalName": "Cowork Credit Planning Model",
-        "primaryURL": "https://nptnlopppecostweb.azurewebsites.net/#/cowork",
-        "iconUrl": "https://getyako.com/ms/logos/copilot-cowork/copilot-cowork.png"
-      },
-      {
         "portalName": "Custom Translator",
         "primaryURL": "https://portal.customtranslator.azure.ai/",
         "iconUrl": "https://getyako.com/ms/logos/azure-ai-translator/00800-icon-service-translator-text.svg"
@@ -96,11 +121,13 @@
       {
         "portalName": "Custom Vision",
         "primaryURL": "https://www.customvision.ai/",
+        "note": "Retires 25 September 2028",
         "iconUrl": "https://getyako.com/ms/logos/azure-ai-custom-vision/00793-icon-service-custom-vision.svg"
       },
       {
         "portalName": "Language Studio",
         "primaryURL": "https://language.cognitive.azure.com/",
+        "note": "Closes 20 March 2027. Moving to Microsoft Foundry",
         "iconUrl": "https://getyako.com/ms/logos/azure-ai-language/02876-icon-service-language.svg"
       },
       {
@@ -114,13 +141,26 @@
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
-        "portalName": "MAI Playground",
+        "portalName": "Microsoft Discovery Studio",
+        "primaryURL": "https://studio.discovery.microsoft.com",
+        "note": "Agentic AI for scientific research and development",
+        "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
+      },
+      {
+        "portalName": "MAI Labs",
         "primaryURL": "https://playground.microsoft.ai/",
+        "note": "Formerly MAI Playground",
         "iconUrl": "https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png"
       },
       {
         "portalName": "Opal in Microsoft 365 Copilot",
         "primaryURL": "https://opal.frontier.microsoft365.com",
+        "iconUrl": "https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png"
+      },
+      {
+        "portalName": "Opal admin portal",
+        "primaryURL": "https://opal.frontier.microsoft365.com/admin",
+        "note": "Frontier preview",
         "iconUrl": "https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png"
       },
       {
@@ -149,6 +189,12 @@
         "iconUrl": "https://getyako.com/ms/logos/azure-ai-video-indexer/01800-icon-service-azure-video-indexer.svg"
       },
       {
+        "portalName": "Vision Studio",
+        "primaryURL": "https://portal.vision.cognitive.azure.com",
+        "note": "Azure AI Face",
+        "iconUrl": "https://getyako.com/ms/logos/azure-ai-services/10162-icon-service-cognitive-services.svg"
+      },
+      {
         "portalName": "Content Understanding Studio",
         "primaryURL": "https://contentunderstanding.ai.azure.com",
         "note": "Successor to Document Intelligence Studio",
@@ -165,9 +211,20 @@
         "iconUrl": "https://getyako.com/ms/logos/github-copilot/github-copilot---256x256-padded.png"
       },
       {
-        "portalName": "GitHub Models",
-        "primaryURL": "https://github.com/marketplace?type=models",
-        "iconUrl": ""
+        "portalName": "GitHub Copilot settings",
+        "primaryURL": "https://github.com/settings/copilot",
+        "iconUrl": "https://getyako.com/ms/logos/github-copilot/github-copilot---256x256-padded.png"
+      },
+      {
+        "portalName": "GitHub Copilot coding agent",
+        "primaryURL": "https://github.com/copilot/agents",
+        "iconUrl": "https://getyako.com/ms/logos/github-copilot/github-copilot.png"
+      },
+      {
+        "portalName": "GitHub MCP Registry",
+        "primaryURL": "https://github.com/mcp",
+        "note": "Tools that AI agents can connect to",
+        "iconUrl": "https://getyako.com/ms/logos/github-copilot/github-copilot---256x256-padded.png"
       },
       {
         "portalName": "Microsoft Copilot adoption hub",
