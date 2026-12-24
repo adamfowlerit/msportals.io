@@ -226,6 +226,20 @@ a.portal-whatsnew:hover {
   padding-right: 16px;
 }
 
+/* Menu buttons: tight enough to fit on one row on a desktop, wrapping on narrower screens */
+@media (min-width: 768px) {
+  .site-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .site-nav .btn {
+    padding-left: clamp(7px, 1.1vw, 14px);
+    padding-right: clamp(7px, 1.1vw, 14px);
+  }
+}
+
 /* ---- Row buttons: favourite, copy link, remove ---- */
 .portal-add,
 .portal-copy,
