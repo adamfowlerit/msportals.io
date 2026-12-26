@@ -1,5 +1,414 @@
 [
   {
+    "date": "2026-12-26",
+    "added": [],
+    "removed": [
+      {
+        "name": "[cmd.ms]",
+        "url": "https://cmd.ms",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "AADInternals Tenant information OSINT",
+        "url": "https://osint.aadinternals.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "ADM Scope",
+        "url": "https://admscope.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "ADMX Viewer",
+        "url": "https://gpedit.tplant.com.au/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Apple Business Manager",
+        "url": "https://business.apple.com",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Apple MDM & DDM Policy Explorer",
+        "url": "https://appledevicepolicy.tools/policy-explorer",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Apple School Manager",
+        "url": "https://school.apple.com",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "ASD's Blueprint for Secure Cloud",
+        "url": "https://blueprint.asd.gov.au/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Azure Charts",
+        "url": "https://azurecharts.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Azure Diagrams",
+        "url": "https://azurediagrams.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Azure Governance change tracker",
+        "url": "https://www.azadvertizer.net",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Azure Periodic Table",
+        "url": "https://www.azureperiodictable.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Azure Speed Test",
+        "url": "https://www.azurespeed.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "CA Simulator",
+        "url": "https://ca.haakonwibe.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "ChangeWindows",
+        "url": "https://changewindows.org/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "CMTrace.dev",
+        "url": "https://cmtrace.dev/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Conditional Access Blueprint",
+        "url": "https://www.jbaes.be/Conditional-Access-Blueprint",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Conditional Access Documenter - idPowerToys",
+        "url": "https://idpowertoys.merill.net/ca",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "DAX Formatter",
+        "url": "https://www.daxformatter.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "DAX Guide",
+        "url": "https://dax.guide/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Endpoint Registry Studio",
+        "url": "https://registry.modernendpoint.de/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Entra Mind Maps",
+        "url": "https://entra.news/p/entra-mind-maps",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Entra Sign-in URL Builder",
+        "url": "https://signin.merill.net/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "EntraScopes",
+        "url": "https://entrascopes.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "EWS AppID Lookup",
+        "url": "https://ewsappid.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "fivenumber tools",
+        "url": "https://tools.fivenumber.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Generate autounattend.xml files for Windows 10/11",
+        "url": "https://schneegans.de/windows/unattend-generator/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Get Security Done",
+        "url": "https://dcaddick.github.io/gsd_public/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "GetCurrent",
+        "url": "https://updates.getcurrent.cloud",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "GPORais - Group Policy search and registry exports",
+        "url": "https://gporais.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Graph Permissions Explorer",
+        "url": "https://graphpermissions.merill.net/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Group Policy Search",
+        "url": "https://gpsearch.azurewebsites.net/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Intune Changelog",
+        "url": "https://www.intunechangelog.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Intune dsregcmd Analyzer",
+        "url": "https://www.intunediag.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Intune EAM App Catalog",
+        "url": "https://eam.drung.dev/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Intune Settings Catalog Viewer",
+        "url": "https://intunesettings.app/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "IntuneDiff",
+        "url": "https://intunediff.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "IntuneGet",
+        "url": "https://www.intuneget.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "IntuneMaps",
+        "url": "https://intunemaps.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Kiosk Overseer",
+        "url": "https://kioskoverseer.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "KQL Search",
+        "url": "https://www.kqlsearch.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "MacPPPC",
+        "url": "https://macpppc.com",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Managed Google Play store",
+        "url": "https://play.google.com/work",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Microsoft 365 Custom CSS Designer",
+        "url": "https://ms365-css-designer.vercel.app",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Microsoft Acronyms Glossary",
+        "url": "https://tpm.ms/TLA",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Microsoft Certification Hub",
+        "url": "https://msfthub.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Microsoft Mac Downloads",
+        "url": "https://mofa.cocolabs.dev",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Microsoft Portals",
+        "url": "https://msportals.io/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "MicrosoftRadar",
+        "url": "https://microsoftradar.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Microsoft365DSC",
+        "url": "https://microsoft365dsc.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "MSIinfo",
+        "url": "https://www.msiinfo.com",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "MSShells PowerShell modules for Microsoft 365 / Azure",
+        "url": "https://msshells.gorzelany.net/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "M365 Visual Roadmap, provides a visual representation of the Microsoft 365 Roadmap",
+        "url": "https://m365visualroadmap.net/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Office 365 ATP Safe Links Decoder",
+        "url": "https://o365atp.com",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Office 365 Roadmap Watch",
+        "url": "https://www.roadmapwatch.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Online link generator for Microsoft Store",
+        "url": "https://store.rg-adguard.net/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Permissions Helper",
+        "url": "https://permissions.factorlabs.pl/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "REG2PS",
+        "url": "https://reg2ps.azurewebsites.net/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Regular Expressions 101",
+        "url": "https://regex101.com",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Samsung Knox",
+        "url": "https://www.samsungknox.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Search aka.ms",
+        "url": "https://akams.fyi/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "sub2tenant - Find the tenant for an Azure subscription ID",
+        "url": "https://sub2tenant.com/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "Tenant Availability Check",
+        "url": "https://o365.rocks",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "URL Defanger",
+        "url": "https://trustifi.com/url-defang-tool/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "What is my Microsoft Azure and Office 365 tenant ID ?",
+        "url": "https://www.whatismytenantid.com",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "winstall",
+        "url": "https://winstall.app/",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Portals"
+      },
+      {
+        "name": "M365PSProfile",
+        "url": "https://www.powershellgallery.com/packages/M365PSProfile/0.5.0",
+        "section": "3rd Party",
+        "group": "Non-Microsoft Owned 3rd Party Scripts"
+      }
+    ],
+    "updated": []
+  },
+  {
     "date": "2026-12-24",
     "added": [
       {
