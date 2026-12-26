@@ -375,6 +375,12 @@
         "iconUrl": ""
       },
       {
+        "portalName": "Unused Microsoft 365 License Finder",
+        "primaryURL": "https://tekautomations.com/unused-license-finder/",
+        "note": "Tanner Sprague. Lists idle paid licenses from an Active users CSV",
+        "iconUrl": ""
+      },
+      {
         "portalName": "URL Defanger",
         "primaryURL": "https://trustifi.com/url-defang-tool/",
         "iconUrl": ""
