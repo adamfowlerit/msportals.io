@@ -1,0 +1,27 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>runner</title><body style="margin:0"><pre id="out" style="white-space:pre-wrap;font-size:11px"></pre>
+<script src="cases_ms.js"></script>
+<script>
+const out = document.getElementById("out"), sleep = ms => new Promise(r => setTimeout(r, ms));
+async function run(c) {
+  const f = document.createElement("iframe");
+  f.style = `position:fixed;top:0;left:0;border:0;z-index:9;background:#fff;width:${c.w || 1440}px;height:${c.h || 900}px`;
+  document.body.append(f);
+  try {
+    if (c.stream) { // write the page in pieces with pauses, like a slow connection
+      const html = await (await fetch(c.url)).text(), d = f.contentDocument, n = c.stream;
+      d.open();
+      const src = html.replace("<head>", `<head><base href="${new URL(c.url, location.href).href}">`);
+      const head = src.indexOf("</header>") + 9; // the header arrives first
+      const cuts = [0, head]; for (let i = 1; i <= n; i++) cuts.push(head + Math.round((src.length - head) * i / n));
+      for (let i = 1; i < cuts.length; i++) { d.write(src.slice(cuts[i - 1], cuts[i])); await sleep(250); }
+      d.close(); await sleep(1800);
+    } else { const l = new Promise(r => f.onload = r); f.src = c.url; await Promise.race([l, sleep(20000)]); await sleep(c.settle || 1800); }
+    const w = f.contentWindow, ls = w.__ls || [];
+    const r = { cls: +ls.filter(e => !e[2]).reduce((a, e) => a + e[1], 0).toFixed(4), shifts: ls.filter(e => e[1] > 0.0005).slice(0, 4), errs: w.__errs, y: Math.round(w.scrollY) };
+    if (c.checks !== false && w.__checks) r.checks = await w.__checks(c.arg);
+    out.textContent += "\n" + c.name + ": " + JSON.stringify(r);
+  } catch (e) { out.textContent += "\n" + c.name + ": RUNNER ERROR " + e; }
+  f.remove();
+}
+(async () => { await sleep(1500); const only = new URLSearchParams(location.search).get("only"); for (const c of cases) if (!only || c.name.includes(only)) await run(c); out.textContent += "\nALL DONE"; })();
+</script>

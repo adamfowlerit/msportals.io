@@ -125,7 +125,7 @@
   let portalData = null;
   function loadPortalData() {
     if (!portalData) {
-      portalData = fetch((location.pathname.split("/").slice(0,-1).join("/"))+"/assets/data/portals.json" + scriptVersion).then((response) => {
+      portalData = fetch(document.baseURI.replace(/[^/]*([?#].*)?$/,"")+"assets/data/portals.json" + scriptVersion).then((response) => {
         if (!response.ok) throw new Error(response.status);
         return response.json();
       });

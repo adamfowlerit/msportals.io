@@ -3,20 +3,10 @@
 
 <head>
 <meta name="robots" content="noindex"><script>
-window.__ls=[];
-const __d=n=>{if(!n)return"?";const e=n.nodeType===3?n.parentElement:n;return e?e.tagName+(e.id?"#"+e.id:"")+(e.className&&e.className.split?"."+e.className.split(" ")[0]:""):"gone"};
-new PerformanceObserver(l=>{for(const e of l.getEntries())window.__ls.push({t:Math.round(e.startTime),v:+e.value.toFixed(4),input:e.hadRecentInput,src:e.sources.map(s=>__d(s.node)+" y"+Math.round(s.previousRect.y)+"->"+Math.round(s.currentRect.y)+" x"+Math.round(s.previousRect.x)+"->"+Math.round(s.currentRect.x)).join("; ")})}).observe({type:"layout-shift",buffered:true});
-window.__errs=[];addEventListener("error",e=>{if(e.message)window.__errs.push(e.message)});
-addEventListener("load",()=>setTimeout(async()=>{
- const tot=window.__ls.filter(e=>!e.input).reduce((a,e)=>a+e.v,0);
- const p=document.createElement("pre");p.id="probe";p.style="position:fixed;bottom:0;left:0;z-index:99;background:#fff;color:#000;max-width:100vw;white-space:pre-wrap;margin:0;font-size:11px";
- const paint=performance.getEntriesByType("paint").map(e=>e.name+" "+Math.round(e.startTime)).join(", ");
- const dcl=Math.round(performance.getEntriesByType("navigation")[0].domContentLoadedEventEnd);
- let extra="";if(window.__checks)try{extra="\nCHECKS "+JSON.stringify(await window.__checks(),null,1)}catch(x){extra="\nCHECK ERROR "+x}
- p.textContent="CLS "+tot.toFixed(4)+" | window "+innerWidth+"x"+innerHeight+" | scrollY "+Math.round(scrollY)+" | "+paint+" | DCL "+dcl+" | errors "+JSON.stringify(window.__errs)+"\n"+window.__ls.map(e=>JSON.stringify(e)).join("\n")+extra;
- document.documentElement.append(p);document.title='CLS '+tot.toFixed(4)},2500));
+window.__ls=[];window.__errs=[];addEventListener("error",e=>{if(e.message)__errs.push(e.message)});
+const __d=n=>{if(!n)return"?";const e=n.nodeType===3?n.parentElement:n;return e?e.tagName+(e.id?"#"+e.id:"")+(typeof e.className==="string"&&e.className?"."+e.className.split(" ")[0]:""):"gone"};
+new PerformanceObserver(l=>{for(const e of l.getEntries())__ls.push([Math.round(e.startTime),+e.value.toFixed(4),e.hadRecentInput?"input":"",e.sources.slice(0,3).map(s=>__d(s.node)+" y"+Math.round(s.previousRect.y)+">"+Math.round(s.currentRect.y)+" x"+Math.round(s.previousRect.x)+">"+Math.round(s.currentRect.x)).join("; ")])}).observe({type:"layout-shift",buffered:true});
 </script>
-<script src="checks.js"></script>
     
 
 
@@ -44,9 +34,9 @@ addEventListener("load",()=>setTimeout(async()=>{
     <meta name="twitter:description" content="An aggregation of all of the Microsoft Portals we could find." />
     <meta name="twitter:image" content="https://msportals.io/images/O365_Admin_Green.png" />
     <title>User Portals</title><link rel="canonical" href="http://msportals.io/userportals.html" /><meta property="og:url" content="http://msportals.io/userportals.html" />
-</head>
+<script src="checks.js" defer></script></head>
 
-<body aria-hidden="true">
+<body>
 
     <header>
         <div class="container">
