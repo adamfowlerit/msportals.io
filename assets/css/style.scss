@@ -392,6 +392,15 @@ a.portal-whatsnew:hover {
   transition: transform 0.15s;
 }
 
+/* drawn here and not in the page text, so they stay out of the section links and names */
+.group-toggle-icon::before {
+  content: "\25BE";
+}
+
+.group-count::before {
+  content: attr(data-count);
+}
+
 .portal-group.collapsed .group-toggle-icon {
   transform: rotate(-90deg);
 }
@@ -430,8 +439,9 @@ a.portal-whatsnew:hover {
   margin: 0 0 25px;
 }
 
-.group-tools[hidden] {
-  display: none;
+/* a search link hides the list until the quick filter has run */
+.filter-pending #main_content {
+  visibility: hidden;
 }
 
 .group-nav {

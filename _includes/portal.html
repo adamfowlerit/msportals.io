@@ -15,8 +15,9 @@
   {% if new_count == 0 %}{% continue %}{% endif %}
 {% endif %}
 
-<div class="portal-group" hidden>
-    <h2>{{ group.groupName }}</h2>
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide {{ group.groupName | strip | escape }}"><span class="group-toggle-icon" aria-hidden="true"></span></button>{{ group.groupName }}<span class="group-count" data-count="{% if include.dedupe %}{{ new_count }}{% else %}{{ group.portals.size }}{% endif %}"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
     {% for portal in group.portals %}
     {% if include.dedupe %}
       {% assign url_key = portal.primaryURL | strip | downcase | prepend: '|' | append: '|' | replace: '/|', '|' %}
