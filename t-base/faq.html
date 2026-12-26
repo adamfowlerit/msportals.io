@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><script>
+window.__ls=[];window.__errs=[];addEventListener("error",e=>{if(e.message)__errs.push(e.message)});
+const __d=n=>{if(!n)return"?";const e=n.nodeType===3?n.parentElement:n;return e?e.tagName+(e.id?"#"+e.id:"")+(typeof e.className==="string"&&e.className?"."+e.className.split(" ")[0]:""):"gone"};
+new PerformanceObserver(l=>{for(const e of l.getEntries())__ls.push([Math.round(e.startTime),+e.value.toFixed(4),e.hadRecentInput?"input":"",e.sources.slice(0,3).map(s=>__d(s.node)+" y"+Math.round(s.previousRect.y)+">"+Math.round(s.currentRect.y)+" x"+Math.round(s.previousRect.x)+">"+Math.round(s.currentRect.x)).join("; ")])}).observe({type:"layout-shift",buffered:true});
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ - Tools.MSPortals.io - Community Tools for Microsoft Administrators</title>
+<meta name="description" content="What a tool needs to be listed on tools.msportals.io, what the labels mean, and how to suggest a tool or question a listing.">
+<link rel="stylesheet" href="style.css?v=9">
+<link rel="describedby" type="text/plain" href="./llms.txt" title="Tool lists for AI apps">
+<script>window.dataLayer=[];function gtag(){dataLayer.push([...arguments])}</script>
+<script src="checks.js" defer></script></head>
+<body>
+<header><div class="wrap">
+  <h1>Tools.MSPortals.io - Community Tools for Microsoft Administrators</h1>
+  <p class="sub">Frequently asked questions</p>
+  <nav><a href="./">Tools</a> <a href="faq.html" aria-current="page">FAQ</a> <a href="https://github.com/adamfowlerit/tools.msportals.io/issues/new?template=suggest-tool.yml">Suggest a tool</a> <a href="https://msportals.io/">MSPortals.io</a></nav>
+</div></header>
+<div class="wrap faq">
+  <div class="actions">
+    <a class="action main" href="https://github.com/adamfowlerit/tools.msportals.io/issues/new?template=suggest-tool.yml">Suggest a tool</a>
+    <a class="action" href="https://github.com/adamfowlerit/tools.msportals.io/issues/new?template=query-listing.yml">Question a listing</a>
+  </div>
+  <p>Both open a short form on GitHub. You need a free GitHub account, and what you write is public.</p>
+
+  <h2 id="what-is-a-tool">What is a tool?</h2>
+  <p>For this site, a tool is something you use to get a job done with a Microsoft product. You give it something to work on, run it, or look something up in it, and it gives you a result: an answer, a report, a file or a change. It can be a website, a desktop app, a PowerShell module, a command line tool, a browser or editor extension, or an MCP server.</p>
+  <p>Something you only read, such as a blog post, a guide or a fixed checklist, isn't a tool. A reference site you can search is.</p>
+  <p>To be listed, a tool also needs to meet all of these:</p>
+  <ul>
+    <li><b>It helps people who look after Microsoft products</b>, such as Microsoft 365, Entra, Intune, Azure, Windows or Power Platform. A tool that end users can use too is fine, as long as an admin would use it for work. <a href="#ai">AI/MCP tools</a> are the one exception.</li>
+    <li><b>It's free to use.</b> A free level that doesn't run out is fine even if there are paid options, and gets a "Free tier" label. Microsoft's own <a href="#ai">MCP servers</a> are an exception.</li>
+    <li><b>It works</b>, and its link goes to the tool itself.</li>
+    <li><b>It says what it does</b>, so people can decide whether to trust it.</li>
+  </ul>
+
+  <h2 id="github">What about tools on GitHub?</h2>
+  <p>As well as the points above, a project needs 25 stars or more. One with fewer can still be listed if all of these are true:</p>
+  <ul>
+    <li>It was updated in the last year, or its owner has archived it on purpose rather than abandoned it.</li>
+    <li>Its licence allows use at work.</li>
+    <li>Its README explains what it does.</li>
+  </ul>
+
+  <h2 id="websites">What about tools that are websites?</h2>
+  <ul>
+    <li><b>It does a real job for a Microsoft admin.</b> Games, timers and general utilities aren't listed.</li>
+    <li><b>It does something.</b> You give it input, or it shows live or searchable information. Fixed checklists and articles aren't listed.</li>
+    <li><b>It's current.</b> It was updated in the last year, or it does one finished job and still works.</li>
+    <li><b>It says where your data goes</b>, if you paste in anything about your tenant.</li>
+    <li><b>It says who makes it.</b> We look for a named person or company, and not having one counts against it.</li>
+  </ul>
+
+  <h2 id="ai">What are the AI/MCP tools?</h2>
+  <p>They let an AI assistant or agent work with a Microsoft product, for example through an MCP server or a set of skills. Some only reach one person's mail, files or notes, which would normally make them end user tools. They're listed anyway, because admins get asked about connecting AI assistants to Microsoft 365. Microsoft's own MCP servers are listed even if they need a paid product or charge for use, and the card says so. Tools for managing or building Copilot and AI are under "Copilot and AI", and some tools are in both.</p>
+
+  <h2>Are PowerShell scripts listed?</h2>
+  <p>Modules and toolkits are, if they're looked after: published somewhere people can get them, documented, and meeting the <a href="#github">GitHub rules</a> if that's where they live. One-off scripts and snippets from blog posts aren't, however handy they are, because there are thousands of them and nobody is keeping most of them working.</p>
+
+  <h2>What about a site or download with lots of tools in it?</h2>
+  <p>It gets one entry, and its card names the tools inside that suit Microsoft admins. Search looks at those names too, so searching for "Autoruns" finds Sysinternals Suite.</p>
+
+  <h2>What isn't listed?</h2>
+  <ul>
+    <li>Tools that are only for end users, such as wallpaper and taskbar customisers, or everyday add-ons for Office and Teams.</li>
+    <li>Trials, or anything that's only free for a limited time.</li>
+    <li>Phishing or attack tools, and anything that gets around activation or licensing.</li>
+    <li>Microsoft's own portals. Those are on <a href="https://msportals.io/">MSPortals.io</a>. Free Microsoft downloads and command line tools are listed here, marked "Made by Microsoft".</li>
+    <li>One-off scripts and blog snippets.</li>
+    <li>Blogs, newsletters, podcasts and videos.</li>
+  </ul>
+
+  <h2>How do I suggest a tool?</h2>
+  <p>Fill in the <a href="https://github.com/adamfowlerit/tools.msportals.io/issues/new?template=suggest-tool.yml">suggestion form</a>. Suggesting your own tool is fine, just say that it's yours.</p>
+
+  <h2>Something listed is wrong. How do I report it?</h2>
+  <p>Use the <a href="https://github.com/adamfowlerit/tools.msportals.io/issues/new?template=query-listing.yml">listing form</a>. That covers broken links, wrong labels, tools that aren't free any more and anything that looks unsafe.</p>
+
+  <h2>It's my tool. Can I have it changed or removed?</h2>
+  <p>Yes. Use the <a href="https://github.com/adamfowlerit/tools.msportals.io/issues/new?template=query-listing.yml">listing form</a> and say what you'd like changed.</p>
+
+  <h2 id="labels">What do the access labels mean?</h2>
+  <ul>
+    <li><b>No access or data needed:</b> you can use it without giving it anything.</li>
+    <li><b>Paste or type:</b> you put your own data in. The rest of the label says where we saw that data go, or that we haven't tested it. "Nothing sent in our test" means one run with made-up data showed nothing leaving the browser. That isn't a guarantee, so don't paste real secrets.</li>
+    <li><b>Sign-in optional</b> or <b>Needs a sign-in:</b> some or all of it needs an account. Check which permissions it asks for before you approve them.</li>
+    <li><b>Install or run it:</b> it runs on your own computer or server.</li>
+    <li><b>Can write to your tenant:</b> it can change or delete things, going by its documentation. A tool without this label isn't guaranteed to be read-only.</li>
+  </ul>
+
+  <h2>Are these tools safe?</h2>
+  <p>We can't promise that. Labels come from each tool's public pages and code, and most tools haven't been installed or signed in to. Being listed isn't an endorsement, so check a tool yourself before you give it data or access.</p>
+
+  <h2>How are links kept up to date?</h2>
+  <p>Every link is requested automatically once a week, and dead ones are raised as an issue to fix.</p>
+
+  <h2>Is this a Microsoft site?</h2>
+  <p>No. It's part of <a href="https://msportals.io/about/">MSPortals.io</a>, which isn't owned or endorsed by Microsoft. Both sites were set up and are owned by <a href="https://adamfowlerit.com">Adam Fowler</a>.</p>
+</div>
+</body>
+</html>

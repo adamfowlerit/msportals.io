@@ -1,0 +1,40 @@
+# Community tools for Microsoft admins
+
+> 2172 free tools for people who run Microsoft 365, Entra, Intune, Azure, Windows and related products, from the community and from Microsoft. A community list, not run by Microsoft.
+
+Use it to find a free tool for a Microsoft admin job. Each entry says what the tool does and what access it needs. The lists are rebuilt whenever the site changes. The full lists are large, so start with one product if you can.
+
+## Tools by product
+
+- [Windows](https://tools.msportals.io/lists/windows.txt): 692 tools
+- [PowerShell](https://tools.msportals.io/lists/powershell.txt): 514 tools
+- [Azure](https://tools.msportals.io/lists/azure.txt): 492 tools
+- [Security](https://tools.msportals.io/lists/security.txt): 325 tools
+- [Copilot and AI](https://tools.msportals.io/lists/copilot-and-ai.txt): 239 tools
+- [Microsoft 365](https://tools.msportals.io/lists/microsoft-365.txt): 238 tools
+- [Intune](https://tools.msportals.io/lists/intune.txt): 211 tools
+- [AI/MCP](https://tools.msportals.io/lists/ai-mcp.txt): 204 tools
+- [Entra](https://tools.msportals.io/lists/entra.txt): 190 tools
+- [SQL Server](https://tools.msportals.io/lists/sql-server.txt): 155 tools
+- [Dynamics 365](https://tools.msportals.io/lists/dynamics-365.txt): 110 tools
+- [Power BI](https://tools.msportals.io/lists/power-bi.txt): 103 tools
+- [Power Platform](https://tools.msportals.io/lists/power-platform.txt): 98 tools
+- [Exchange](https://tools.msportals.io/lists/exchange.txt): 64 tools
+- [Terraform](https://tools.msportals.io/lists/terraform.txt): 46 tools
+- [Defender](https://tools.msportals.io/lists/defender.txt): 44 tools
+- [SharePoint](https://tools.msportals.io/lists/sharepoint.txt): 44 tools
+- [Apple](https://tools.msportals.io/lists/apple.txt): 30 tools
+- [Teams](https://tools.msportals.io/lists/teams.txt): 28 tools
+- [Purview](https://tools.msportals.io/lists/purview.txt): 22 tools
+- [Licensing](https://tools.msportals.io/lists/licensing.txt): 11 tools
+- [Training](https://tools.msportals.io/lists/training.txt): 7 tools
+
+## Full list
+
+- [All tools as text](https://tools.msportals.io/tools.txt): one tool per line
+- [All tools as JSON](https://tools.msportals.io/tools.json): the same tools, plus who makes them and links to source code
+
+## About
+
+- [FAQ](https://tools.msportals.io/faq.html): what a tool needs to be listed, and how to suggest or question one
+- [MSPortals.io](https://msportals.io/llms.txt): a directory of Microsoft portals
