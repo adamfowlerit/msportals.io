@@ -68,8 +68,7 @@ function importSavedLinks(file) {
           }
           addLinkToLocalStorage(portal);
         });
-      removeSavedLinksHTML();
-      generateSavedLinksHTML();
+      window.location.reload(); // shows the new links with the B2B Tenant ID filled in
     } catch (e) {
       alert("That file doesn't look like an msportals.io favourites export.");
     }
@@ -106,6 +105,116 @@ function generateSavedLinksToolbar(entry, hasLinks) {
   entry.appendChild(toolbar);
 }
 
+// One saved link, laid out like a row on the portal pages
+function createSavedLinkRow(portal) {
+  const portalRow = document.createElement("div");
+  portalRow.classList = "portal";
+
+  const portalRowName = document.createElement("span");
+  portalRowName.classList = "portal-name";
+
+  const portalRemove = document.createElement("button");
+  portalRemove.type = "button";
+  portalRemove.classList = "portal-remove";
+  portalRemove.dataset.href = portal.primaryURL;
+  portalRemove.title = "Remove from favourites";
+  portalRemove.setAttribute("aria-label", "Remove " + portal.portalName + " from favourites");
+  portalRemove.innerText = "➖";
+  portalRemove.addEventListener("click", () => {
+    removeLinkFromLocalStorage(portal.primaryURL);
+    afterSavedLinkRemoved(portalRow);
+  });
+
+  portalRowName.appendChild(portalRemove);
+  portalRowName.appendChild(document.createTextNode(" " + portal.portalName));
+
+  portalRow.appendChild(portalRowName);
+
+  if (portal.note) {
+    const portalNote = document.createElement("span");
+    portalNote.classList = "portal-note";
+    portalNote.textContent = " " + portal.note;
+    portalRowName.appendChild(portalNote);
+  }
+
+  const portalDetails = document.createElement("div");
+  portalDetails.classList = "portal-details";
+
+  const portalCopy = document.createElement("button");
+  portalCopy.type = "button";
+  portalCopy.classList = "portal-copy";
+  portalCopy.dataset.url = portal.primaryURL;
+  portalCopy.title = "Copy link";
+  portalCopy.setAttribute("aria-label", "Copy link to " + portal.portalName);
+  portalCopy.textContent = "⧉";
+  portalDetails.appendChild(portalCopy);
+
+  const portalURLSpan = document.createElement("span");
+  portalURLSpan.classList = "portal-url";
+
+  const portalURL = document.createElement("a");
+  portalURL.href = portal.primaryURL;
+  portalURL.target = "_blank";
+  portalURL.title = portal.primaryURL;
+  portalURL.innerText = shortUrlText(portal.primaryURL);
+
+  portalURLSpan.appendChild(portalURL);
+  portalDetails.appendChild(portalURLSpan);
+
+  if (portal.menu && portal.secondaryURLs) {
+    portalDetails.appendChild(createPortalMenu(portal));
+  } else if (portal.secondaryURLs) {
+    const portalSecondaryURLs = document.createElement("span");
+    portalSecondaryURLs.classList = "portal-secondary-urls";
+    portalSecondaryURLs.innerHTML = "&ensp;• ";
+
+    portal.secondaryURLs.forEach((url) => {
+      const secondaryURL = document.createElement("a");
+      secondaryURL.classList.add("btn-secondary", "btn");
+      if (url.icon === "B2B") secondaryURL.classList.add("btn-B2B"); // the B2B Tenant ID box fills these in
+      secondaryURL.href = url.url;
+      secondaryURL.target = "_blank";
+      secondaryURL.innerText = url.icon;
+      portalSecondaryURLs.appendChild(secondaryURL);
+    });
+
+    portalDetails.appendChild(portalSecondaryURLs);
+  }
+
+  portalRow.appendChild(portalDetails);
+  return portalRow;
+}
+
+// Take the row off the page, along with its group if that was the last one in it
+function afterSavedLinkRemoved(row) {
+  const group = row.closest(".portal-group");
+  row.remove();
+  if (!group.querySelector(".portal")) group.remove();
+  const count = group.querySelector(".group-count");
+  if (count) count.dataset.count = group.querySelectorAll(".portal").length;
+  // the favourites page explains how to add links once there are none left
+  if (!document.getElementById("search") && !document.querySelector(".portal-group")) {
+    removeSavedLinksHTML();
+    generateSavedLinksHTML();
+  }
+}
+
+// The home page starts with the visitor's saved links, if there are any. Called as the page is read, so nothing moves later.
+function showSavedLinksOnHome(marker) {
+  const savedLinks = readLocalStorageToArray(savedLinksKey);
+  if (!Array.isArray(savedLinks) || savedLinks.length === 0) return;
+
+  const group = document.createElement("div");
+  group.className = "portal-group saved-links";
+  group.innerHTML =
+    '<h2><button type="button" class="group-toggle" aria-label="Show or hide Your Saved Links"><span class="group-toggle-icon" aria-hidden="true"></span></button>' +
+    'Your Saved Links<span class="group-count"></span></h2>';
+  group.querySelector(".group-count").dataset.count = savedLinks.length;
+  savedLinks.forEach((portal) => group.appendChild(createSavedLinkRow(portal)));
+  marker.before(group);
+  startGroup(group);
+}
+
 function generateSavedLinksHTML() {
   let savedLinks = readLocalStorageToArray(savedLinksKey);
   const entry = document.getElementsByClassName("entry")[0];
@@ -128,90 +237,11 @@ function generateSavedLinksHTML() {
       portalGroup.appendChild(heading);
 
       groupPortals.forEach((portal) => {
-        portalRow = document.createElement("div");
-        portalRow.classList = "portal";
-
-        portalRowName = document.createElement("span");
-        portalRowName.classList = "portal-name";
-
-        portalRemove = document.createElement("button");
-        portalRemove.type = "button";
-        portalRemove.classList = "portal-remove";
-        portalRemove.dataset.href = portal.primaryURL;
-        portalRemove.title = "Remove from favourites";
-        portalRemove.setAttribute("aria-label", "Remove " + portal.portalName + " from favourites");
-        portalRemove.innerText = "➖";
-
-        portalRowName.appendChild(portalRemove);
-        portalRowName.appendChild(document.createTextNode(" " + portal.portalName));
-
-        portalRow.appendChild(portalRowName);
-        portalGroup.appendChild(portalRow);
-
-        if (portal.note) {
-          portalNote = document.createElement("span");
-          portalNote.classList = "portal-note";
-          portalNote.textContent = " " + portal.note;
-          portalRowName.appendChild(portalNote);
-        }
-
-        portalDetails = document.createElement("div");
-        portalDetails.classList = "portal-details";
-
-        portalCopy = document.createElement("button");
-        portalCopy.type = "button";
-        portalCopy.classList = "portal-copy";
-        portalCopy.dataset.url = portal.primaryURL;
-        portalCopy.title = "Copy link";
-        portalCopy.setAttribute("aria-label", "Copy link to " + portal.portalName);
-        portalCopy.textContent = "⧉";
-        portalDetails.appendChild(portalCopy);
-
-        portalURLSpan = document.createElement("span");
-        portalURLSpan.classList = "portal-url";
-
-        portalURL = document.createElement("a");
-        portalURL.href = portal.primaryURL;
-        portalURL.target = "_blank";
-        portalURL.title = portal.primaryURL;
-        portalURL.innerText = shortUrlText(portal.primaryURL);
-
-        portalURLSpan.appendChild(portalURL);
-        portalDetails.appendChild(portalURLSpan);
-
-        if (portal.menu && portal.secondaryURLs) {
-          portalDetails.appendChild(createPortalMenu(portal));
-        } else if (portal.secondaryURLs) {
-          portalSecondaryURLs = document.createElement("span");
-          portalSecondaryURLs.classList = "portal-secondary-urls";
-          portalSecondaryURLs.innerHTML = "&ensp;• ";
-
-          portal.secondaryURLs.forEach((url) => {
-            secondaryURL = document.createElement("a");
-            secondaryURL.classList.add("btn-secondary", "btn");
-            secondaryURL.href = url.url;
-            secondaryURL.target = "_blank";
-            secondaryURL.innerText = url.icon;
-            portalSecondaryURLs.appendChild(secondaryURL);
-          });
-
-          portalDetails.appendChild(portalSecondaryURLs);
-        }
-
-        portalRow.appendChild(portalDetails);
+        portalGroup.appendChild(createSavedLinkRow(portal));
       });
     });
 
     applyMenuPicks();
-
-    Array.from(document.getElementsByClassName("portal-remove")).forEach((e) =>
-      e.addEventListener("click", (event) => {
-        let removePortalURL = event.currentTarget.dataset.href;
-        removeLinkFromLocalStorage(removePortalURL);
-        removeSavedLinksHTML();
-        generateSavedLinksHTML();
-      })
-    );
   } else {
     entry.innerHTML = "You haven't added any links for your favorites page.<br/>"
     entry.innerHTML += "Click the <span style='color: red;'>❤</span> next to a portal name to add some, then come back!<br/>";

@@ -420,6 +420,15 @@ a.portal-whatsnew:hover {
   display: none;
 }
 
+/* search results shown first name the section they come from */
+.best-matches .portal-name[data-group]::after {
+  content: attr(data-group);
+  margin-left: 8px;
+  font-size: 0.8rem;
+  font-style: italic;
+  opacity: 0.7;
+}
+
 .group-count {
   font-size: 0.55em;
   vertical-align: middle;

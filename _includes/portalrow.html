@@ -1,0 +1,46 @@
+{% comment %} One portal row. The page including it sets portal, row_file (its data file) and row_position (group.portal, counted from 1) {% endcomment %}
+{% assign icon_src = portal.iconUrl %}
+{% if icon_src == blank or icon_src == '' or icon_src == nil %}
+  {% comment %} GitHub sites (github.com, .io, .blog, .dev, githubstatus.com...) and GitHub items hosted elsewhere, e.g. GH-xxx certifications {% endcomment %}
+  {% if portal.primaryURL contains 'github' or portal.portalName contains 'GitHub' %}
+    {% assign icon_src = '/images/github-mark.svg' %}
+  {% else %}
+    {% assign icon_src = '/images/portal-placeholder.svg' %}
+  {% endif %}
+{% endif %}
+{% comment %} Show a shortened URL; the full URL is still the link target, the tooltip and searchable {% endcomment %}
+{% assign url_text = portal.primaryURL | remove_first: 'https://' | remove_first: 'http://' %}
+{% if url_text.size > 48 %}{% assign url_text = url_text | slice: 0, 45 | append: '…' %}{% endif %}
+<div class="portal">
+    <span class="portal-name">
+        <img class="portal-icon"
+             src="{{ icon_src }}"
+             alt=""
+             loading="lazy"
+             onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+        <button type="button" class="portal-add" title="Save to favourites" data-s="{{ row_file }}" data-g="{{ row_position }}">❤</button>
+        {{portal.portalName}} {% if portal.note %}
+        <span class="portal-note">{{ portal.note }}</span>
+        {% endif %}
+    </span>
+    <div class="portal-details">
+        <button type="button" class="portal-copy" title="Copy link">⧉</button>
+        <span class="portal-url">
+            <a href="{{portal.primaryURL}}" target="_blank" title="{{ portal.primaryURL | escape }}">{{ url_text }}</a>
+        </span>
+        {% if portal.menu and portal.secondaryURLs %}
+        {% comment %} "menu": "region" shows the secondary URLs as a drop-down. favorites.js remembers the last one picked {% endcomment %}
+        <details class="portal-menu" data-menu="{{ portal.menu | escape }}">
+            <summary class="btn-secondary btn">Pick a {{ portal.menu | escape }}</summary>
+            <span class="portal-menu-list">{% for secondary in portal.secondaryURLs %}
+                <a href="{{secondary.url}}" target="_blank">{{secondary.icon}}</a>{% endfor %}
+            </span>
+        </details>
+        {% elsif portal.secondaryURLs %}
+        <span class="portal-secondary-urls">
+            &ensp;• {% for secondary in portal.secondaryURLs %}<a class="btn-{{secondary.icon}} btn-secondary btn"
+                href="{{secondary.url}}" target="_blank">{{secondary.icon}}</a>&thinsp;{% endfor %}
+        </span>
+        {% endif %}
+    </div>
+</div>

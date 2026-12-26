@@ -1,0 +1,26 @@
+{% comment %} The most used portals, listed by address in the page's most_used setting. Their details come from the admin data file.
+   Each is added to shown_urls, so it isn't repeated in its own group. An address that no longer matches is left out here and stays in its group. {% endcomment %}
+{% capture most_used_rows %}
+{% for wanted in page.most_used %}
+  {% assign wanted_key = wanted | strip | downcase | prepend: '|' | append: '|' | replace: '/|', '|' %}
+  {% for group in site.data.portals.admin %}
+    {% assign groupidx = forloop.index %}
+    {% for portal in group.portals %}
+      {% assign url_key = portal.primaryURL | strip | downcase | prepend: '|' | append: '|' | replace: '/|', '|' %}
+      {% if url_key != wanted_key or shown_urls contains url_key %}{% continue %}{% endif %}
+      {% assign shown_urls = shown_urls | append: url_key %}
+      {% assign most_used_count = most_used_count | plus: 1 %}
+      {% assign row_file = 'admin' %}
+      {% assign row_position = groupidx | append: '.' | append: forloop.index %}
+      {% include portalrow.html %}
+    {% endfor %}
+  {% endfor %}
+{% endfor %}
+{% endcapture %}
+{% if most_used_count > 0 %}
+<div class="portal-group most-used">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Most Used Portals"><span class="group-toggle-icon" aria-hidden="true"></span></button>Most Used Portals<span class="group-count" data-count="{{ most_used_count }}"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    {{ most_used_rows }}
+</div>
+{% endif %}

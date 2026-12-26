@@ -8,15 +8,28 @@
   // Search text for every portal row, built once on the first filter instead of on every keystroke
   let portalIndex = null;
 
+  // Rows whose name matches the search are shown first, in a group of their own above the rest
+  const bestMatchLimit = 10;
+  let bestMatches = null;
+
   function buildPortalIndex() {
-    portalIndex = Array.from(document.querySelectorAll("div.portal-group")).map((group) => ({
+    returnBestMatches();
+    // Saved links on the home page repeat rows that are further down, so they aren't searched
+    portalIndex = Array.from(document.querySelectorAll("div.portal-group:not(.saved-links):not(.best-matches)")).map((group) => ({
       group: group,
       rows: Array.from(group.querySelectorAll("div.portal")).map((row) => {
         // all text and link targets, without http(s), joined with | so words can't match across fields
         let searchableString = row.textContent.trim().replace(/\s*\n\s*/g, "|");
         searchableString += "|" + Array.from(row.getElementsByTagName("a")).map((e) => e.href).join("|");
+        // the name on its own, without the note or buttons
+        const nameNodes = Array.from(row.querySelector(".portal-name").childNodes).filter((n) => n.nodeType === Node.TEXT_NODE);
+        const name = nameNodes.map((n) => n.textContent).join(" ").trim().replace(/\s+/g, " ").toUpperCase();
         return {
           row: row,
+          name: name,
+          // people search for "intune", not "microsoft intune"
+          shortName: name.replace(/^MICROSOFT (365 )?/, ""),
+          words: name.split(/[^A-Z0-9.#+]+/),
           text: searchableString.replace(/(https|http):\/\//gi, "").toUpperCase(),
           b2b: row.querySelector(".btn-B2B") !== null,
         };
@@ -24,8 +37,47 @@
     }));
   }
 
+  // 3: the name starts with the search, 2: it has every word searched for, 1: it has them inside longer words,
+  // 0: the match is only in the note or address
+  function nameScore(r, phrase, terms) {
+    if (r.name.startsWith(phrase) || r.shortName.startsWith(phrase)) return 3;
+    if (terms.every((term) => r.words.includes(term))) return 2;
+    return terms.every((term) => r.name.indexOf(term) !== -1) ? 1 : 0;
+  }
+
+  // Put rows back where they came from
+  function returnBestMatches() {
+    if (!bestMatches) return;
+    bestMatches.moved.forEach((m) => m.marker.replaceWith(m.row));
+    bestMatches.moved = [];
+    bestMatches.group.hidden = true;
+  }
+
+  function showBestMatches(rows) {
+    if (rows.length === 0) return;
+    if (!bestMatches) {
+      const group = document.createElement("div");
+      group.className = "portal-group best-matches";
+      group.innerHTML = '<h2>Best Matches<span class="group-count"></span></h2>';
+      document.querySelector("div.portal-group").before(group);
+      bestMatches = { group: group, moved: [] };
+    }
+    bestMatches.group.querySelector(".group-count").dataset.count = rows.length;
+    rows.forEach((r) => {
+      const marker = document.createComment("");
+      // the same name can be in several sections, such as US Gov, so each row says which one it's from
+      const from = r.row.closest(".portal-group");
+      if (!from.classList.contains("most-used")) r.row.querySelector(".portal-name").dataset.group = from.dataset.groupName;
+      r.row.replaceWith(marker);
+      bestMatches.group.appendChild(r.row);
+      bestMatches.moved.push({ row: r.row, marker: marker });
+    });
+    bestMatches.group.hidden = false;
+  }
+
   function showOnlyMatchedPortals() {
     if (!portalIndex) buildPortalIndex();
+    returnBestMatches();
     const query = (this.value || "").trim();
     const textFiltering = query.length >= 2;
     // "Only B2B links" (next to the B2B Tenant ID box) keeps just the portals with a B2B button
@@ -34,26 +86,44 @@
     const filtering = textFiltering || b2bOnly;
     // every word must match, in any order (e.g. "entra conditional")
     const terms = textFiltering ? query.toUpperCase().split(/\s+/).filter((t) => t.length > 0) : [];
+    const phrase = terms.join(" ");
     document.body.classList.toggle("filtering", filtering);
+    const savedLinks = document.querySelector(".saved-links");
+    if (savedLinks) savedLinks.hidden = filtering;
+
+    // Best name matches first; rows that score the same stay in page order
+    const best = [];
+    if (textFiltering) {
+      portalIndex.forEach((entry) =>
+        entry.rows.forEach((r) => {
+          if ((b2bOnly && !r.b2b) || !terms.every((term) => r.text.indexOf(term) !== -1)) return;
+          const score = nameScore(r, phrase, terms);
+          if (score > 0) best.push({ r: r, score: score });
+        })
+      );
+      best.sort((a, b) => b.score - a.score);
+      best.length = Math.min(best.length, bestMatchLimit);
+    }
+    const bestRows = best.map((b) => b.r);
+    const inBest = new Set(bestRows);
 
     let matches = 0;
-    let groupsShown = 0;
     portalIndex.forEach((entry) => {
       let shown = 0;
       entry.rows.forEach((r) => {
         const show = (!b2bOnly || r.b2b) && terms.every((term) => r.text.indexOf(term) !== -1);
         // only touch the page when a row actually changes
         if (r.row.hidden === show) r.row.hidden = !show;
-        if (show) shown++;
+        if (show) matches++;
+        if (show && !inBest.has(r)) shown++;
       });
       const hideGroup = shown === 0;
       if (entry.group.hidden !== hideGroup) entry.group.hidden = hideGroup;
-      matches += shown;
-      if (!hideGroup) groupsShown++;
     });
+    showBestMatches(bestRows);
 
     // Display message if no portals are found
-    document.getElementsByClassName("nomatches")[0].style = groupsShown === 0 ? "display: block;" : "display: none;";
+    document.getElementsByClassName("nomatches")[0].style = matches === 0 ? "display: block;" : "display: none;";
 
     // Show how many portals match
     const counter = document.getElementById("filter-count");
