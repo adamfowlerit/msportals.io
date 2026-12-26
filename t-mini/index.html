@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex"><script>
+window.__ls=[];window.__errs=[];addEventListener("error",e=>{if(e.message)__errs.push(e.message)});
+const __d=n=>{if(!n)return"?";const e=n.nodeType===3?n.parentElement:n;return e?e.tagName+(e.id?"#"+e.id:"")+(typeof e.className==="string"&&e.className?"."+e.className.split(" ")[0]:""):"gone"};
+new PerformanceObserver(l=>{for(const e of l.getEntries())__ls.push([Math.round(e.startTime),+e.value.toFixed(4),e.hadRecentInput?"input":"",e.sources.slice(0,3).map(s=>__d(s.node)+" y"+Math.round(s.previousRect.y)+">"+Math.round(s.currentRect.y)+" x"+Math.round(s.previousRect.x)+">"+Math.round(s.currentRect.x)).join("; ")])}).observe({type:"layout-shift",buffered:true});
+</script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="8998A20411C8467E85D2E8AB8C6B164E">
+<title>Tools.MSPortals.io - Community Tools for Microsoft Administrators</title>
+<link rel="canonical" href="https://tools.msportals.io/">
+<meta name="description" content="Free tools for Microsoft admins, from the community and from Microsoft, with labels showing what access each one wants.">
+<link rel="stylesheet" href="style.css?v=10">
+<link rel="describedby" type="text/plain" href="./llms.txt" title="Tool lists for AI apps">
+<script>window.dataLayer=[];function gtag(){dataLayer.push([...arguments])}</script>
+<script src="checks.js" defer></script></head>
+<body>
+<header><div class="wrap">
+  <h1>Tools.MSPortals.io - Community Tools for Microsoft Administrators</h1>
+  <p class="sub">Free tools for Microsoft admins, from the community and from Microsoft. Labels show what access each one wants, where we have checked.</p>
+  <nav><a href="./" aria-current="page">Tools</a> <a href="products/">Products</a> <a href="faq.html">FAQ</a> <a href="https://github.com/adamfowlerit/tools.msportals.io/issues/new?template=suggest-tool.yml">Suggest a tool</a> <a href="https://msportals.io/">MSPortals.io</a></nav>
+</div></header>
+<div class="wrap">
+  <div class="banner"><b>Before you use one:</b> check what it asks for before you approve it, and don't paste real secrets. Our labels come from public pages and code, not from signing in. <a href="faq.html#labels">What the labels mean</a></div>
+  <div class="searchbar"><input type="search" id="q" placeholder="Search tools..." aria-label="Search tools"></div>
+  <div class="chips" id="tags" role="group" aria-label="Product"></div>
+  <div class="selects">
+    <label>Type <select id="type"></select></label>
+    <label>Access it needs <select id="access"></select></label>
+    <label>Made by <select id="maker"></select></label>
+    <label>Price <select id="price"></select></label>
+  </div>
+  <div class="result"><div id="count" aria-live="polite"></div><button type="button" id="clear" hidden>Clear filters</button></div>
+  <section id="picks" hidden>
+    <p class="row-label" id="picks-label"></p>
+    <div id="picks-row"></div>
+    <p class="row-label">All tools, A to Z</p>
+  </section>
+  <div id="list"></div>
+  <footer>Listing a tool is not an endorsement. These tools are run by other people: check what you paste or grant before using one.<br>
+  Links were last requested on 23 December 2026. <a href="https://msportals.io/">MSPortals.io</a> &middot; <a href="faq.html">FAQ</a> &middot; <a href="https://github.com/adamfowlerit/tools.msportals.io/issues/new?template=suggest-tool.yml">Suggest a tool</a></footer>
+</div>
+<script>
+const tools = [{"n": "1PhoneMirror", "u": "https://msendpointmgr.com/2026/05/18/1phonemirror-free-screen-mirroring-tool-for-intune-admin/", "d": "Mirror a phone screen to your Windows PC.", "t": ["Intune"], "a": "i", "c": [["Simon Skotheimsvik", "https://github.com/MSEndpointMgr"]], "x": "", "b": "", "w": false, "s": "https://github.com/MSEndpointMgr/1PhoneMirror", "k": "Desktop app", "f": "", "m": false}, {"n": "Add PS1 to Launch Configuration", "u": "https://marketplace.visualstudio.com/items?itemName=Arxareon.add-ps1-to-launch-config", "d": "Add a PowerShell script to VS Code's debug list from the right-click menu.", "t": ["PowerShell"], "a": "i", "c": [["Arxareon", "https://github.com/Arxareon"]], "x": "", "b": "", "w": false, "s": "https://github.com/Arxareon/add-ps1-to-launch-config", "k": "Editor extension", "f": "", "m": false}, {"n": "AI Readiness Score for Power BI", "u": "https://github.com/fowzanmohamed/ai-readiness-score", "d": "Check whether Power BI models are ready for Fabric IQ.", "t": ["Power BI", "Copilot and AI"], "a": "s", "c": [["fowzanmohamed", "https://github.com/fowzanmohamed"]], "x": "", "b": "", "w": false, "s": "https://github.com/fowzanmohamed/ai-readiness-score", "k": "Command line", "f": "", "m": false}, {"n": "App Packager Desktop", "u": "https://github.com/jasonulbright/app-packager-desktop", "d": "Package common apps for Configuration Manager, Intune and WSUS.", "t": ["Windows", "Intune"], "a": "i", "c": [["Jason Ulbright", "https://github.com/jasonulbright"]], "x": "", "b": "", "w": true, "s": "https://github.com/jasonulbright/app-packager-desktop", "k": "Desktop app", "f": "", "m": false}, {"n": "Autopilotlens", "u": "https://autopilotlens.com", "d": "See which policies, apps and profiles apply to Autopilot devices.", "t": ["Intune"], "a": "s", "c": [["Morten Glimme", "https://autopilotlens.com"]], "x": "Has a demo without sign-in", "b": "Seen on its page", "w": false, "s": "", "k": "Web", "f": "", "m": false}, {"n": "AzSaveMoney", "u": "https://github.com/thgossler/AzSaveMoney", "d": "Find and tag unused Azure resources for deletion.", "t": ["Azure", "PowerShell"], "a": "i", "c": [["Thomas Gossler", "https://github.com/thgossler"]], "x": "", "b": "", "w": true, "s": "https://github.com/thgossler/AzSaveMoney", "k": "PowerShell", "f": "", "m": false}, {"n": "Azure DevOps Exporter", "u": "https://github.com/webdevops/azure-devops-exporter", "d": "Send Azure DevOps build and agent figures to Prometheus.", "t": ["Azure"], "a": "i", "c": [["WebDevOps", "https://github.com/webdevops"]], "x": "", "b": "", "w": false, "s": "https://github.com/webdevops/azure-devops-exporter", "k": "Command line", "f": "", "m": false}, {"n": "Azure IoT Edge for Linux on Windows", "u": "https://github.com/Azure/iotedge-eflow", "d": "Run Azure IoT Edge Linux modules on a Windows device.", "t": ["Azure", "Windows"], "a": "i", "c": [["Microsoft", "https://github.com/Azure"]], "x": "", "b": "", "w": false, "s": "https://github.com/Azure/iotedge-eflow", "k": "PowerShell", "f": "", "m": true}, {"n": "Azure Resource Manager MCP Server", "u": "https://github.com/Azure/Azure-Resource-Manager-MCP", "d": "Let an AI assistant query Azure resources and deploy templates.", "t": ["Azure", "Copilot and AI", "AI/MCP"], "a": "s", "c": [["Microsoft", "https://www.microsoft.com/"]], "x": "Preview.", "b": "", "w": true, "s": "https://github.com/Azure/Azure-Resource-Manager-MCP", "k": "AI agent tool", "f": "", "m": true}, {"n": "AzureBlog tools", "u": "https://azureblog.co.uk/tools/", "d": "Dozens of small Entra, Intune and Azure decoders, checkers and planners on one site.", "t": ["Entra", "Intune", "Azure", "Security"], "a": "p", "c": [["AzureBlog", "https://azureblog.co.uk/about/"]], "x": "Says tools run in your browser and need no sign-up", "b": "The site says so", "w": false, "s": "", "k": "Web", "f": "", "m": false, "i": ["AADSTS error lookup", "Access Map", "Activity log storyteller", "Am I affected?", "App permission risk check", "Attack Path Explorer", "Autopilot CSV checker", "Azure cost what-if", "Azure naming generator", "Azure Policy tester", "Azure subnet planner", "Bicep and ARM visualiser", "Certificate decoder", "Change request generator", "Conditional Access coverage matrix", "Conditional Access policy builder", "Conditional Access story mode", "Conditional Access visualiser", "Cyber Essentials readiness check", "Deadline calendar", "Deadline widget", "Dynamic group rule tester", "Email header analyser", "Email security checker", "Event ID lookup", "Graph permission explainer", "Graph query builder", "GUID lookup", "Identity converter", "Incident runbooks", "Intune and Autopilot error codes", "Intune policy conflict finder", "IP range checker", "JWT decoder", "KQL explainer", "KQL library", "KQL playground", "Least-privilege role finder", "Licence SKU lookup", "Microsoft 365 DNS checker", "MSOnline & AzureAD to Graph", "NSG rule tester", "PowerShell and Graph error explainer", "Private endpoint DNS zones", "Resource ID parser", "Role right-sizer", "SAML decoder", "Script library", "Secret expiry tracker", "Sign-in Investigator", "Sign-in KQL builder", "Sign-in log explainer", "Tenant drift checker", "Tenant health check", "Tenant ID lookup", "Timestamp converter", "Token flow theatre", "Troubleshooting wizards", "User comms templates", "VM size decoder", "What do I lose if I change licence?", "Which licence do I need?", "Who can do this?", "Win32 app command builder", "Windows Sandbox config builder"]}, {"n": "bicep-progress", "u": "https://github.com/ArtMeij/bicep-progress", "d": "Watch each resource as a Bicep deployment runs in Azure DevOps.", "t": ["Azure"], "a": "i", "c": [["ArtMeij", "https://github.com/ArtMeij"]], "x": "", "b": "", "w": true, "s": "https://github.com/ArtMeij/bicep-progress", "k": "Command line", "f": "", "m": false}, {"n": "cert-manager Key Vault Sync", "u": "https://github.com/rdvansloten/cert-manager-key-vault-sync", "d": "Copy Kubernetes certificates to Azure Key Vault.", "t": ["Azure"], "a": "i", "c": [["rdvansloten", "https://github.com/rdvansloten"]], "x": "", "b": "", "w": true, "s": "https://github.com/rdvansloten/cert-manager-key-vault-sync", "k": "Command line", "f": "", "m": false}, {"n": "CloudTwin", "u": "https://github.com/workflow-builder/orbiq-cloudtwin", "d": "Map Azure and other cloud resources, and see what's open to the internet.", "t": ["Azure", "Security"], "a": "i", "c": [["workflow-builder", "https://github.com/workflow-builder"]], "x": "Works from read-only snapshots on your own computer.", "b": "", "w": false, "s": "https://github.com/workflow-builder/orbiq-cloudtwin", "k": "Command line", "f": "", "m": false}, {"n": "Copilot AI Governance pack for Maester", "u": "https://github.com/chadmcox/maester-ai-governance-pack", "d": "Check Copilot, Copilot Studio and Agent 365 settings with Maester.", "t": ["Copilot and AI", "Security"], "a": "i", "c": [["chadmcox", "https://github.com/chadmcox"]], "x": "Add-on for Maester.", "b": "", "w": false, "s": "https://github.com/chadmcox/maester-ai-governance-pack", "k": "PowerShell", "f": "", "m": false}, {"n": "DataHub App for Copilot", "u": "https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots", "d": "Explore how your organisation uses Microsoft 365 Copilot and agents.", "t": ["Copilot and AI", "Microsoft 365"], "a": "i", "c": [["Microsoft", "https://github.com/microsoft"]], "x": "", "b": "", "w": false, "s": "https://github.com/microsoft/DataHub-App-for-Microsoft-Copilot-Agents-Cowork-and-Autopilots", "k": "Desktop app", "f": "", "m": true}, {"n": "DefenderForIdentity", "u": "https://www.powershellgallery.com/packages/DefenderForIdentity", "d": "Set up and test the audit settings Defender for Identity needs.", "t": ["Defender", "Security", "PowerShell"], "a": "i", "c": [["Microsoft", "https://www.powershellgallery.com/packages/DefenderForIdentity"]], "x": "", "b": "", "w": true, "s": "", "k": "PowerShell", "f": "", "m": true}, {"n": "DPI", "u": "https://github.com/devlead/DPI", "d": "List a project's dependencies and send them to Azure Monitor.", "t": ["Azure"], "a": "i", "c": [["Mattias Karlsson", "https://github.com/devlead"]], "x": "", "b": "", "w": true, "s": "https://github.com/devlead/DPI", "k": "Command line", "f": "", "m": false}, {"n": "Endpoint Toolbelt", "u": "https://github.com/soulbit-nl/endpoint-toolbelt", "d": "Lets staff fix common app install and Windows problems on Intune devices themselves.", "t": ["Intune", "Windows"], "a": "i", "c": [["SoulBit", "https://github.com/soulbit-nl"]], "x": "", "b": "", "w": false, "s": "https://github.com/soulbit-nl/endpoint-toolbelt", "k": "Desktop app", "f": "", "m": false}, {"n": "EPMRuleCreator", "u": "https://zerotruststories.com/epm-rule-creator/", "d": "Create Endpoint Privilege Management rules from a file.", "t": ["Intune", "Security"], "a": "i", "c": [["Mathias Borowicz", "https://github.com/mathiasborowicz"]], "x": "", "b": "", "w": true, "s": "https://github.com/mathiasborowicz/EPMRuleCreator", "k": "Desktop app", "f": "", "m": false}, {"n": "Fabric Core MCP Server", "u": "https://learn.microsoft.com/en-us/rest/api/fabric/articles/mcp-servers/core-remote/overview-core-mcp-server", "d": "Let an AI assistant manage Fabric workspaces, items and permissions.", "t": ["Power BI", "Copilot and AI", "AI/MCP"], "a": "s", "c": [["Microsoft", "https://www.microsoft.com/"]], "x": "Needs Microsoft Fabric.", "b": "", "w": true, "s": "", "k": "AI agent tool", "f": "", "m": true}, {"n": "FinOps toolkit", "u": "https://microsoft.github.io/finops-toolkit/", "d": "Reports, workbooks and automation for understanding and cutting Azure costs.", "t": ["Azure", "Power BI"], "a": "i", "c": [["Microsoft", "https://github.com/microsoft"]], "x": "", "b": "", "w": false, "s": "https://github.com/microsoft/finops-toolkit", "k": "PowerShell", "f": "", "m": true}, {"n": "GoInterruptPolicy", "u": "https://github.com/spddl/GoInterruptPolicy", "d": "View and change how Windows devices share processor interrupts.", "t": ["Windows"], "a": "i", "c": [["spddl", "https://github.com/spddl"]], "x": "", "b": "", "w": false, "s": "https://github.com/spddl/GoInterruptPolicy", "k": "Desktop app", "f": "", "m": false}, {"n": "Himmelblau", "u": "https://himmelblau-idm.org/", "d": "Sign in to Linux computers with Entra ID and check Intune compliance.", "t": ["Entra", "Intune"], "a": "i", "c": [["Himmelblau", "https://github.com/himmelblau-idm"]], "x": "", "b": "", "w": false, "s": "https://github.com/himmelblau-idm/himmelblau", "k": "Command line", "f": "", "m": false}, {"n": "Install Office", "u": "https://github.com/farag2/Install-Office", "d": "Download and install only the Office apps you choose.", "t": ["Microsoft 365", "PowerShell"], "a": "i", "c": [["farag2", "https://github.com/farag2"]], "x": "You still need an Office licence.", "b": "", "w": false, "s": "https://github.com/farag2/Install-Office", "k": "PowerShell", "f": "", "m": false}, {"n": "Intune Onboard", "u": "https://jordythery.be/intune-onboard.html", "d": "Guide users through enrolling a Mac.", "t": ["Intune", "Apple"], "a": "i", "c": [["Jordy Thery", "https://github.com/JordyThery"]], "x": "", "b": "", "w": false, "s": "https://github.com/JordyThery/IntuneOnboard", "k": "Desktop app", "f": "", "m": false}, {"n": "Intuner", "u": "https://github.com/yafp/intuner", "d": "Manage and report on Intune from a terminal menu.", "t": ["Intune", "PowerShell"], "a": "i", "c": [["yafp", "https://github.com/yafp"]], "x": "", "b": "", "w": true, "s": "https://github.com/yafp/intuner", "k": "PowerShell", "f": "", "m": false}, {"n": "Killer Tools", "u": "https://killertools.net/", "d": "Lookups for Windows errors, events, licence names and Exchange bounces, plus email record checks.", "t": ["Windows", "Microsoft 365", "Exchange"], "a": "p", "c": [["Steve the Killer", "https://github.com/SteveTheKiller"]], "x": "", "b": "", "w": false, "s": "https://github.com/SteveTheKiller/killer-tools-site", "k": "Web", "f": "", "m": false, "i": ["Domain Lookup", "Email Header Parser", "Email Record Generator", "Exchange NDR Lookup", "Group Policy Reference", "Killer Modules", "Killer Scripts", "M365 License SKU Decoder", "PowerShell Builder", "Windows Error Code Lookup", "Windows Event Lookup"]}, {"n": "lessmsi", "u": "https://github.com/activescott/lessmsi", "d": "Open an MSI installer and extract its files.", "t": ["Windows", "Intune"], "a": "i", "c": [["Scott Willeke", "https://github.com/activescott"]], "x": "", "b": "", "w": false, "s": "https://github.com/activescott/lessmsi", "k": "Desktop app", "f": "", "m": false}, {"n": "M365 License Architect", "u": "https://github.com/leonatwork/M365-License-Architect", "d": "Work out which Microsoft 365 licences different groups of staff need.", "t": ["Licensing", "Microsoft 365"], "a": "i", "c": [["leonatwork", "https://github.com/leonatwork"]], "x": "", "b": "", "w": false, "s": "https://github.com/leonatwork/M365-License-Architect", "k": "Web", "f": "", "m": false}, {"n": "mDriveOOo", "u": "https://github.com/prrvchr/mDriveOOo", "d": "Open OneDrive files directly in LibreOffice.", "t": ["Microsoft 365"], "a": "i", "c": [["prrvchr", "https://github.com/prrvchr"]], "x": "", "b": "", "w": true, "s": "https://github.com/prrvchr/mDriveOOo", "k": "Editor extension", "f": "", "m": false}, {"n": "Microsoft Copilot Insights", "u": "https://github.com/loryanstrant/MicrosoftCopilot-Insights", "d": "Report on who uses Microsoft 365 Copilot and what it costs.", "t": ["Copilot and AI", "Microsoft 365"], "a": "i", "c": [["loryanstrant", "https://github.com/loryanstrant"]], "x": "Runs on your own server.", "b": "", "w": false, "s": "https://github.com/loryanstrant/MicrosoftCopilot-Insights", "k": "Web", "f": "", "m": false}, {"n": "Microsoft365DSC", "u": "https://microsoft365dsc.com/", "d": "Manage Microsoft 365 tenant configuration as code.", "t": ["Microsoft 365", "PowerShell"], "a": "i", "c": [["Microsoft365DSC community", "https://github.com/microsoft/Microsoft365DSC"]], "x": "", "b": "Inferred from page code", "w": false, "s": "https://github.com/Microsoft365DSC/Microsoft365DSC", "k": "PowerShell", "f": "", "m": false}, {"n": "MSStoreHelper", "u": "https://github.com/SysAdminDoc/MSStoreHelper", "d": "Install Microsoft Store packages without the Store app.", "t": ["Windows"], "a": "i", "c": [["SysAdminDoc", "https://github.com/SysAdminDoc"]], "x": "", "b": "", "w": false, "s": "https://github.com/SysAdminDoc/MSStoreHelper", "k": "Desktop app", "f": "", "m": false}, {"n": "Obsidian Windows Hardening", "u": "https://github.com/ObsidianCorps/windows-hardening", "d": "Check and tighten Windows security settings from a menu.", "t": ["Windows", "Security", "PowerShell"], "a": "i", "c": [["ObsidianCorps", "https://github.com/ObsidianCorps"]], "x": "", "b": "", "w": false, "s": "https://github.com/ObsidianCorps/windows-hardening", "k": "PowerShell", "f": "", "m": false}, {"n": "Outlook Classic MCP", "u": "https://github.com/anasahmed07/Outlook-Classic-MCP", "d": "Let an AI assistant use classic Outlook on your computer.", "t": ["Exchange", "Copilot and AI", "AI/MCP"], "a": "i", "c": [["anasahmed07", "https://github.com/anasahmed07"]], "x": "", "b": "", "w": false, "s": "https://github.com/anasahmed07/Outlook-Classic-MCP", "k": "AI agent tool", "f": "", "m": false}, {"n": "Pester Tests for VS Code", "u": "https://github.com/pester/vscode-adapter", "d": "Run PowerShell tests in VS Code.", "t": ["PowerShell"], "a": "i", "c": [["Pester", "https://github.com/pester"]], "x": "", "b": "", "w": false, "s": "https://github.com/pester/vscode-adapter", "k": "Editor extension", "f": "", "m": false}, {"n": "Power Automate Expressions for VS Code", "u": "https://github.com/gncnpk/power-automate-expressions", "d": "Write Power Automate expressions with completion and checking.", "t": ["Power Platform"], "a": "i", "c": [["gncnpk", "https://github.com/gncnpk"]], "x": "", "b": "", "w": false, "s": "https://github.com/gncnpk/power-automate-expressions", "k": "Editor extension", "f": "", "m": false}, {"n": "PowerDocu", "u": "https://github.com/modery/PowerDocu", "d": "Generate documentation from flows, apps, agents and solutions.", "t": ["Power Platform"], "a": "i", "c": [["Ren\u00e9 Modery", "https://github.com/modery"]], "x": "", "b": "", "w": false, "s": "https://github.com/modery/PowerDocu", "k": "Desktop app", "f": "", "m": false}, {"n": "PSADT Generator", "u": "https://psadt.workplacebuilder.nl/", "d": "Generate deployment scripts and packages.", "t": ["Intune", "PowerShell"], "a": "s", "c": [["WorkplaceBuilder", "https://psadt.workplacebuilder.nl/"]], "x": "", "b": "Seen on its page", "w": false, "s": "", "k": "Web", "f": "", "m": false}, {"n": "PsSqlClient", "u": "https://www.powershellgallery.com/packages/PsSqlClient", "d": "Query SQL Server from PowerShell.", "t": ["SQL Server", "PowerShell"], "a": "i", "c": [["Steffen Kampmann", "https://github.com/abbgrade"]], "x": "", "b": "", "w": false, "s": "https://github.com/abbgrade/PsSqlClient", "k": "PowerShell", "f": "", "m": false}, {"n": "RDP-Forensic", "u": "https://github.com/BetaHydri/RDP-Forensic", "d": "See who connected to a PC over Remote Desktop.", "t": ["Windows", "Security", "PowerShell"], "a": "i", "c": [["BetaHydri", "https://github.com/BetaHydri"]], "x": "", "b": "", "w": false, "s": "https://github.com/BetaHydri/RDP-Forensic", "k": "PowerShell", "f": "", "m": false}, {"n": "Rufus", "u": "https://rufus.ie/en/", "d": "Make bootable USB drives, including Windows install media.", "t": ["Windows"], "a": "i", "c": [["Pete Batard", "https://github.com/pbatard"]], "x": "", "b": "", "w": false, "s": "https://github.com/pbatard/rufus", "k": "Desktop app", "f": "", "m": false}, {"n": "Security Toolkit for XrmToolBox", "u": "https://github.com/abdelkayoumd/SecurityToolkit", "d": "Review and compare Dataverse roles, teams and users.", "t": ["Power Platform", "Dynamics 365", "Security"], "a": "s", "c": [["abdelkayoumd", "https://github.com/abdelkayoumd"]], "x": "", "b": "", "w": true, "s": "https://github.com/abdelkayoumd/SecurityToolkit", "k": "Desktop app", "f": "", "m": false}, {"n": "SharePoint Online Management Shell", "u": "https://learn.microsoft.com/en-us/powershell/sharepoint/sharepoint-online/connect-sharepoint-online", "d": "Manage SharePoint sites and users from PowerShell.", "t": ["SharePoint", "PowerShell"], "a": "i", "c": [["Microsoft", "https://www.microsoft.com/"]], "x": "", "b": "", "w": true, "s": "", "k": "PowerShell", "f": "", "m": true}, {"n": "Specops Password Auditor", "u": "https://specopssoft.com/product/specops-password-auditor/", "d": "Read-only scan of Active Directory for weak, reused and leaked passwords.", "t": ["Windows", "Security"], "a": "i", "c": [["Specops", "https://specopssoft.com/"]], "x": "", "b": "", "w": false, "s": "", "k": "Desktop app", "f": "", "m": false}, {"n": "SQL Server Migration Assistant", "u": "https://learn.microsoft.com/en-us/sql/ssma/sql-server-migration-assistant", "d": "Move Oracle, MySQL, Access and other databases to SQL Server.", "t": ["SQL Server", "Azure"], "a": "i", "c": [["Microsoft", "https://www.microsoft.com/"]], "x": "", "b": "", "w": false, "s": "", "k": "Desktop app", "f": "", "m": true}, {"n": "Stuttometer", "u": "https://github.com/xdr0p/stuttometer", "d": "Find the cause of stutter and sound glitches on Windows.", "t": ["Windows"], "a": "i", "c": [["xdr0p", "https://github.com/xdr0p"]], "x": "", "b": "", "w": false, "s": "https://github.com/xdr0p/stuttometer", "k": "Desktop app", "f": "", "m": false}, {"n": "TeamMate", "u": "https://github.com/microsoft/TeamMate", "d": "Track Azure DevOps work items and pull requests from the desktop.", "t": ["Azure"], "a": "i", "c": [["Microsoft", "https://github.com/microsoft"]], "x": "", "b": "", "w": true, "s": "https://github.com/microsoft/TeamMate", "k": "Desktop app", "f": "", "m": true}, {"n": "tfplan2md", "u": "https://github.com/oocx/tfplan2md", "d": "Turn Terraform plans into readable Markdown for pull requests.", "t": ["Terraform", "Azure"], "a": "i", "c": [["oocx", "https://github.com/oocx"]], "x": "", "b": "", "w": false, "s": "https://github.com/oocx/tfplan2md", "k": "Command line", "f": "", "m": false}, {"n": "Unused Microsoft 365 License Finder", "u": "https://tekautomations.com/unused-license-finder/", "d": "List paid licences nobody seems to be using, from an Active users report.", "t": ["Licensing", "Microsoft 365"], "a": "q", "c": [["Tanner Sprague", "https://tekautomations.com/"]], "x": "The page also offers a paid licence check", "w": false, "s": "", "tx": "Data test, 26 December 2026. Tried with a made-up user report. It only told its server that the tool was used. The optional form for the paid check wasn't tested.", "k": "Web", "f": "", "m": false}, {"n": "Where Them Logs", "u": "https://wherethemlogs.app/", "d": "Find where applications keep their log files.", "t": ["Windows", "Intune"], "a": "n", "c": [["Scott McAllister", "https://wherethemlogs.app/"]], "x": "", "b": "", "w": false, "s": "", "k": "Web", "f": "", "m": false}, {"n": "Windows ISO Updater", "u": "https://github.com/bryceforsm/Windows-ISO-Updater", "d": "Add the latest updates to a Windows installation ISO.", "t": ["Windows", "PowerShell"], "a": "i", "c": [["bryceforsm", "https://github.com/bryceforsm"]], "x": "", "b": "", "w": false, "s": "https://github.com/bryceforsm/Windows-ISO-Updater", "k": "PowerShell", "f": "", "m": false}, {"n": "winget-install", "u": "https://github.com/asheroto/winget-install", "d": "Install WinGet on Windows and Windows Server with one command.", "t": ["Windows", "PowerShell"], "a": "i", "c": [["asheroto", "https://github.com/asheroto"]], "x": "", "b": "", "w": false, "s": "https://github.com/asheroto/winget-install", "k": "PowerShell", "f": "", "m": false}, {"n": "WSL Manager", "u": "https://wslmanager.com/", "d": "Install, back up, move and configure WSL distributions.", "t": ["Windows"], "a": "i", "c": [["Eric Trenkel", "https://github.com/bostrot"]], "x": "", "b": "", "w": false, "s": "https://github.com/bostrot/wslmanager", "k": "Desktop app", "f": "The basic version is free. Pro is a paid upgrade", "m": false}, {"n": "xsukax WinGet Generator", "u": "https://xsukax.github.io/xwgg/", "d": "Build a WinGet install script in your browser.", "t": ["Windows"], "a": "u", "c": [["xsukax", "https://github.com/xsukax"]], "x": "", "b": "", "w": false, "s": "https://github.com/xsukax/xwgg", "k": "Web", "f": "", "m": false}];
+const ACCESS = { n:"No access or data needed", q:"Paste or type: nothing sent in our test", r:"Paste or type: sends to its server", m:"Paste or type: sends only to Microsoft", p:"Paste or type: not tested", o:"Sign-in optional", s:"Needs a sign-in", i:"Install or run it", u:"Access not checked" };
+const picked = new Set(); // products switched on
+const state = { q:"", access:"", type:"", price:"", maker:"" };
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+
+const search = document.getElementById("q"), clear = document.getElementById("clear");
+const count = test => tools.filter(test).length;
+
+// Products are pills: pick any number to see tools in all of them, or pick one again to switch it off
+tools.forEach(t => { if (t.i) t.t.push("Bundles"); }); // sites and suites that name several tools
+const tagCounts = {};
+tools.forEach(t => t.t.forEach(tag => tagCounts[tag] = (tagCounts[tag] || 0) + 1));
+const pills = Object.keys(tagCounts).sort((a, b) => tagCounts[b] - tagCounts[a]).map(tag => {
+  const b = el("button", "chip", tag);
+  b.type = "button";
+  b.value = tag;
+  b.append(el("span", "", String(tagCounts[tag])));
+  b.onclick = () => { if (!picked.delete(tag)) picked.add(tag); update(); };
+  return b;
+});
+document.getElementById("tags").append(...pills);
+
+// Everything else is a dropdown
+const selects = ["type", "access", "maker", "price"].map(key => document.getElementById(key));
+function options(key, all, items) {
+  const box = document.getElementById(key);
+  box.append(new Option(all, ""), ...items.filter(([, , n]) => n).map(([value, label, n]) => new Option(`${label} (${n})`, value)));
+  box.onchange = () => { state[key] = box.value; update(); };
+}
+options("type", "Any type", [...new Set(tools.map(t => t.k))].sort().map(k => [k, k, count(t => t.k === k)]));
+options("access", "Any access", Object.entries(ACCESS).map(([k, v]) => [k, v, count(t => t.a === k)]));
+options("maker", "Anyone", [["ms", "Microsoft", count(t => t.m)], ["community", "Community and vendors", count(t => !t.m)]]);
+options("price", "Any price", [["free", "No paid tier seen", count(t => !t.f)], ["tier", "Free tier, paid options", count(t => t.f)]]);
+
+// The search and filters go in the address, so a view can be shared: ?q=mfa&product=entra&product=intune&type=web
+const slug = text => text.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+function readAddress() {
+  const params = new URLSearchParams(location.search), q = (params.get("q") || "").trim();
+  search.value = q;
+  state.q = q.toLowerCase();
+  const products = params.getAll("product").map(slug);
+  pills.forEach(b => { if (products.includes(slug(b.value))) picked.add(b.value); });
+  selects.forEach(s => {
+    const wanted = slug(params.get(s.id) || ""), option = [...s.options].find(o => o.value && slug(o.value) === wanted);
+    if (option) state[s.id] = option.value;
+  });
+}
+function writeAddress() {
+  const url = new URL(location.href), params = url.searchParams;
+  ["q", "product", ...selects.map(s => s.id)].forEach(key => params.delete(key));
+  if (search.value.trim()) params.set("q", search.value.trim());
+  picked.forEach(tag => params.append("product", slug(tag)));
+  selects.forEach(s => { if (state[s.id]) params.set(s.id, slug(state[s.id])); });
+  // Replaces the address instead of adding to the browser history. Analytics counts a page view each time
+  // history.replaceState is called, so this calls the browser's own copy, which Analytics doesn't watch
+  if (url.href !== location.href) History.prototype.replaceState.call(history, history.state, "", url.href);
+}
+function update() { writeAddress(); render(); }
+
+// Wait for a pause in typing, because every search redraws the whole list
+let typing;
+// The search box stays in view, so a search from further down goes back up to the first match
+const searchbar = document.querySelector(".searchbar"), result = document.querySelector(".result");
+function toResults() {
+  const gap = result.getBoundingClientRect().top - searchbar.offsetHeight;
+  if (gap < 0) window.scrollBy(0, gap);
+}
+search.oninput = () => { clearTimeout(typing); typing = setTimeout(() => { state.q = search.value.toLowerCase(); update(); toResults(); }, 150); };
+clear.onclick = () => {
+  clearTimeout(typing);
+  for (const key in state) state[key] = "";
+  picked.clear();
+  document.getElementById("tags").scrollLeft = 0;
+  search.value = "";
+  update();
+  search.focus();
+};
+
+// A bundle names every tool inside it, with search matches picked out
+function bundle(names, words) {
+  const box = el("div", names.length > 80 ? "bundle long" : "bundle");
+  if (names.length > 80) box.tabIndex = 0; // scrolls, so the keyboard must reach it
+  box.append(el("b", "", `${names.length} tools inside: `));
+  names.forEach((name, i) => {
+    if (i) box.append(", ");
+    box.append(words.some(w => name.toLowerCase().includes(w)) ? el("mark", "", name) : name);
+  });
+  return box;
+}
+
+// The full list starts with a row of random tools, chosen again on each page load: three on a desktop, one on a phone.
+// Tools whose notes say they are no longer updated are left out.
+const NOT_UPDATED = /no longer (updated|gets updates)|last updated in/i;
+const picks = [];
+for (const pool = tools.filter(t => !NOT_UPDATED.test(t.x)); picks.length < 3;) picks.push(...pool.splice(Math.floor(Math.random() * pool.length), 1));
+const picksBox = document.getElementById("picks"), picksRow = document.getElementById("picks-row");
+function fitPicks() {
+  if (picksBox.hidden) return;
+  const fit = Math.min(3, getComputedStyle(picksRow).gridTemplateColumns.split(" ").length); // one card for each column
+  [...picksRow.children].forEach((card, i) => { card.hidden = i >= fit; });
+  document.getElementById("picks-label").textContent = ["", "Random pick", "Two random picks", "Three random picks"][fit];
+}
+window.addEventListener("resize", fitPicks);
+
+function render() {
+  const words = state.q.split(/\s+/).filter(Boolean);
+  const shown = tools.filter(t =>
+    [...picked].every(tag => t.t.includes(tag)) &&
+    (!state.access || t.a === state.access) &&
+    (!state.type || t.k === state.type) &&
+    (!state.maker || (state.maker === "ms") === t.m) &&
+    (!state.price || (state.price === "tier") === Boolean(t.f)) &&
+    words.every(w => (t.n + " " + t.c.map(c => c[0]).join(" ") + " " + t.d + " " + t.u + " " + t.t.join(" ") + " " + t.k + " " + (t.i || []).join(" ")).toLowerCase().includes(w)));
+  // Each pill counts the tools left if it is picked too, and one that would leave none is switched off
+  pills.forEach(b => {
+    const on = picked.has(b.value), left = shown.filter(t => t.t.includes(b.value)).length;
+    b.setAttribute("aria-pressed", String(on));
+    b.lastChild.textContent = left;
+    b.disabled = !on && !left;
+  });
+  selects.forEach(s => { s.value = state[s.id]; s.classList.toggle("on", Boolean(s.value)); });
+  clear.hidden = !picked.size && !Object.values(state).some(Boolean);
+  document.getElementById("count").textContent = `${shown.length} of ${tools.length} tools` + (picked.size ? ` (in ${[...picked].join(" and ")})` : "");
+  const drawCard = t => {
+    const card = el("div", "card");
+    const h = el("h2"), a = el("a", "", t.n);
+    a.href = t.u; a.target = "_blank"; a.rel = "noopener noreferrer";
+    h.append(a);
+    const by = el("div", "by", "by ");
+    if (!t.c.length) by.textContent = "Creator not listed here";
+    t.c.forEach(([name, url], i) => {
+      if (i) by.append(" & ");
+      if (!url) { by.append(name); return; }
+      const c = el("a", "", name); c.href = url; c.target = "_blank"; c.rel = "noopener noreferrer"; by.append(c);
+    });
+    card.append(h, by, el("div", "host", new URL(t.u).hostname.replace(/^www\./, "")), el("p", "", t.d), ...(t.i ? [bundle(t.i, words)] : []));
+    const labels = el("div", "labels");
+    if (t.w) labels.append(el("span", "writes", "Can write to your tenant"));
+    labels.append(el("span", "access a-" + t.a, ACCESS[t.a]), el("span", "tag", t.k));
+    if (t.m) labels.append(el("span", "tag", "Made by Microsoft"));
+    if (t.f) labels.append(el("span", "flag", "Free tier"));
+    card.append(labels);
+    if (t.f) card.append(el("span", "basis", t.f));
+    if (t.x) card.append(el("span", "basis", t.x));
+    if (t.tx) card.append(el("span", "basis", t.tx));
+    if (t.b) card.append(el("span", "basis", "Evidence: " + t.b.toLowerCase()));
+    if (t.s) {
+      const foot = el("div", "basis"), l = el("a", "", "Source code");
+      l.href = t.s; l.target = "_blank"; l.rel = "noopener noreferrer";
+      foot.append(l); card.append(foot);
+    }
+    const tags = el("div", "tags");
+    t.t.forEach(x => tags.append(el("span", "tag", x)));
+    card.append(tags);
+    return card;
+  };
+  picksBox.hidden = !clear.hidden; // only on the full list, not with a search or filter on
+  if (!picksBox.hidden && !picksRow.children.length) picksRow.append(...picks.map(drawCard));
+  fitPicks();
+  document.getElementById("list").replaceChildren(...shown.map(drawCard));
+  // Long bundles scroll, so bring the first search match into view
+  document.querySelectorAll(".bundle.long").forEach(box => { const hit = box.querySelector("mark"); if (hit) box.scrollTop = hit.offsetTop - box.offsetTop - 24; });
+}
+readAddress();
+render();
+</script>
+</body>
+</html>
