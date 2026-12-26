@@ -1,5 +1,6 @@
 title: MSPortals.io - Microsoft Portals for Administrators
 description: A comprehensive directory of all Microsoft portals in one place
+url: https://msportals.io  # used for the sitemap, feed and page tags; without it GitHub Pages fills in http
 theme: jekyll-theme-hacker
 plugins:
   - jekyll-sitemap
