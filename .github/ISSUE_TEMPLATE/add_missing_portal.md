@@ -26,6 +26,8 @@ Example: <https://aka.ms/teamsadmincenter>
 
 ## What portal page and section would this fit best on? ##
 <!---  
+Community tools aren't listed here. Suggest those at <https://tools.msportals.io/>.
+
 We are currently making our web-pages from JSON files, which page and section does this fit best with?
 
 [All JSON Source Files](https://github.com/adamfowlerit/msportals.io/blob/master/_data/portals)
@@ -33,7 +35,6 @@ We are currently making our web-pages from JSON files, which page and section do
 | Website Page                                              | JSON Source                                            |
 |---------------------------------------------------------- |------------------------------------------------------- |
 | [Home page / Admin Links](https://msportals.io/)          | [Home page / Admin JSON](/_data/portals/admin.json)   |
-| [3rd Party Links](https://msportals.io/3rdparty)          | [3rd Party JSON](/_data/portals/thirdparty.json)      |
 | [US Government Links](https://msportals.io/usgovt)        | [US Government JSON](/_data/portals/us-govt.json)     |
 | [End User Links/Apps](https://msportals.io/userportals)   | [End User JSON](/_data/portals/user.json)             |
 -->

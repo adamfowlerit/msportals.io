@@ -7,8 +7,7 @@ msportalsIO.getJSON = async function() {
 	
 	const urls = [
 		'https://raw.githubusercontent.com/adamfowlerit/msportals.io/master/_data/portals/admin.json',
-		'https://raw.githubusercontent.com/adamfowlerit/msportals.io/master/_data/portals/user.json',
-		'https://raw.githubusercontent.com/adamfowlerit/msportals.io/master/_data/portals/thirdparty.json'
+		'https://raw.githubusercontent.com/adamfowlerit/msportals.io/master/_data/portals/user.json'
 	];
 	
 	const requests = urls.map( 

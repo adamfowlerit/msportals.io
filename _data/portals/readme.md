@@ -9,10 +9,13 @@ We are currently making our web-pages from JSON files, our current JSON Portal s
 | Website Page                                            | JSON Source                            |
 | ------------------------------------------------------- | -------------------------------------- |
 | [Home page / Admin Links](https://msportals.io/)        | [Home page / Admin JSON](./admin.json) |
-| [3rd Party Links](https://msportals.io/3rdparty)        | [3rd Party JSON](./thirdparty.json)    |
 | [US Government Links](https://msportals.io/usgovt)      | [US Government JSON](./us-govt.json)   |
 | [End User Links/Apps](https://msportals.io/userportals) | [End User JSON](./user.json)           |
 | [Training](https://msportals.io/training)               | [Training JSON](./training.json)       |
+
+## Note on thirdparty.json
+
+The 3rd Party page moved to [tools.msportals.io](https://tools.msportals.io/). `thirdparty.json` is kept as an empty list because installed copies of the add-in still load it and stop working if it is missing.
 
 ## Fields
 
