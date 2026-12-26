@@ -23,5 +23,5 @@ async function run(c) {
   } catch (e) { out.textContent += "\n" + c.name + ": RUNNER ERROR " + e; }
   f.remove();
 }
-(async () => { await sleep(1500); const only = new URLSearchParams(location.search).get("only"); for (const c of cases) if (!only || c.name.includes(only)) await run(c); out.textContent += "\nALL DONE"; })();
+(async () => { await sleep(1500); const only = new URLSearchParams(location.search).get("only"); for (const c of cases) if (!only || new RegExp(only).test(c.name)) await run(c); out.textContent += "\nALL DONE"; })();
 </script>

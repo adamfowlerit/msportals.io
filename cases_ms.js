@@ -10,3 +10,8 @@ for (const v of ["ms-before", "ms-after"]) {
   cases.push({ name: `${v} save`, url: `${v}/admin.html`, arg: "save" });
   cases.push({ name: `${v} remembered slow`, url: `${v}/admin.html`, stream: 4, arg: "clear" });
 }
+
+cases.push({ name: "ms-after 2nd hash (saved collapsed)", url: "ms-after/index.html#us-gov-gcc-high-portal-pages", settle: 3500 });
+cases.push({ name: "ms-after 2nd plain hash", url: "ms-after/index.html#azure-admin-portals", settle: 3500 });
+cases.push({ name: "ms-before 2nd plain hash", url: "ms-before/index.html#azure-admin-portals", settle: 3500 });
+cases.push({ name: "ms-after 2nd hash x tall", url: "ms-after/admin.html", h: 1440, stream: 4, checks: false });

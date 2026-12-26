@@ -387,11 +387,15 @@ new PerformanceObserver(l=>{for(const e of l.getEntries())__ls.push([Math.round(
                     // storage unavailable (private mode etc.) - groups start in their default state
                 }
 
+                // Only the letters and digits, to match a section's name to its link (#admin-entra-quick-links)
+                const plainName = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+                const linkedGroup = plainName(window.location.hash);
+
                 // Called by each group right after its heading, before its rows are drawn
                 function startGroup(group) {
                     const name = group.querySelector("h2").textContent.trim();
                     const saved = groupState.saved[name];
-                    const collapsed = saved === undefined ? groupState.collapsedByDefault.test(name) : saved;
+                    const collapsed = plainName(name) !== linkedGroup && (saved === undefined ? groupState.collapsedByDefault.test(name) : saved);
                     group.dataset.groupName = name;
                     group.classList.toggle("collapsed", collapsed);
                     group.querySelector(".group-toggle").setAttribute("aria-expanded", collapsed ? "false" : "true");
