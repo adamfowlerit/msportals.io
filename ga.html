@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><title>ga</title><pre id="out" style="white-space:pre-wrap"></pre><script>
+<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="connect-src 'none'; img-src 'none'; frame-src 'none'; worker-src 'none'"><title>ga</title><pre id="out" style="white-space:pre-wrap"></pre><script>
 // The site's real Analytics tag, with every way of sending replaced by a recorder: nothing leaves the page
 const hits = [], note = (u, b) => { u = String(u && u.url || u); if (/collect/.test(u)) (String(b || "").trim() ? String(b).trim().split("\n") : [""]).forEach(l => { const p = new URLSearchParams(u.split("?")[1] + "&" + l); hits.push([step, p.get("en"), (p.get("dl") || "").split("/").pop()]); }); };
 let step = "load";
