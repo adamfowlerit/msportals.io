@@ -1,0 +1,2747 @@
+<!DOCTYPE html>
+<html lang=" en-US">
+
+<head>
+<meta name="robots" content="noindex"><script>
+window.__ls=[];
+const __d=n=>{if(!n)return"?";const e=n.nodeType===3?n.parentElement:n;return e?e.tagName+(e.id?"#"+e.id:"")+(e.className&&e.className.split?"."+e.className.split(" ")[0]:""):"gone"};
+new PerformanceObserver(l=>{for(const e of l.getEntries())window.__ls.push({t:Math.round(e.startTime),v:+e.value.toFixed(4),input:e.hadRecentInput,src:e.sources.map(s=>__d(s.node)+" y"+Math.round(s.previousRect.y)+"->"+Math.round(s.currentRect.y)+" x"+Math.round(s.previousRect.x)+"->"+Math.round(s.currentRect.x)).join("; ")})}).observe({type:"layout-shift",buffered:true});
+window.__errs=[];addEventListener("error",e=>{if(e.message)window.__errs.push(e.message)});
+addEventListener("load",()=>setTimeout(async()=>{
+ const tot=window.__ls.filter(e=>!e.input).reduce((a,e)=>a+e.v,0);
+ const p=document.createElement("pre");p.id="probe";p.style="position:fixed;bottom:0;left:0;z-index:99;background:#fff;color:#000;max-width:100vw;white-space:pre-wrap;margin:0;font-size:11px";
+ const paint=performance.getEntriesByType("paint").map(e=>e.name+" "+Math.round(e.startTime)).join(", ");
+ const dcl=Math.round(performance.getEntriesByType("navigation")[0].domContentLoadedEventEnd);
+ let extra="";if(window.__checks)try{extra="\nCHECKS "+JSON.stringify(await window.__checks(),null,1)}catch(x){extra="\nCHECK ERROR "+x}
+ p.textContent="CLS "+tot.toFixed(4)+" | window "+innerWidth+"x"+innerHeight+" | scrollY "+Math.round(scrollY)+" | "+paint+" | DCL "+dcl+" | errors "+JSON.stringify(window.__errs)+"\n"+window.__ls.map(e=>JSON.stringify(e)).join("\n")+extra;
+ document.body.append(p)},2500));
+</script>
+<script src="checks.js"></script>
+    
+
+
+
+
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./assets/css/style.css?v=test">
+    <link rel="icon" type="image/png" href="./images/O365_Admin_Green.png" />
+    <link rel="describedby" type="text/plain" href="./llms.txt" title="Portal lists for AI apps">
+    <script src="./assets/js/favorites.js?v=test"></script>
+    <meta property="og:image:url" content="https://msportals.io/images/O365_Admin_Green.png" />
+    <meta property="og:image:width" content="300px" />
+    <meta property="og:image:height" content="300px" />
+
+    <meta property="og:title" content="Microsoft Portals Site" />
+    <meta property="og:description" content="An aggregation of all of the Microsoft Portals we could find." />
+
+
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Microsoft Portals Site" />
+    <meta name="twitter:description" content="An aggregation of all of the Microsoft Portals we could find." />
+    <meta name="twitter:image" content="https://msportals.io/images/O365_Admin_Green.png" />
+    <title>Government Portals</title><link rel="canonical" href="http://msportals.io/usgovt.html" /><meta property="og:url" content="http://msportals.io/usgovt.html" />
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a id="a-title" href="./">
+                <h1>MSPortals.io - Microsoft Portals for Administrators</h1>
+            </a>
+            <h2>A comprehensive directory of all Microsoft portals in one place</h2>
+
+            
+            
+            <div class="portal-counter-row">
+              <span class="portal-count">908 portals listed</span>
+              
+                
+                
+                <span class="portal-count-divider">•</span>
+                <span class="portal-count">99 in US Government</span>
+              
+              
+              
+                <span class="portal-count-divider">•</span>
+                <a class="portal-count portal-whatsnew" href="./changelog/">What's new: last change 26 Dec 2026</a>
+              
+            </div>
+
+            <button type="button" class="menu-toggle btn" aria-expanded="false" aria-controls="downloads">☰ Menu</button>
+            <section id="downloads" class="site-nav">
+                
+                <a href="./" class="btn"></span>Home</a>
+                <a href="./admin" class="btn"></span>Admin</a>
+                <a href="./ai" class="btn"></span>AI</a>
+                <a href="./userportals" class="btn"></span>End User</a>
+                <a href="./edu" class="btn"></span>Edu</a>
+                <a href="./usgovt" class="btn"></span>US Gov</a>
+                <a href="./china" class="btn"></span>China</a>
+                <a href="./licensing" class="btn"></span>Licensing</a>
+                <a href="./consumer" class="btn"></span>Consumer</a>
+                <a href="./training" class="btn"></span>Training</a>
+                <a href="https://tools.msportals.io/" class="btn">Tools</a>
+                <a href="./favorites" class="btn"></span>❤</a>
+                <a href="https://github.com/adamfowlerit/msportals.io" class="btn" target="_blank"></span>GitHub</a>
+                <a href="./about" class="btn"></span>?</a>
+            </section>
+            <div class="filter-row">
+                
+                <form style="margin: 0; padding: 0; display: inline">
+  <label for="search" style="display: none">Quick Filter:</label>
+  <input id="search" name="search" class="quickfilter" type="search" placeholder="Quick Filter" title="Press / to jump here from anywhere on the page" />
+  <span id="filter-count" class="filter-count" aria-live="polite"></span>
+</form>
+
+<script type="text/javascript">
+  // Search text for every portal row, built once on the first filter instead of on every keystroke
+  let portalIndex = null;
+
+  function buildPortalIndex() {
+    portalIndex = Array.from(document.querySelectorAll("div.portal-group")).map((group) => ({
+      group: group,
+      rows: Array.from(group.querySelectorAll("div.portal")).map((row) => {
+        // all text and link targets, without http(s), joined with | so words can't match across fields
+        let searchableString = row.textContent.trim().replace(/\s*\n\s*/g, "|");
+        searchableString += "|" + Array.from(row.getElementsByTagName("a")).map((e) => e.href).join("|");
+        return {
+          row: row,
+          text: searchableString.replace(/(https|http):\/\//gi, "").toUpperCase(),
+          b2b: row.querySelector(".btn-B2B") !== null,
+        };
+      }),
+    }));
+  }
+
+  function showOnlyMatchedPortals() {
+    if (!portalIndex) buildPortalIndex();
+    const query = (this.value || "").trim();
+    const textFiltering = query.length >= 2;
+    // "Only B2B links" (next to the B2B Tenant ID box) keeps just the portals with a B2B button
+    const b2bOnlyBox = document.getElementById("b2b_only");
+    const b2bOnly = b2bOnlyBox !== null && b2bOnlyBox.checked;
+    const filtering = textFiltering || b2bOnly;
+    // every word must match, in any order (e.g. "entra conditional")
+    const terms = textFiltering ? query.toUpperCase().split(/\s+/).filter((t) => t.length > 0) : [];
+    document.body.classList.toggle("filtering", filtering);
+
+    let matches = 0;
+    let groupsShown = 0;
+    portalIndex.forEach((entry) => {
+      let shown = 0;
+      entry.rows.forEach((r) => {
+        const show = (!b2bOnly || r.b2b) && terms.every((term) => r.text.indexOf(term) !== -1);
+        // only touch the page when a row actually changes
+        if (r.row.hidden === show) r.row.hidden = !show;
+        if (show) shown++;
+      });
+      const hideGroup = shown === 0;
+      if (entry.group.hidden !== hideGroup) entry.group.hidden = hideGroup;
+      matches += shown;
+      if (!hideGroup) groupsShown++;
+    });
+
+    // Display message if no portals are found
+    document.getElementsByClassName("nomatches")[0].style = groupsShown === 0 ? "display: block;" : "display: none;";
+
+    // Show how many portals match
+    const counter = document.getElementById("filter-count");
+    if (counter) {
+      counter.textContent = !filtering ? "" : matches === 1 ? "1 match" : matches + " matches";
+    }
+    document.dispatchEvent(new CustomEvent("portals-filtered"));
+  }
+
+  // Called when link targets change (B2B tenant ID): rebuild the search text and re-apply any filter
+  function refreshPortalSearch(force) {
+    portalIndex = null;
+    const qfInput = document.querySelector("#search");
+    if (qfInput && (force || qfInput.value.trim().length >= 2)) scheduleFilter.call(qfInput);
+  }
+
+  // Filter on the next screen refresh: no fixed delay, and several fast keystrokes in one frame filter once
+  let filterFrame = 0;
+  function scheduleFilter() {
+    if (filterFrame) return;
+    const input = this;
+    filterFrame = requestAnimationFrame(() => {
+      filterFrame = 0;
+      showOnlyMatchedPortals.call(input);
+    });
+  }
+
+  function idleSave() {
+    var t;
+
+    function saveSearchParamToHistory() {
+      const qfInput = document.querySelector("#search");
+      writeSearchToHistory.call(qfInput);
+    }
+    window.onload = resetIdleTimer;
+    window.onmousemove = resetIdleTimer;
+    window.onmousedown = resetIdleTimer; // catches touchscreen presses as well
+    window.ontouchstart = resetIdleTimer; // catches touchscreen swipes as well
+    window.onclick = resetIdleTimer; // catches touchpad clicks as well
+    window.onkeydown = resetIdleTimer;
+    window.addEventListener("scroll", resetIdleTimer, true); // improved; see comments
+
+    function resetIdleTimer() {
+      clearTimeout(t);
+      t = setTimeout(saveSearchParamToHistory, 5000); // time is in milliseconds
+    }
+    function writeSearchToHistory() {
+      let theURL = new URL(window.location.toString());
+      theURL.search = window.location.search.substring(1); // copy current search-parameters without the '#' AS search-parameters
+      // Leave a blank search out of the address: adding it makes Analytics count a second page view
+      if (this.value) {
+        theURL.searchParams.set("search", this.value);
+      } else {
+        theURL.searchParams.delete("search");
+      }
+
+      if (window.location.toString() !== theURL.href) {
+        window.history.replaceState({}, "", theURL.href);
+      }
+    }
+  }
+  idleSave();
+
+  // Run as soon as the HTML is ready, without waiting for every icon to download
+  document.addEventListener("DOMContentLoaded", function () {
+    // Select Search Box Element
+    const qfInput = document.querySelector("#search");
+
+    // Fill Search Box with URL Search value
+    let theURL = new URL("https://dummy.com");
+    // create dummy url
+    theURL.search = window.location.search.substring(1);
+    // copy current search-parameters without the '#' AS search-parameters
+    qfInput.value = theURL.searchParams.get("search");
+
+    // Add Event Listeners for changes (After we set the search box value)
+    qfInput.addEventListener("input", scheduleFilter);
+    qfInput.addEventListener("change", scheduleFilter);
+    qfInput.focus({
+      preventScroll: true,
+    });
+    // Place Cursor in the search box, ready to type
+
+    // Create Promise to resolve after initial filtering is done
+    var loadScriptAsync = function () {
+      return new Promise((resolve, reject) => {
+        showOnlyMatchedPortals.call(qfInput);
+        resolve();
+      });
+    };
+    var scriptLoaded = loadScriptAsync();
+    scriptLoaded.then(function () {
+      if (window.location.hash != "") {
+        document.querySelectorAll(window.location.hash).forEach(function (anchorLink) {
+          if (anchorLink.parentNode.hidden === false) {
+            anchorLink.scrollIntoView({
+              preventScroll: true,
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      }
+    });
+  });
+</script>
+
+                
+                <form style="margin: 0; padding: 0; display: inline">
+    <label for="tenant_id" style="display: none">B2B Tenant ID:</label>
+    <input id="tenant_id" name="tenant_id" class="quickfilter" type="text" placeholder="B2B Tenant ID" />
+</form>
+
+<label id="b2b_only_label" class="b2b-only" hidden>
+    <input id="b2b_only" type="checkbox" /> Only B2B links
+</label>
+
+<div id="tenant_id_privacy_warning" style="display:none">
+    <strong>Privacy Note:</strong> You can save the current page as
+    a bookmark to store
+    the tenant ID, but the tenant ID will show up in logs.
+</div>
+
+<script type="text/javascript">
+
+    function replaceTenantId() {
+        let tenant_id = document.querySelector("#tenant_id").value;
+        let theURL = new URL(window.location.toString());
+
+        if (tenant_id == "") {
+            tenant_id = "00000000-0000-0000-0000-000000000000";
+            theURL.search = window.location.search.substring(1);
+            theURL.searchParams.delete("tenant_id");
+            document.querySelector("#tenant_id_privacy_warning").style = "display:none";
+        } else {
+            theURL.search = window.location.search.substring(1);
+            theURL.searchParams.set("tenant_id", tenant_id);
+            document.querySelector("#tenant_id_privacy_warning").style = "";
+        }
+
+        const links = document.getElementsByClassName("btn-B2B");
+        for (let i = 0; i < links.length; i++) {
+            // Replace twice, because URL components are escaped, whereas query components aren't
+            let template = links[i].getAttribute('data-tenant_id-template');
+            links[i].href = template.replace("{tenant_id}", tenant_id).replace("%7Btenant_id%7D", tenant_id);
+        }
+
+        // "Only B2B links" is offered once a tenant ID is entered, on pages with the quick filter
+        const b2bOnlyLabel = document.querySelector("#b2b_only_label");
+        const b2bOnly = document.querySelector("#b2b_only");
+        const hasTenant = document.querySelector("#tenant_id").value !== "";
+        b2bOnlyLabel.hidden = !hasTenant || !document.querySelector("#search");
+        const b2bOnlyChanged = !hasTenant && b2bOnly.checked;
+        if (b2bOnlyChanged) b2bOnly.checked = false;
+
+        // The quick filter searches link targets too, so let it pick up the new B2B links
+        if (typeof refreshPortalSearch === "function") refreshPortalSearch(b2bOnlyChanged);
+
+
+        if (window.location.toString() !== theURL.href) {
+            window.history.replaceState({}, "", theURL.href);
+        }
+    }
+
+    function reportClickWithoutTenantId(event) {
+        if (document.querySelector("#tenant_id").value === "" || typeof gtag !== "function") return;
+
+        const link = event.currentTarget;
+        // Keep the click from Analytics' own link tracking, which would send the full address
+        event.stopPropagation();
+        if (event.button === 2) return; // a right click only opens the menu
+        gtag("event", "click", {
+            link_url: link.getAttribute("data-tenant_id-template").replace(/(\{|%7B)tenant_id(\}|%7D)/gi, "(redacted)"),
+            link_domain: link.hostname,
+            link_classes: link.className,
+            outbound: true,
+        });
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+
+        // Start by setting the data- attribute
+        const links = document.getElementsByClassName("btn-B2B");
+        for (let i = 0; i < links.length; i++) {
+            links[i].setAttribute('data-tenant_id-template', links[i].href);
+            // Analytics can only redact query parameters, so links with the tenant ID in the path report their own click
+            if (/^[^?#]*(\{|%7B)tenant_id/i.test(links[i].href)) {
+                links[i].addEventListener("click", reportClickWithoutTenantId);
+                links[i].addEventListener("auxclick", reportClickWithoutTenantId); // middle click
+            }
+        }
+
+        let theURL = new URL("https://dummy.com");
+        theURL.search = window.location.search.substring(1);
+        let tenant_id = theURL.searchParams.get("tenant_id");
+
+        const tenantInput = document.querySelector("#tenant_id");
+
+        if (tenant_id != null) {
+            tenantInput.value = tenant_id;
+        }
+
+        replaceTenantId();
+
+        // Add Event Listeners for changes (After we set the initial value)
+        tenantInput.addEventListener("change", replaceTenantId);
+        tenantInput.addEventListener("keyup", replaceTenantId);
+        document.querySelector("#b2b_only").addEventListener("change", function () {
+            if (typeof showOnlyMatchedPortals === "function") showOnlyMatchedPortals.call(document.querySelector("#search"));
+        });
+        // pages with a quick filter put the cursor there instead
+        if (!document.querySelector("#search")) {
+            tenantInput.focus({
+                preventScroll: true,
+            });
+        }
+    }, false);
+</script>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <div class="container">
+        <section id="main_content">
+            
+            <div class="group-tools" hidden>
+                <details class="group-nav">
+                    <summary>Jump to a section</summary>
+                    <ul class="group-nav-list"></ul>
+                </details>
+                <div class="group-nav-actions">
+                    <button type="button" class="btn group-expand-all">Expand all</button>
+                    <button type="button" class="btn group-collapse-all">Collapse all</button>
+                </div>
+            </div>
+            
+            <article class="page">
+
+    <h1>Government Portals</h1>
+
+    <div class="entry">
+        <p>GCC, GCC High and DoD links to Microsoft Portals</p>
+
+<div class="portal-group" hidden="">
+    <h2>US Gov - Shared</h2>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/intune/intune.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.1">❤</button>
+            Intune Web Company Portal 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.manage.microsoft.us" target="_blank" title="https://portal.manage.microsoft.us">portal.manage.microsoft.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.2">❤</button>
+            Microsoft Cloud App Security Portal 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.cloudappsecurity.us" target="_blank" title="https://portal.cloudappsecurity.us">portal.cloudappsecurity.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/entra/microsoft-entra-product-family.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.3">❤</button>
+            Microsoft Online Self Service Password Reset 
+            <span class="portal-note"></span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://passwordreset.activedirectory.windowsazure.us/" target="_blank" title="https://passwordreset.activedirectory.windowsazure.us/">passwordreset.activedirectory.windowsazure.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/entra/microsoft-entra-product-family.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.4">❤</button>
+            My Apps 
+            <span class="portal-note"></span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://account.activedirectory.windowsazure.us" target="_blank" title="https://account.activedirectory.windowsazure.us">account.activedirectory.windowsazure.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.5">❤</button>
+            Microsoft Purview Admin Center 
+            <span class="portal-note"></span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us" target="_blank" title="https://purview.microsoft.us">purview.microsoft.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.6">❤</button>
+            Azure Virtual Desktop 
+            <span class="portal-note"></span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://rdweb.wvd.azure.us/" target="_blank" title="https://rdweb.wvd.azure.us/">rdweb.wvd.azure.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.7">❤</button>
+            Microsoft Purview (Azure Government data governance) 
+            <span class="portal-note"></span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://web.purview.azure.us" target="_blank" title="https://web.purview.azure.us">web.purview.azure.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/foundry/microsoft-foundry.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.8">❤</button>
+            Microsoft Foundry 
+            <span class="portal-note">Azure Government</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://ai.azure.us" target="_blank" title="https://ai.azure.us">ai.azure.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure-machine-learning/10166-icon-service-machine-learning.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.9">❤</button>
+            Azure Machine Learning Studio 
+            <span class="portal-note">Azure Government</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://ml.azure.us" target="_blank" title="https://ml.azure.us">ml.azure.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure-ai-speech/00797-icon-service-speech-services.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.10">❤</button>
+            Speech Studio 
+            <span class="portal-note">Azure Government</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://speech.azure.us" target="_blank" title="https://speech.azure.us">speech.azure.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure-ai-custom-vision/00793-icon-service-custom-vision.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.11">❤</button>
+            Custom Vision 
+            <span class="portal-note">Azure Government</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.customvision.azure.us" target="_blank" title="https://www.customvision.azure.us">www.customvision.azure.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure-data-explorer/10145-icon-service-azure-data-explorer-clusters.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.12">❤</button>
+            Azure Data Explorer 
+            <span class="portal-note">Azure Government</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://dataexplorer.azure.us" target="_blank" title="https://dataexplorer.azure.us">dataexplorer.azure.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure-data-factory/10126-icon-service-data-factories.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.13">❤</button>
+            Azure Data Factory 
+            <span class="portal-note">Azure Government</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://adf.azure.us" target="_blank" title="https://adf.azure.us">adf.azure.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure-synapse-analytics/00606-icon-service-azure-synapse-analytics.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.14">❤</button>
+            Azure Synapse Analytics 
+            <span class="portal-note">Azure Government</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://web.azuresynapse.usgovcloudapi.net" target="_blank" title="https://web.azuresynapse.usgovcloudapi.net">web.azuresynapse.usgovcloudapi.net</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.15">❤</button>
+            Microsoft Engage Center (Gov) 
+            <span class="portal-note"></span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://engagecenter.microsoft.us" target="_blank" title="https://engagecenter.microsoft.us">engagecenter.microsoft.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365-customer-voice/customervoice-scalable-fluid.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="1.16">❤</button>
+            Customer Voice 
+            <span class="portal-note"></span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://customervoice.microsoft.us" target="_blank" title="https://customervoice.microsoft.us">customervoice.microsoft.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group" hidden="">
+    <h2>US Gov - GCC</h2>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.1">❤</button>
+            Microsoft 365 Compliance 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://compliance.microsoft.us/homepage" target="_blank" title="https://compliance.microsoft.us/homepage">compliance.microsoft.us/homepage</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.2">❤</button>
+            Microsoft 365 Security 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://security.microsoft.com/homepage" target="_blank" title="https://security.microsoft.com/homepage">security.microsoft.com/homepage</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/teams/teams-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.3">❤</button>
+            Microsoft Teams Admin Center 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://admin.gov.teams.microsoft.us/dashboard" target="_blank" title="https://admin.gov.teams.microsoft.us/dashboard">admin.gov.teams.microsoft.us/dashboard</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/intune/intune.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.4">❤</button>
+            Microsoft Intune Government admin center 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://intune.microsoft.us/#home" target="_blank" title="https://intune.microsoft.us/#home">intune.microsoft.us/#home</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.5">❤</button>
+            Microsoft Defender for Cloud Apps (MCAS) (MDCA) 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.cloudappsecuritygov.com" target="_blank" title="https://portal.cloudappsecuritygov.com">portal.cloudappsecuritygov.com</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/entra/microsoft-entra-product-family.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.6">❤</button>
+            Microsoft Entra admin center 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://entra.microsoft.us" target="_blank" title="https://entra.microsoft.us">entra.microsoft.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-apps/2020-2025-powerapps-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.7">❤</button>
+            Power Apps Maker Portal 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://make.gov.powerapps.us/" target="_blank" title="https://make.gov.powerapps.us/">make.gov.powerapps.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-platform/powerplatform-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.8">❤</button>
+            Power Platform Admin Center 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://gcc.admin.powerplatform.microsoft.us/environments" target="_blank" title="https://gcc.admin.powerplatform.microsoft.us/environments">gcc.admin.powerplatform.microsoft.us/environm…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-automate/powerautomate-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.9">❤</button>
+            Microsoft Power Automate End User 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://gov.flow.microsoft.us/" target="_blank" title="https://gov.flow.microsoft.us/">gov.flow.microsoft.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-automate/powerautomate-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.10">❤</button>
+            Power Automate Maker Portal 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://make.gov.powerautomate.us/" target="_blank" title="https://make.gov.powerautomate.us/">make.gov.powerautomate.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-bi/powerbi-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.11">❤</button>
+            Power BI 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://app.powerbigov.us/" target="_blank" title="https://app.powerbigov.us/">app.powerbigov.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-bi/powerbi-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.12">❤</button>
+            Power BI Admin Portal 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://app.powerbigov.us/admin-portal" target="_blank" title="https://app.powerbigov.us/admin-portal">app.powerbigov.us/admin-portal</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.13">❤</button>
+            Dynamics 365 Instance Administration 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://port.crm9.dynamics.com/G/Instances/InstancePicker.aspx" target="_blank" title="https://port.crm9.dynamics.com/G/Instances/InstancePicker.aspx">port.crm9.dynamics.com/G/Instances/InstancePi…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-pages/powerpages-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.14">❤</button>
+            Power Pages 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://make.gov.powerpages.microsoft.us/" target="_blank" title="https://make.gov.powerpages.microsoft.us/">make.gov.powerpages.microsoft.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/copilot-studio/copilotstudio-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="2.15">❤</button>
+            Copilot Studio 
+            <span class="portal-note">GCC</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://gcc.powerva.microsoft.us" target="_blank" title="https://gcc.powerva.microsoft.us">gcc.powerva.microsoft.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group" hidden="">
+    <h2>US Gov - GCC High</h2>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.1">❤</button>
+            Azure Portal 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.azure.us" target="_blank" title="https://portal.azure.us">portal.azure.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.2">❤</button>
+            Microsoft 365 Admin Portal 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.office365.us/adminportal/home" target="_blank" title="https://portal.office365.us/adminportal/home">portal.office365.us/adminportal/home</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.3">❤</button>
+            Dynamics 365 Instance Administration 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://port.crm.microsoftdynamics.us/G/Instances/InstancePicker.aspx" target="_blank" title="https://port.crm.microsoftdynamics.us/G/Instances/InstancePicker.aspx">port.crm.microsoftdynamics.us/G/Instances/Ins…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.4">❤</button>
+            Microsoft Entra ID (Azure portal) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.azure.us/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview" target="_blank" title="https://portal.azure.us/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/Overview">portal.azure.us/#blade/Microsoft_AAD_IAM/Acti…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.5">❤</button>
+            Security 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://security.microsoft.us" target="_blank" title="https://security.microsoft.us">security.microsoft.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-apps/2020-2025-powerapps-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.6">❤</button>
+            Power Platform Admin Center 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://high.admin.powerplatform.microsoft.us/environments?l=en-US" target="_blank" title="https://high.admin.powerplatform.microsoft.us/environments?l=en-US">high.admin.powerplatform.microsoft.us/environ…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-apps/2020-2025-powerapps-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.7">❤</button>
+            Copilot Studio 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://high.powerva.microsoft.us/" target="_blank" title="https://high.powerva.microsoft.us/">high.powerva.microsoft.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/onedrive/onedrive-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.8">❤</button>
+            OneDrive admin center 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://admin.onedrive.us/" target="_blank" title="https://admin.onedrive.us/">admin.onedrive.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/exchange/2013-2019-postive-format/exchange-256x256.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.9">❤</button>
+            Exchange Admin Center 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://admin.exchange.office365.us" target="_blank" title="https://admin.exchange.office365.us">admin.exchange.office365.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/entra/microsoft-entra-product-family.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.10">❤</button>
+            Microsoft Entra admin center 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://entra.microsoft.us" target="_blank" title="https://entra.microsoft.us">entra.microsoft.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.11">❤</button>
+            Microsoft 365 Apps admin center 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://config.office365.us" target="_blank" title="https://config.office365.us">config.office365.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-bi/powerbi-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.12">❤</button>
+            Power BI 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://app.high.powerbigov.us" target="_blank" title="https://app.high.powerbigov.us">app.high.powerbigov.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-apps/2020-2025-powerapps-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.13">❤</button>
+            Power Apps Maker Portal 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://make.high.powerapps.us" target="_blank" title="https://make.high.powerapps.us">make.high.powerapps.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-automate/powerautomate-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.14">❤</button>
+            Power Automate Maker Portal 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://make.high.powerautomate.us" target="_blank" title="https://make.high.powerautomate.us">make.high.powerautomate.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-pages/powerpages-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.15">❤</button>
+            Power Pages 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://make.high.powerpages.microsoft.us/" target="_blank" title="https://make.high.powerpages.microsoft.us/">make.high.powerpages.microsoft.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/outlook/outlook-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.16">❤</button>
+            Outlook 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://outlook.office365.us/mail/" target="_blank" title="https://outlook.office365.us/mail/">outlook.office365.us/mail/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/teams/teams-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.17">❤</button>
+            Microsoft Teams 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://gov.teams.microsoft.us" target="_blank" title="https://gov.teams.microsoft.us">gov.teams.microsoft.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.18">❤</button>
+            Microsoft 365 home 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.office365.us" target="_blank" title="https://www.office365.us">www.office365.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/loop/microsoft-loop-logo-256x256---padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.19">❤</button>
+            Loop 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://loop.office365.us" target="_blank" title="https://loop.office365.us">loop.office365.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/planner/2019-2024-full-color/planner-256x256.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.20">❤</button>
+            Planner 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://tasks.office365.us" target="_blank" title="https://tasks.office365.us">tasks.office365.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/whiteboard/whiteboard-256x256.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.21">❤</button>
+            Whiteboard 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://whiteboard.office365.us" target="_blank" title="https://whiteboard.office365.us">whiteboard.office365.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/viva-insights/viva-insights.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.22">❤</button>
+            Viva Insights 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://insights.viva.office365.us" target="_blank" title="https://insights.viva.office365.us">insights.viva.office365.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/project/2019-2026-full-color/project-256x256.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="3.23">❤</button>
+            Project for the web 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://high.project.microsoft.us" target="_blank" title="https://high.project.microsoft.us">high.project.microsoft.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group" hidden="">
+    <h2>US Gov - GCC High Portal Pages</h2>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/entra/microsoft-entra-product-family.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.1">❤</button>
+            Microsoft Entra (Azure Portal) (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.azure.us/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Overview" target="_blank" title="https://portal.azure.us/#view/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade/~/Overview">portal.azure.us/#view/Microsoft_AAD_IAM/Activ…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.2">❤</button>
+            Azure Resource Graph Explorer (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.azure.us/#view/HubsExtension/ArgQueryBlade" target="_blank" title="https://portal.azure.us/#view/HubsExtension/ArgQueryBlade">portal.azure.us/#view/HubsExtension/ArgQueryB…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-sentinel/10248-icon-service-azure-sentinel.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.3">❤</button>
+            Sentinel (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.azure.us/#blade/Microsoft_Azure_Security_Insights/WorkspaceSelectorBlade" target="_blank" title="https://portal.azure.us/#blade/Microsoft_Azure_Security_Insights/WorkspaceSelectorBlade">portal.azure.us/#blade/Microsoft_Azure_Securi…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.4">❤</button>
+            Purview Permissions manager (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/permissions" target="_blank" title="https://purview.microsoft.us/permissions">purview.microsoft.us/permissions</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.5">❤</button>
+            Purview Compliance manager (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/compliancemanager" target="_blank" title="https://purview.microsoft.us/compliancemanager">purview.microsoft.us/compliancemanager</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.6">❤</button>
+            Purview Communication Compliance (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/supervisoryreview" target="_blank" title="https://purview.microsoft.us/supervisoryreview">purview.microsoft.us/supervisoryreview</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.7">❤</button>
+            Purview Data Loss Prevention (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/datalossprevention" target="_blank" title="https://purview.microsoft.us/datalossprevention">purview.microsoft.us/datalossprevention</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.8">❤</button>
+            Purview eDiscovery (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/advancedediscovery" target="_blank" title="https://purview.microsoft.us/advancedediscovery">purview.microsoft.us/advancedediscovery</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.9">❤</button>
+            Purview Data Lifecycle Management (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/informationgovernance" target="_blank" title="https://purview.microsoft.us/informationgovernance">purview.microsoft.us/informationgovernance</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.10">❤</button>
+            Purview Records Management (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/recordsmanagement" target="_blank" title="https://purview.microsoft.us/recordsmanagement">purview.microsoft.us/recordsmanagement</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.11">❤</button>
+            Purview Information Protection (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/informationprotection" target="_blank" title="https://purview.microsoft.us/informationprotection">purview.microsoft.us/informationprotection</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.12">❤</button>
+            Purview Insider Risk Management (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/insiderriskmgmt" target="_blank" title="https://purview.microsoft.us/insiderriskmgmt">purview.microsoft.us/insiderriskmgmt</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.13">❤</button>
+            Purview Priva Privacy Risk Management (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/privacymgmtoverview" target="_blank" title="https://purview.microsoft.us/privacymgmtoverview">purview.microsoft.us/privacymgmtoverview</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.14">❤</button>
+            Purview Priva Subject Rights Requests (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/privacymgmtsrm" target="_blank" title="https://purview.microsoft.us/privacymgmtsrm">purview.microsoft.us/privacymgmtsrm</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.15">❤</button>
+            Purview Activity Explorer (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/dataclassification/activityexplorer" target="_blank" title="https://purview.microsoft.us/dataclassification/activityexplorer">purview.microsoft.us/dataclassification/activ…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.16">❤</button>
+            Purview Content Search (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/contentsearchv2" target="_blank" title="https://purview.microsoft.us/contentsearchv2">purview.microsoft.us/contentsearchv2</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.17">❤</button>
+            Purview Content Explorer (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/dataclassification/contentexplorer" target="_blank" title="https://purview.microsoft.us/dataclassification/contentexplorer">purview.microsoft.us/dataclassification/conte…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.18">❤</button>
+            Purview Sensitive Info Types (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.microsoft.us/dataclassificationclassifiers?viewid=sensitiveinfotypes" target="_blank" title="https://purview.microsoft.us/dataclassificationclassifiers?viewid=sensitiveinfotypes">purview.microsoft.us/dataclassificationclassi…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.19">❤</button>
+            Defender - Incidents (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://security.microsoft.us/incidents" target="_blank" title="https://security.microsoft.us/incidents">security.microsoft.us/incidents</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.20">❤</button>
+            Defender - Hunting (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://security.microsoft.us/v2/advanced-hunting" target="_blank" title="https://security.microsoft.us/v2/advanced-hunting">security.microsoft.us/v2/advanced-hunting</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.21">❤</button>
+            Defender - Action center (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://security.microsoft.us/action-center" target="_blank" title="https://security.microsoft.us/action-center">security.microsoft.us/action-center</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.22">❤</button>
+            Defender - Explorer (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://security.microsoft.us/threatexplorer" target="_blank" title="https://security.microsoft.us/threatexplorer">security.microsoft.us/threatexplorer</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.23">❤</button>
+            Defender - Restricted Entities (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://security.microsoft.us/restrictedentities" target="_blank" title="https://security.microsoft.us/restrictedentities">security.microsoft.us/restrictedentities</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="4.24">❤</button>
+            Defender - Investigations (GCC High) 
+            <span class="portal-note">GCC High</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://security.microsoft.us/airinvestigation" target="_blank" title="https://security.microsoft.us/airinvestigation">security.microsoft.us/airinvestigation</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group" hidden="">
+    <h2>US Gov - DoD</h2>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/sharepoint/sharepoint-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.1">❤</button>
+            SharePoint Online Admin Center 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.apps.mil/SharePoint" target="_blank" title="https://portal.apps.mil/SharePoint">portal.apps.mil/SharePoint</a>
+            </span>
+            
+            <span class="portal-secondary-urls">
+                &ensp;• <a class="btn-aka.ms btn-secondary btn" href="https://aka.ms/DoDSPO" target="_blank">aka.ms</a>&thinsp;
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.2">❤</button>
+            Microsoft Entra ID (Azure portal) 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.azure.us/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade" target="_blank" title="https://portal.azure.us/#blade/Microsoft_AAD_IAM/ActiveDirectoryMenuBlade">portal.azure.us/#blade/Microsoft_AAD_IAM/Acti…</a>
+            </span>
+            
+            <span class="portal-secondary-urls">
+                &ensp;• <a class="btn-aka.ms btn-secondary btn" href="https://aka.ms/DoDAAD" target="_blank">aka.ms</a>&thinsp;
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/teams/teams-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.3">❤</button>
+            Teams Admin Center 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://admin.dod.teams.microsoft.us/" target="_blank" title="https://admin.dod.teams.microsoft.us/">admin.dod.teams.microsoft.us/</a>
+            </span>
+            
+            <span class="portal-secondary-urls">
+                &ensp;• <a class="btn-aka.ms btn-secondary btn" href="https://aka.ms/DoDTA" target="_blank">aka.ms</a>&thinsp;
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.4">❤</button>
+            Microsoft 365 Admin Center 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.apps.mil/adminportal/home#/homepage" target="_blank" title="https://portal.apps.mil/adminportal/home#/homepage">portal.apps.mil/adminportal/home#/homepage</a>
+            </span>
+            
+            <span class="portal-secondary-urls">
+                &ensp;• <a class="btn-aka.ms btn-secondary btn" href="https://aka.ms/DoDAdmin" target="_blank">aka.ms</a>&thinsp;
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-platform/powerplatform-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.5">❤</button>
+            Power Platform Admin Center 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://admin.appsplatform.us" target="_blank" title="https://admin.appsplatform.us">admin.appsplatform.us</a>
+            </span>
+            
+            <span class="portal-secondary-urls">
+                &ensp;• <a class="btn-aka.ms btn-secondary btn" href="https://aka.ms/DoDPower" target="_blank">aka.ms</a>&thinsp;
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.6">❤</button>
+            Security Admin Center 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://security.apps.mil/?rfr=AdminCenter" target="_blank" title="https://security.apps.mil/?rfr=AdminCenter">security.apps.mil/?rfr=AdminCenter</a>
+            </span>
+            
+            <span class="portal-secondary-urls">
+                &ensp;• <a class="btn-aka.ms btn-secondary btn" href="https://aka.ms/DoDSC" target="_blank">aka.ms</a>&thinsp;
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/intune/intune.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.7">❤</button>
+            Microsoft Intune admin center 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://intune.microsoft.us" target="_blank" title="https://intune.microsoft.us">intune.microsoft.us</a>
+            </span>
+            
+            <span class="portal-secondary-urls">
+                &ensp;• <a class="btn-aka.ms btn-secondary btn" href="https://aka.ms/DoDEP" target="_blank">aka.ms</a>&thinsp;<a class="btn-Old 🔗 btn-secondary btn" href="https://endpoint.microsoft.us" target="_blank">Old 🔗</a>&thinsp;
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.8">❤</button>
+            Azure Admin Portal 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://portal.azure.us/#home" target="_blank" title="https://portal.azure.us/#home">portal.azure.us/#home</a>
+            </span>
+            
+            <span class="portal-secondary-urls">
+                &ensp;• <a class="btn-aka.ms btn-secondary btn" href="https://aka.ms/DoDAz" target="_blank">aka.ms</a>&thinsp;
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-bi/powerbi-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.9">❤</button>
+            Power BI 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://app.mil.powerbigov.us/" target="_blank" title="https://app.mil.powerbigov.us/">app.mil.powerbigov.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-apps/2020-2025-powerapps-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.10">❤</button>
+            Power Apps Maker Portal 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://make.apps.appsplatform.us/" target="_blank" title="https://make.apps.appsplatform.us/">make.apps.appsplatform.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-automate/powerautomate-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.11">❤</button>
+            Power Automate Maker Portal 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://make.powerautomate.appsplatform.us/" target="_blank" title="https://make.powerautomate.appsplatform.us/">make.powerautomate.appsplatform.us/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/exchange/2013-2019-postive-format/exchange-256x256.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.12">❤</button>
+            Exchange Admin Center 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://admin.exchange.apps.mil" target="_blank" title="https://admin.exchange.apps.mil">admin.exchange.apps.mil</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.13">❤</button>
+            Microsoft Purview 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://purview.apps.mil" target="_blank" title="https://purview.apps.mil">purview.apps.mil</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/outlook/outlook-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.14">❤</button>
+            Outlook 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://webmail.apps.mil/mail/" target="_blank" title="https://webmail.apps.mil/mail/">webmail.apps.mil/mail/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/teams/teams-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.15">❤</button>
+            Microsoft Teams 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://dod.teams.microsoft.us" target="_blank" title="https://dod.teams.microsoft.us">dod.teams.microsoft.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.16">❤</button>
+            Microsoft 365 home 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.ohome.apps.mil" target="_blank" title="https://www.ohome.apps.mil">www.ohome.apps.mil</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/loop/microsoft-loop-logo-256x256---padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.17">❤</button>
+            Loop 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://loop.apps.mil" target="_blank" title="https://loop.apps.mil">loop.apps.mil</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/whiteboard/whiteboard-256x256.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.18">❤</button>
+            Whiteboard 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://whiteboard.apps.mil" target="_blank" title="https://whiteboard.apps.mil">whiteboard.apps.mil</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/onedrive/onedrive-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.19">❤</button>
+            OneDrive admin center 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://admin.od.apps.mil" target="_blank" title="https://admin.od.apps.mil">admin.od.apps.mil</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.20">❤</button>
+            Microsoft 365 Apps admin center 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://config.apps.mil" target="_blank" title="https://config.apps.mil">config.apps.mil</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-apps/2020-2025-powerapps-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="us-govt" data-g="5.21">❤</button>
+            Copilot Studio 
+            <span class="portal-note">DoD</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://powerva.appsplatform.us" target="_blank" title="https://powerva.appsplatform.us">powerva.appsplatform.us</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+
+    </div>
+</article>
+            
+            <div class="nomatches">
+    <p>
+        No matches found 😢
+    </p>
+</div>
+            
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+    <script src="./assets/js/site.js?v=test"></script>
+
+</body>
+
+</html>

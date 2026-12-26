@@ -1,0 +1,2 @@
+User-agent: *
+Sitemap: http://msportals.io/sitemap.xml

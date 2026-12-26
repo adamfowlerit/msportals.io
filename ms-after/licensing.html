@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html lang=" en-US">
+
+<head>
+<meta name="robots" content="noindex"><script>
+window.__ls=[];
+const __d=n=>{if(!n)return"?";const e=n.nodeType===3?n.parentElement:n;return e?e.tagName+(e.id?"#"+e.id:"")+(e.className&&e.className.split?"."+e.className.split(" ")[0]:""):"gone"};
+new PerformanceObserver(l=>{for(const e of l.getEntries())window.__ls.push({t:Math.round(e.startTime),v:+e.value.toFixed(4),input:e.hadRecentInput,src:e.sources.map(s=>__d(s.node)+" y"+Math.round(s.previousRect.y)+"->"+Math.round(s.currentRect.y)+" x"+Math.round(s.previousRect.x)+"->"+Math.round(s.currentRect.x)).join("; ")})}).observe({type:"layout-shift",buffered:true});
+window.__errs=[];addEventListener("error",e=>{if(e.message)window.__errs.push(e.message)});
+addEventListener("load",()=>setTimeout(async()=>{
+ const tot=window.__ls.filter(e=>!e.input).reduce((a,e)=>a+e.v,0);
+ const p=document.createElement("pre");p.id="probe";p.style="position:fixed;bottom:0;left:0;z-index:99;background:#fff;color:#000;max-width:100vw;white-space:pre-wrap;margin:0;font-size:11px";
+ const paint=performance.getEntriesByType("paint").map(e=>e.name+" "+Math.round(e.startTime)).join(", ");
+ const dcl=Math.round(performance.getEntriesByType("navigation")[0].domContentLoadedEventEnd);
+ let extra="";if(window.__checks)try{extra="\nCHECKS "+JSON.stringify(await window.__checks(),null,1)}catch(x){extra="\nCHECK ERROR "+x}
+ p.textContent="CLS "+tot.toFixed(4)+" | window "+innerWidth+"x"+innerHeight+" | scrollY "+Math.round(scrollY)+" | "+paint+" | DCL "+dcl+" | errors "+JSON.stringify(window.__errs)+"\n"+window.__ls.map(e=>JSON.stringify(e)).join("\n")+extra;
+ document.body.append(p)},2500));
+</script>
+<script src="checks.js"></script>
+    
+
+
+
+
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./assets/css/style.css?v=test">
+    <link rel="icon" type="image/png" href="./images/O365_Admin_Green.png" />
+    <link rel="describedby" type="text/plain" href="./llms.txt" title="Portal lists for AI apps">
+    <script src="./assets/js/favorites.js?v=test"></script>
+    <meta property="og:image:url" content="https://msportals.io/images/O365_Admin_Green.png" />
+    <meta property="og:image:width" content="300px" />
+    <meta property="og:image:height" content="300px" />
+
+    <meta property="og:title" content="Microsoft Portals Site" />
+    <meta property="og:description" content="An aggregation of all of the Microsoft Portals we could find." />
+
+
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Microsoft Portals Site" />
+    <meta name="twitter:description" content="An aggregation of all of the Microsoft Portals we could find." />
+    <meta name="twitter:image" content="https://msportals.io/images/O365_Admin_Green.png" />
+    <title>Licensing Links</title><link rel="canonical" href="http://msportals.io/licensing.html" /><meta property="og:url" content="http://msportals.io/licensing.html" />
+</head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a id="a-title" href="./">
+                <h1>MSPortals.io - Microsoft Portals for Administrators</h1>
+            </a>
+            <h2>A comprehensive directory of all Microsoft portals in one place</h2>
+
+            
+            
+            <div class="portal-counter-row">
+              <span class="portal-count">908 portals listed</span>
+              
+                
+                
+                <span class="portal-count-divider">•</span>
+                <span class="portal-count">31 in Licensing</span>
+              
+              
+              
+                <span class="portal-count-divider">•</span>
+                <a class="portal-count portal-whatsnew" href="./changelog/">What's new: last change 26 Dec 2026</a>
+              
+            </div>
+
+            <button type="button" class="menu-toggle btn" aria-expanded="false" aria-controls="downloads">☰ Menu</button>
+            <section id="downloads" class="site-nav">
+                
+                <a href="./" class="btn"></span>Home</a>
+                <a href="./admin" class="btn"></span>Admin</a>
+                <a href="./ai" class="btn"></span>AI</a>
+                <a href="./userportals" class="btn"></span>End User</a>
+                <a href="./edu" class="btn"></span>Edu</a>
+                <a href="./usgovt" class="btn"></span>US Gov</a>
+                <a href="./china" class="btn"></span>China</a>
+                <a href="./licensing" class="btn"></span>Licensing</a>
+                <a href="./consumer" class="btn"></span>Consumer</a>
+                <a href="./training" class="btn"></span>Training</a>
+                <a href="https://tools.msportals.io/" class="btn">Tools</a>
+                <a href="./favorites" class="btn"></span>❤</a>
+                <a href="https://github.com/adamfowlerit/msportals.io" class="btn" target="_blank"></span>GitHub</a>
+                <a href="./about" class="btn"></span>?</a>
+            </section>
+            <div class="filter-row">
+                
+                <form style="margin: 0; padding: 0; display: inline">
+  <label for="search" style="display: none">Quick Filter:</label>
+  <input id="search" name="search" class="quickfilter" type="search" placeholder="Quick Filter" title="Press / to jump here from anywhere on the page" />
+  <span id="filter-count" class="filter-count" aria-live="polite"></span>
+</form>
+
+<script type="text/javascript">
+  // Search text for every portal row, built once on the first filter instead of on every keystroke
+  let portalIndex = null;
+
+  function buildPortalIndex() {
+    portalIndex = Array.from(document.querySelectorAll("div.portal-group")).map((group) => ({
+      group: group,
+      rows: Array.from(group.querySelectorAll("div.portal")).map((row) => {
+        // all text and link targets, without http(s), joined with | so words can't match across fields
+        let searchableString = row.textContent.trim().replace(/\s*\n\s*/g, "|");
+        searchableString += "|" + Array.from(row.getElementsByTagName("a")).map((e) => e.href).join("|");
+        return {
+          row: row,
+          text: searchableString.replace(/(https|http):\/\//gi, "").toUpperCase(),
+          b2b: row.querySelector(".btn-B2B") !== null,
+        };
+      }),
+    }));
+  }
+
+  function showOnlyMatchedPortals() {
+    if (!portalIndex) buildPortalIndex();
+    const query = (this.value || "").trim();
+    const textFiltering = query.length >= 2;
+    // "Only B2B links" (next to the B2B Tenant ID box) keeps just the portals with a B2B button
+    const b2bOnlyBox = document.getElementById("b2b_only");
+    const b2bOnly = b2bOnlyBox !== null && b2bOnlyBox.checked;
+    const filtering = textFiltering || b2bOnly;
+    // every word must match, in any order (e.g. "entra conditional")
+    const terms = textFiltering ? query.toUpperCase().split(/\s+/).filter((t) => t.length > 0) : [];
+    document.body.classList.toggle("filtering", filtering);
+
+    let matches = 0;
+    let groupsShown = 0;
+    portalIndex.forEach((entry) => {
+      let shown = 0;
+      entry.rows.forEach((r) => {
+        const show = (!b2bOnly || r.b2b) && terms.every((term) => r.text.indexOf(term) !== -1);
+        // only touch the page when a row actually changes
+        if (r.row.hidden === show) r.row.hidden = !show;
+        if (show) shown++;
+      });
+      const hideGroup = shown === 0;
+      if (entry.group.hidden !== hideGroup) entry.group.hidden = hideGroup;
+      matches += shown;
+      if (!hideGroup) groupsShown++;
+    });
+
+    // Display message if no portals are found
+    document.getElementsByClassName("nomatches")[0].style = groupsShown === 0 ? "display: block;" : "display: none;";
+
+    // Show how many portals match
+    const counter = document.getElementById("filter-count");
+    if (counter) {
+      counter.textContent = !filtering ? "" : matches === 1 ? "1 match" : matches + " matches";
+    }
+    document.dispatchEvent(new CustomEvent("portals-filtered"));
+  }
+
+  // Called when link targets change (B2B tenant ID): rebuild the search text and re-apply any filter
+  function refreshPortalSearch(force) {
+    portalIndex = null;
+    const qfInput = document.querySelector("#search");
+    if (qfInput && (force || qfInput.value.trim().length >= 2)) scheduleFilter.call(qfInput);
+  }
+
+  // Filter on the next screen refresh: no fixed delay, and several fast keystrokes in one frame filter once
+  let filterFrame = 0;
+  function scheduleFilter() {
+    if (filterFrame) return;
+    const input = this;
+    filterFrame = requestAnimationFrame(() => {
+      filterFrame = 0;
+      showOnlyMatchedPortals.call(input);
+    });
+  }
+
+  function idleSave() {
+    var t;
+
+    function saveSearchParamToHistory() {
+      const qfInput = document.querySelector("#search");
+      writeSearchToHistory.call(qfInput);
+    }
+    window.onload = resetIdleTimer;
+    window.onmousemove = resetIdleTimer;
+    window.onmousedown = resetIdleTimer; // catches touchscreen presses as well
+    window.ontouchstart = resetIdleTimer; // catches touchscreen swipes as well
+    window.onclick = resetIdleTimer; // catches touchpad clicks as well
+    window.onkeydown = resetIdleTimer;
+    window.addEventListener("scroll", resetIdleTimer, true); // improved; see comments
+
+    function resetIdleTimer() {
+      clearTimeout(t);
+      t = setTimeout(saveSearchParamToHistory, 5000); // time is in milliseconds
+    }
+    function writeSearchToHistory() {
+      let theURL = new URL(window.location.toString());
+      theURL.search = window.location.search.substring(1); // copy current search-parameters without the '#' AS search-parameters
+      // Leave a blank search out of the address: adding it makes Analytics count a second page view
+      if (this.value) {
+        theURL.searchParams.set("search", this.value);
+      } else {
+        theURL.searchParams.delete("search");
+      }
+
+      if (window.location.toString() !== theURL.href) {
+        window.history.replaceState({}, "", theURL.href);
+      }
+    }
+  }
+  idleSave();
+
+  // Run as soon as the HTML is ready, without waiting for every icon to download
+  document.addEventListener("DOMContentLoaded", function () {
+    // Select Search Box Element
+    const qfInput = document.querySelector("#search");
+
+    // Fill Search Box with URL Search value
+    let theURL = new URL("https://dummy.com");
+    // create dummy url
+    theURL.search = window.location.search.substring(1);
+    // copy current search-parameters without the '#' AS search-parameters
+    qfInput.value = theURL.searchParams.get("search");
+
+    // Add Event Listeners for changes (After we set the search box value)
+    qfInput.addEventListener("input", scheduleFilter);
+    qfInput.addEventListener("change", scheduleFilter);
+    qfInput.focus({
+      preventScroll: true,
+    });
+    // Place Cursor in the search box, ready to type
+
+    // Create Promise to resolve after initial filtering is done
+    var loadScriptAsync = function () {
+      return new Promise((resolve, reject) => {
+        showOnlyMatchedPortals.call(qfInput);
+        document.documentElement.classList.remove("filter-pending");
+        resolve();
+      });
+    };
+    var scriptLoaded = loadScriptAsync();
+    scriptLoaded.then(function () {
+      if (window.location.hash != "") {
+        document.querySelectorAll(window.location.hash).forEach(function (anchorLink) {
+          if (anchorLink.parentNode.hidden === false) {
+            anchorLink.scrollIntoView({
+              preventScroll: true,
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      }
+    });
+  });
+</script>
+
+                
+                <form style="margin: 0; padding: 0; display: inline">
+    <label for="tenant_id" style="display: none">B2B Tenant ID:</label>
+    <input id="tenant_id" name="tenant_id" class="quickfilter" type="text" placeholder="B2B Tenant ID" />
+</form>
+
+<label id="b2b_only_label" class="b2b-only" hidden>
+    <input id="b2b_only" type="checkbox" /> Only B2B links
+</label>
+
+<div id="tenant_id_privacy_warning" style="display:none">
+    <strong>Privacy Note:</strong> You can save the current page as
+    a bookmark to store
+    the tenant ID, but the tenant ID will show up in logs.
+</div>
+
+<script type="text/javascript">
+
+    // A link with a tenant ID in it shows the note and the box straight away, so the page doesn't move down later
+    if (new URLSearchParams(window.location.search).get("tenant_id")) {
+        document.querySelector("#tenant_id_privacy_warning").style = "";
+        document.querySelector("#b2b_only_label").hidden = !document.querySelector("#search");
+    }
+
+    function replaceTenantId() {
+        let tenant_id = document.querySelector("#tenant_id").value;
+        let theURL = new URL(window.location.toString());
+
+        if (tenant_id == "") {
+            tenant_id = "00000000-0000-0000-0000-000000000000";
+            theURL.search = window.location.search.substring(1);
+            theURL.searchParams.delete("tenant_id");
+            document.querySelector("#tenant_id_privacy_warning").style = "display:none";
+        } else {
+            theURL.search = window.location.search.substring(1);
+            theURL.searchParams.set("tenant_id", tenant_id);
+            document.querySelector("#tenant_id_privacy_warning").style = "";
+        }
+
+        const links = document.getElementsByClassName("btn-B2B");
+        for (let i = 0; i < links.length; i++) {
+            // Replace twice, because URL components are escaped, whereas query components aren't
+            let template = links[i].getAttribute('data-tenant_id-template');
+            links[i].href = template.replace("{tenant_id}", tenant_id).replace("%7Btenant_id%7D", tenant_id);
+        }
+
+        // "Only B2B links" is offered once a tenant ID is entered, on pages with the quick filter
+        const b2bOnlyLabel = document.querySelector("#b2b_only_label");
+        const b2bOnly = document.querySelector("#b2b_only");
+        const hasTenant = document.querySelector("#tenant_id").value !== "";
+        b2bOnlyLabel.hidden = !hasTenant || !document.querySelector("#search");
+        const b2bOnlyChanged = !hasTenant && b2bOnly.checked;
+        if (b2bOnlyChanged) b2bOnly.checked = false;
+
+        // The quick filter searches link targets too, so let it pick up the new B2B links
+        if (typeof refreshPortalSearch === "function") refreshPortalSearch(b2bOnlyChanged);
+
+
+        if (window.location.toString() !== theURL.href) {
+            window.history.replaceState({}, "", theURL.href);
+        }
+    }
+
+    function reportClickWithoutTenantId(event) {
+        if (document.querySelector("#tenant_id").value === "" || typeof gtag !== "function") return;
+
+        const link = event.currentTarget;
+        // Keep the click from Analytics' own link tracking, which would send the full address
+        event.stopPropagation();
+        if (event.button === 2) return; // a right click only opens the menu
+        gtag("event", "click", {
+            link_url: link.getAttribute("data-tenant_id-template").replace(/(\{|%7B)tenant_id(\}|%7D)/gi, "(redacted)"),
+            link_domain: link.hostname,
+            link_classes: link.className,
+            outbound: true,
+        });
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+
+        // Start by setting the data- attribute
+        const links = document.getElementsByClassName("btn-B2B");
+        for (let i = 0; i < links.length; i++) {
+            links[i].setAttribute('data-tenant_id-template', links[i].href);
+            // Analytics can only redact query parameters, so links with the tenant ID in the path report their own click
+            if (/^[^?#]*(\{|%7B)tenant_id/i.test(links[i].href)) {
+                links[i].addEventListener("click", reportClickWithoutTenantId);
+                links[i].addEventListener("auxclick", reportClickWithoutTenantId); // middle click
+            }
+        }
+
+        let theURL = new URL("https://dummy.com");
+        theURL.search = window.location.search.substring(1);
+        let tenant_id = theURL.searchParams.get("tenant_id");
+
+        const tenantInput = document.querySelector("#tenant_id");
+
+        if (tenant_id != null) {
+            tenantInput.value = tenant_id;
+        }
+
+        replaceTenantId();
+
+        // Add Event Listeners for changes (After we set the initial value)
+        tenantInput.addEventListener("change", replaceTenantId);
+        tenantInput.addEventListener("keyup", replaceTenantId);
+        document.querySelector("#b2b_only").addEventListener("change", function () {
+            if (typeof showOnlyMatchedPortals === "function") showOnlyMatchedPortals.call(document.querySelector("#search"));
+        });
+        // pages with a quick filter put the cursor there instead
+        if (!document.querySelector("#search")) {
+            tenantInput.focus({
+                preventScroll: true,
+            });
+        }
+    }, false);
+</script>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <div class="container">
+        <section id="main_content">
+            
+            <script>
+                // Set up the page as it is read, so nothing moves once it is on screen. site.js handles the clicks.
+                const groupState = {
+                    key: "collapsedGroups",
+                    // Long groups of pages inside a portal (e.g. "Admin - Entra Admin Center Pages") start collapsed until opened
+                    collapsedByDefault: /(Portal|Admin Center) Pages$/i,
+                    saved: {},
+                };
+                try {
+                    groupState.saved = JSON.parse(localStorage.getItem(groupState.key)) || {};
+                } catch (e) {
+                    // storage unavailable (private mode etc.) - groups start in their default state
+                }
+
+                // Called by each group right after its heading, before its rows are drawn
+                function startGroup(group) {
+                    const name = group.querySelector("h2").textContent.trim();
+                    const saved = groupState.saved[name];
+                    const collapsed = saved === undefined ? groupState.collapsedByDefault.test(name) : saved;
+                    group.dataset.groupName = name;
+                    group.classList.toggle("collapsed", collapsed);
+                    group.querySelector(".group-toggle").setAttribute("aria-expanded", collapsed ? "false" : "true");
+                }
+
+                // A search link (?search=) keeps the list out of sight until the quick filter has run
+                if ((new URLSearchParams(window.location.search).get("search") || "").trim().length >= 2) {
+                    document.documentElement.classList.add("filter-pending");
+                }
+            </script>
+            
+            
+            <div class="group-tools">
+                <details class="group-nav">
+                    <summary>Jump to a section</summary>
+                    <ul class="group-nav-list"></ul>
+                </details>
+                <div class="group-nav-actions">
+                    <button type="button" class="btn group-expand-all">Expand all</button>
+                    <button type="button" class="btn group-collapse-all">Collapse all</button>
+                </div>
+            </div>
+            
+            
+            <article class="page">
+
+    <h1>Licensing Links</h1>
+
+    <div class="entry">
+        <p>All the Microsoft Licensing resources we could find in one place!</p>
+
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Microsoft 365 Licensing Links"><span class="group-toggle-icon" aria-hidden="true"></span></button>Microsoft 365 Licensing Links<span class="group-count" data-count="14"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.1">❤</button>
+            Microsoft 365 Enterprise Licensing Full Comparison Table 
+            <span class="portal-note">PDF</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://aka.ms/M365EnterprisePlans" target="_blank" title="https://aka.ms/M365EnterprisePlans">aka.ms/M365EnterprisePlans</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.2">❤</button>
+            Microsoft 365 Business Licensing Full Comparison Table 
+            <span class="portal-note">PDF</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://aka.ms/M365BusinessPlans" target="_blank" title="https://aka.ms/M365BusinessPlans">aka.ms/M365BusinessPlans</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.3">❤</button>
+            Microsoft 365 Education Licensing Comparison Table 
+            <span class="portal-note">PDF</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-product-and-services/microsoft-education/downloadables/Modern_Work_Plan_Comparison-Education.pdf" target="_blank" title="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-product-and-services/microsoft-education/downloadables/Modern_Work_Plan_Comparison-Education.pdf">cdn-dynmedia-1.microsoft.com/is/content/micro…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.4">❤</button>
+            Microsoft 365 Compliance Licensing Comparison Table 
+            <span class="portal-note">PDF</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/office365/servicedescriptions/downloads/microsoft-365-compliance-licensing-comparison.pdf" target="_blank" title="https://learn.microsoft.com/office365/servicedescriptions/downloads/microsoft-365-compliance-licensing-comparison.pdf">learn.microsoft.com/office365/servicedescript…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.5">❤</button>
+            Compare Microsoft 365 Business Plans 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.microsoft.com/microsoft-365/business/compare-all-microsoft-365-business-products" target="_blank" title="https://www.microsoft.com/microsoft-365/business/compare-all-microsoft-365-business-products">www.microsoft.com/microsoft-365/business/comp…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.6">❤</button>
+            Compare Microsoft 365 Enterprise Plans 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.microsoft.com/microsoft-365/enterprise/microsoft365-plans-and-pricing" target="_blank" title="https://www.microsoft.com/microsoft-365/enterprise/microsoft365-plans-and-pricing">www.microsoft.com/microsoft-365/enterprise/mi…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.7">❤</button>
+            Licensing Resources and Documents - Product Terms 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.microsoft.com/licensing/docs/view/Product-Terms" target="_blank" title="https://www.microsoft.com/licensing/docs/view/Product-Terms">www.microsoft.com/licensing/docs/view/Product…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.8">❤</button>
+            Product names and service plan identifiers for licensing (SKU List) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/entra/identity/users/licensing-service-plan-reference" target="_blank" title="https://learn.microsoft.com/entra/identity/users/licensing-service-plan-reference">learn.microsoft.com/entra/identity/users/lice…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365-admin-center/microsoft-365-admin.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.9">❤</button>
+            Microsoft 365 Admin Center - Licensing 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://admin.microsoft.com/?&amp;source=applauncher#/licenses" target="_blank" title="https://admin.microsoft.com/?&amp;source=applauncher#/licenses">admin.microsoft.com/?&amp;source=applauncher#/lic…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.10">❤</button>
+            Microsoft 365 Licensing 
+            <span class="portal-note">Aaron Dinnage - Thrid Party</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://m365maps.com/" target="_blank" title="https://m365maps.com/">m365maps.com/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/portal-placeholder.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.11">❤</button>
+            FinOps Foundation Microsoft Licensing Management Guide 
+            <span class="portal-note">Third Party</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.finops.org/wg/microsoft-licensing-management-guide/" target="_blank" title="https://www.finops.org/wg/microsoft-licensing-management-guide/">www.finops.org/wg/microsoft-licensing-managem…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.12">❤</button>
+            Microsoft Product Terms 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.microsoft.com/licensing/terms" target="_blank" title="https://www.microsoft.com/licensing/terms">www.microsoft.com/licensing/terms</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.13">❤</button>
+            Microsoft 365 and Office 365 service descriptions 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/office365/servicedescriptions/office-365-service-descriptions-technet-library" target="_blank" title="https://learn.microsoft.com/office365/servicedescriptions/office-365-service-descriptions-technet-library">learn.microsoft.com/office365/servicedescript…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="1.14">❤</button>
+            Microsoft Licensing Documents 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.microsoft.com/licensing/docs/" target="_blank" title="https://www.microsoft.com/licensing/docs/">www.microsoft.com/licensing/docs/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Azure Licensing Links"><span class="group-toggle-icon" aria-hidden="true"></span></button>Azure Licensing Links<span class="group-count" data-count="5"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="2.1">❤</button>
+            Azure Pricing Calculator 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://azure.microsoft.com/pricing/calculator/" target="_blank" title="https://azure.microsoft.com/pricing/calculator/">azure.microsoft.com/pricing/calculator/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="2.2">❤</button>
+            Azure Pricing by Product 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://azure.microsoft.com/pricing/#product-pricing" target="_blank" title="https://azure.microsoft.com/pricing/#product-pricing">azure.microsoft.com/pricing/#product-pricing</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="2.3">❤</button>
+            Azure Hybrid Benefit Savings Calculator 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://azure.microsoft.com/pricing/hybrid-benefit/#calculator" target="_blank" title="https://azure.microsoft.com/pricing/hybrid-benefit/#calculator">azure.microsoft.com/pricing/hybrid-benefit/#c…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="2.4">❤</button>
+            Azure Offers and Benefits 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://azure.microsoft.com/pricing/offers/" target="_blank" title="https://azure.microsoft.com/pricing/offers/">azure.microsoft.com/pricing/offers/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="2.5">❤</button>
+            Azure Reserved VM Instances 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://azure.microsoft.com/pricing/reserved-vm-instances/" target="_blank" title="https://azure.microsoft.com/pricing/reserved-vm-instances/">azure.microsoft.com/pricing/reserved-vm-insta…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Consumer Licensing Links"><span class="group-toggle-icon" aria-hidden="true"></span></button>Consumer Licensing Links<span class="group-count" data-count="2"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="3.1">❤</button>
+            Microsoft 365 Family 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.microsoft.com/microsoft-365/p/microsoft-365-family/cfq7ttc0k5dm" target="_blank" title="https://www.microsoft.com/microsoft-365/p/microsoft-365-family/cfq7ttc0k5dm">www.microsoft.com/microsoft-365/p/microsoft-3…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="3.2">❤</button>
+            Microsoft 365 Personal 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.microsoft.com/microsoft-365/p/microsoft-365-personal/cfq7ttc0k5bf" target="_blank" title="https://www.microsoft.com/microsoft-365/p/microsoft-365-personal/cfq7ttc0k5bf">www.microsoft.com/microsoft-365/p/microsoft-3…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Product Specific Licensing Links"><span class="group-toggle-icon" aria-hidden="true"></span></button>Product Specific Licensing Links<span class="group-count" data-count="10"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/entra/microsoft-entra-product-family.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="4.1">❤</button>
+            Microsoft Entra Plans and Pricing 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.microsoft.com/security/business/microsoft-entra-pricing" target="_blank" title="https://www.microsoft.com/security/business/microsoft-entra-pricing">www.microsoft.com/security/business/microsoft…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/project/2019-2026-full-color/project-256x256.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="4.2">❤</button>
+            Microsoft Project Plans and Pricing 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.microsoft.com/microsoft-365/project/compare-microsoft-project-management-software" target="_blank" title="https://www.microsoft.com/microsoft-365/project/compare-microsoft-project-management-software">www.microsoft.com/microsoft-365/project/compa…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/visio/2013-2019-postive-format/visio-256x256.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="4.3">❤</button>
+            Microsoft Visio Plans and Pricing 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.microsoft.com/microsoft-365/visio/microsoft-visio-plans-and-pricing-compare-visio-options" target="_blank" title="https://www.microsoft.com/microsoft-365/visio/microsoft-visio-plans-and-pricing-compare-visio-options">www.microsoft.com/microsoft-365/visio/microso…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/fabric/fabric-256.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="4.4">❤</button>
+            Fabric SKU Estimator 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://aka.ms/fabricskuestimator" target="_blank" title="https://aka.ms/fabricskuestimator">aka.ms/fabricskuestimator</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-platform/powerplatform-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="4.5">❤</button>
+            Power Platform Licensing Guide 
+            <span class="portal-note">PDF</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://aka.ms/PowerPlatformLicensingGuide" target="_blank" title="https://aka.ms/PowerPlatformLicensingGuide">aka.ms/PowerPlatformLicensingGuide</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="4.6">❤</button>
+            Dynamics 365 Licensing Guide 
+            <span class="portal-note">PDF</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://go.microsoft.com/fwlink/?LinkId=866544" target="_blank" title="https://go.microsoft.com/fwlink/?LinkId=866544">go.microsoft.com/fwlink/?LinkId=866544</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/teams/teams-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="4.7">❤</button>
+            Microsoft Teams service description 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/office365/servicedescriptions/teams-service-description" target="_blank" title="https://learn.microsoft.com/office365/servicedescriptions/teams-service-description">learn.microsoft.com/office365/servicedescript…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="4.8">❤</button>
+            Compare Windows 11 business editions 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.microsoft.com/windows/business/compare-windows-11" target="_blank" title="https://www.microsoft.com/windows/business/compare-windows-11">www.microsoft.com/windows/business/compare-wi…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/visual-studio/visual-studio.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="4.9">❤</button>
+            Compare Visual Studio editions 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://visualstudio.microsoft.com/vs/compare/" target="_blank" title="https://visualstudio.microsoft.com/vs/compare/">visualstudio.microsoft.com/vs/compare/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/github-mark.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="licensing" data-g="4.10">❤</button>
+            GitHub plans and pricing 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://github.com/pricing" target="_blank" title="https://github.com/pricing">github.com/pricing</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+
+    </div>
+</article>
+            
+            <div class="nomatches">
+    <p>
+        No matches found 😢
+    </p>
+</div>
+            
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+    <script src="./assets/js/site.js?v=test"></script>
+
+</body>
+
+</html>
