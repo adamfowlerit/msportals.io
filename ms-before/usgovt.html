@@ -14,7 +14,7 @@ addEventListener("load",()=>setTimeout(async()=>{
  const dcl=Math.round(performance.getEntriesByType("navigation")[0].domContentLoadedEventEnd);
  let extra="";if(window.__checks)try{extra="\nCHECKS "+JSON.stringify(await window.__checks(),null,1)}catch(x){extra="\nCHECK ERROR "+x}
  p.textContent="CLS "+tot.toFixed(4)+" | window "+innerWidth+"x"+innerHeight+" | scrollY "+Math.round(scrollY)+" | "+paint+" | DCL "+dcl+" | errors "+JSON.stringify(window.__errs)+"\n"+window.__ls.map(e=>JSON.stringify(e)).join("\n")+extra;
- document.body.append(p)},2500));
+ document.documentElement.append(p);document.title='CLS '+tot.toFixed(4)},2500));
 </script>
 <script src="checks.js"></script>
     
@@ -46,7 +46,7 @@ addEventListener("load",()=>setTimeout(async()=>{
     <title>Government Portals</title><link rel="canonical" href="http://msportals.io/usgovt.html" /><meta property="og:url" content="http://msportals.io/usgovt.html" />
 </head>
 
-<body>
+<body aria-hidden="true">
 
     <header>
         <div class="container">

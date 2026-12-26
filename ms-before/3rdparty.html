@@ -13,7 +13,7 @@ addEventListener("load",()=>setTimeout(async()=>{
  const dcl=Math.round(performance.getEntriesByType("navigation")[0].domContentLoadedEventEnd);
  let extra="";if(window.__checks)try{extra="\nCHECKS "+JSON.stringify(await window.__checks(),null,1)}catch(x){extra="\nCHECK ERROR "+x}
  p.textContent="CLS "+tot.toFixed(4)+" | window "+innerWidth+"x"+innerHeight+" | scrollY "+Math.round(scrollY)+" | "+paint+" | DCL "+dcl+" | errors "+JSON.stringify(window.__errs)+"\n"+window.__ls.map(e=>JSON.stringify(e)).join("\n")+extra;
- document.body.append(p)},2500));
+ document.documentElement.append(p);document.title='CLS '+tot.toFixed(4)},2500));
 </script>
 <script src="checks.js"></script>
 <meta charset="utf-8">
@@ -21,7 +21,7 @@ addEventListener("load",()=>setTimeout(async()=>{
 <link rel="canonical" href="https://tools.msportals.io/">
 <meta http-equiv="refresh" content="0; url=https://tools.msportals.io/">
 </head>
-<body>
+<body aria-hidden="true">
 <p>The 3rd Party page has moved to <a href="https://tools.msportals.io/">tools.msportals.io</a>.</p>
 </body>
 </html>
