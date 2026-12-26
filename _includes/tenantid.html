@@ -15,6 +15,12 @@
 
 <script type="text/javascript">
 
+    // A link with a tenant ID in it shows the note and the box straight away, so the page doesn't move down later
+    if (new URLSearchParams(window.location.search).get("tenant_id")) {
+        document.querySelector("#tenant_id_privacy_warning").style = "";
+        document.querySelector("#b2b_only_label").hidden = !document.querySelector("#search");
+    }
+
     function replaceTenantId() {
         let tenant_id = document.querySelector("#tenant_id").value;
         let theURL = new URL(window.location.toString());

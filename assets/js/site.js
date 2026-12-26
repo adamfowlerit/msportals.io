@@ -1,21 +1,9 @@
 // Page behaviour shared by every page: mobile menu, collapsible groups, section jump menu,
 // favourite and copy buttons, and the "/" shortcut for the quick filter.
 (function () {
-  const collapsedKey = "collapsedGroups";
-  // Long groups of pages inside a portal (e.g. "Admin - Entra Admin Center Pages") start collapsed until opened
-  const collapsedByDefault = /(Portal|Admin Center) Pages$/i;
-
-  function readCollapsedState() {
+  function writeCollapsedState() {
     try {
-      return JSON.parse(localStorage.getItem(collapsedKey)) || {};
-    } catch (e) {
-      return {};
-    }
-  }
-
-  function writeCollapsedState(state) {
-    try {
-      localStorage.setItem(collapsedKey, JSON.stringify(state));
+      localStorage.setItem(groupState.key, JSON.stringify(groupState.saved));
     } catch (e) {
       // storage unavailable (private mode etc.) - collapse state just won't be remembered
     }
@@ -33,41 +21,20 @@
 
   // --- Collapsible groups (portal pages only, not the favourites page) ----
   const groups = document.getElementById("search") ? Array.from(document.querySelectorAll(".portal-group")) : [];
-  const state = readCollapsedState();
 
   function setCollapsed(group, collapsed, remember) {
     group.classList.toggle("collapsed", collapsed);
     const toggle = group.querySelector(".group-toggle");
     if (toggle) toggle.setAttribute("aria-expanded", collapsed ? "false" : "true");
     if (remember) {
-      state[group.dataset.groupName] = collapsed;
-      writeCollapsedState(state);
+      groupState.saved[group.dataset.groupName] = collapsed;
+      writeCollapsedState();
     }
   }
 
+  // The page itself sets each group's starting state as it loads (startGroup in _layouts/default.html)
   groups.forEach((group) => {
-    const heading = group.querySelector("h2");
-    if (!heading) return;
-    const name = heading.textContent.trim();
-    group.dataset.groupName = name;
-    const count = group.querySelectorAll(".portal").length;
-
-    const toggle = document.createElement("button");
-    toggle.type = "button";
-    toggle.className = "group-toggle";
-    toggle.setAttribute("aria-label", "Show or hide " + name);
-    toggle.innerHTML = '<span class="group-toggle-icon" aria-hidden="true">▾</span>';
-    heading.insertBefore(toggle, heading.firstChild);
-
-    const countBadge = document.createElement("span");
-    countBadge.className = "group-count";
-    countBadge.textContent = count;
-    heading.appendChild(countBadge);
-
-    toggle.addEventListener("click", () => setCollapsed(group, !group.classList.contains("collapsed"), true));
-
-    const remembered = state[name];
-    setCollapsed(group, remembered === undefined ? collapsedByDefault.test(name) : remembered, false);
+    group.querySelector(".group-toggle").addEventListener("click", () => setCollapsed(group, !group.classList.contains("collapsed"), true));
   });
 
   // --- Section jump menu -------------------------------------------------
@@ -89,7 +56,6 @@
     nav.querySelector("summary").textContent = "Jump to a section (" + navList.children.length + ")";
     // the jump menu and the expand/collapse buttons share one row above the groups
     const tools = nav.closest(".group-tools") || nav;
-    tools.hidden = false;
 
     tools.querySelector(".group-expand-all").addEventListener("click", () => groups.forEach((g) => setCollapsed(g, false, true)));
     tools.querySelector(".group-collapse-all").addEventListener("click", () => groups.forEach((g) => setCollapsed(g, true, true)));
