@@ -1,0 +1,2760 @@
+<!DOCTYPE html>
+<html lang=" en-US">
+
+<head>
+<meta name="robots" content="noindex"><script>
+window.__ls=[];window.__errs=[];addEventListener("error",e=>{if(e.message)__errs.push(e.message)});
+const __d=n=>{if(!n)return"?";const e=n.nodeType===3?n.parentElement:n;return e?e.tagName+(e.id?"#"+e.id:"")+(typeof e.className==="string"&&e.className?"."+e.className.split(" ")[0]:""):"gone"};
+new PerformanceObserver(l=>{for(const e of l.getEntries())__ls.push([Math.round(e.startTime),+e.value.toFixed(4),e.hadRecentInput?"input":"",e.sources.slice(0,3).map(s=>__d(s.node)+" y"+Math.round(s.previousRect.y)+">"+Math.round(s.currentRect.y)+" x"+Math.round(s.previousRect.x)+">"+Math.round(s.currentRect.x)).join("; ")])}).observe({type:"layout-shift",buffered:true});
+</script>
+    
+
+
+
+
+
+    <meta charset='utf-8'>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="./assets/css/style.css?v=test">
+    <link rel="icon" type="image/png" href="./images/O365_Admin_Green.png" />
+    <link rel="describedby" type="text/plain" href="./llms.txt" title="Portal lists for AI apps">
+    <script src="./assets/js/favorites.js?v=test"></script>
+    <meta property="og:image:url" content="https://msportals.io/images/O365_Admin_Green.png" />
+    <meta property="og:image:width" content="300px" />
+    <meta property="og:image:height" content="300px" />
+
+    <meta property="og:title" content="Microsoft Portals Site" />
+    <meta property="og:description" content="An aggregation of all of the Microsoft Portals we could find." />
+
+
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Microsoft Portals Site" />
+    <meta name="twitter:description" content="An aggregation of all of the Microsoft Portals we could find." />
+    <meta name="twitter:image" content="https://msportals.io/images/O365_Admin_Green.png" />
+    <title>Training Links</title><link rel="canonical" href="http://msportals.io/training.html" /><meta property="og:url" content="http://msportals.io/training.html" />
+<script src="checks.js" defer></script></head>
+
+<body>
+
+    <header>
+        <div class="container">
+            <a id="a-title" href="./">
+                <h1>MSPortals.io - Microsoft Portals for Administrators</h1>
+            </a>
+            <h2>A comprehensive directory of all Microsoft portals in one place</h2>
+
+            
+            
+            <div class="portal-counter-row">
+              <span class="portal-count">908 portals listed</span>
+              
+                
+                
+                <span class="portal-count-divider">•</span>
+                <span class="portal-count">105 in Training</span>
+              
+              
+              
+                <span class="portal-count-divider">•</span>
+                <a class="portal-count portal-whatsnew" href="./changelog/">What's new: last change 26 Dec 2026</a>
+              
+            </div>
+
+            <button type="button" class="menu-toggle btn" aria-expanded="false" aria-controls="downloads">☰ Menu</button>
+            <section id="downloads" class="site-nav">
+                
+                <a href="./" class="btn"></span>Home</a>
+                <a href="./admin" class="btn"></span>Admin</a>
+                <a href="./ai" class="btn"></span>AI</a>
+                <a href="./userportals" class="btn"></span>End User</a>
+                <a href="./edu" class="btn"></span>Edu</a>
+                <a href="./usgovt" class="btn"></span>US Gov</a>
+                <a href="./china" class="btn"></span>China</a>
+                <a href="./licensing" class="btn"></span>Licensing</a>
+                <a href="./consumer" class="btn"></span>Consumer</a>
+                <a href="./training" class="btn"></span>Training</a>
+                <a href="https://tools.msportals.io/" class="btn">Tools</a>
+                <a href="./favorites" class="btn"></span>❤</a>
+                <a href="https://github.com/adamfowlerit/msportals.io" class="btn" target="_blank"></span>GitHub</a>
+                <a href="./about" class="btn"></span>?</a>
+            </section>
+            <div class="filter-row">
+                
+                <form style="margin: 0; padding: 0; display: inline">
+  <label for="search" style="display: none">Quick Filter:</label>
+  <input id="search" name="search" class="quickfilter" type="search" placeholder="Quick Filter" title="Press / to jump here from anywhere on the page" />
+  <span id="filter-count" class="filter-count" aria-live="polite"></span>
+</form>
+
+<script type="text/javascript">
+  // Search text for every portal row, built once on the first filter instead of on every keystroke
+  let portalIndex = null;
+
+  function buildPortalIndex() {
+    portalIndex = Array.from(document.querySelectorAll("div.portal-group")).map((group) => ({
+      group: group,
+      rows: Array.from(group.querySelectorAll("div.portal")).map((row) => {
+        // all text and link targets, without http(s), joined with | so words can't match across fields
+        let searchableString = row.textContent.trim().replace(/\s*\n\s*/g, "|");
+        searchableString += "|" + Array.from(row.getElementsByTagName("a")).map((e) => e.href).join("|");
+        return {
+          row: row,
+          text: searchableString.replace(/(https|http):\/\//gi, "").toUpperCase(),
+          b2b: row.querySelector(".btn-B2B") !== null,
+        };
+      }),
+    }));
+  }
+
+  function showOnlyMatchedPortals() {
+    if (!portalIndex) buildPortalIndex();
+    const query = (this.value || "").trim();
+    const textFiltering = query.length >= 2;
+    // "Only B2B links" (next to the B2B Tenant ID box) keeps just the portals with a B2B button
+    const b2bOnlyBox = document.getElementById("b2b_only");
+    const b2bOnly = b2bOnlyBox !== null && b2bOnlyBox.checked;
+    const filtering = textFiltering || b2bOnly;
+    // every word must match, in any order (e.g. "entra conditional")
+    const terms = textFiltering ? query.toUpperCase().split(/\s+/).filter((t) => t.length > 0) : [];
+    document.body.classList.toggle("filtering", filtering);
+
+    let matches = 0;
+    let groupsShown = 0;
+    portalIndex.forEach((entry) => {
+      let shown = 0;
+      entry.rows.forEach((r) => {
+        const show = (!b2bOnly || r.b2b) && terms.every((term) => r.text.indexOf(term) !== -1);
+        // only touch the page when a row actually changes
+        if (r.row.hidden === show) r.row.hidden = !show;
+        if (show) shown++;
+      });
+      const hideGroup = shown === 0;
+      if (entry.group.hidden !== hideGroup) entry.group.hidden = hideGroup;
+      matches += shown;
+      if (!hideGroup) groupsShown++;
+    });
+
+    // Display message if no portals are found
+    document.getElementsByClassName("nomatches")[0].style = groupsShown === 0 ? "display: block;" : "display: none;";
+
+    // Show how many portals match
+    const counter = document.getElementById("filter-count");
+    if (counter) {
+      counter.textContent = !filtering ? "" : matches === 1 ? "1 match" : matches + " matches";
+    }
+    document.dispatchEvent(new CustomEvent("portals-filtered"));
+  }
+
+  // Called when link targets change (B2B tenant ID): rebuild the search text and re-apply any filter
+  function refreshPortalSearch(force) {
+    portalIndex = null;
+    const qfInput = document.querySelector("#search");
+    if (qfInput && (force || qfInput.value.trim().length >= 2)) scheduleFilter.call(qfInput);
+  }
+
+  // Filter on the next screen refresh: no fixed delay, and several fast keystrokes in one frame filter once
+  let filterFrame = 0;
+  function scheduleFilter() {
+    if (filterFrame) return;
+    const input = this;
+    filterFrame = requestAnimationFrame(() => {
+      filterFrame = 0;
+      showOnlyMatchedPortals.call(input);
+    });
+  }
+
+  function idleSave() {
+    var t;
+
+    function saveSearchParamToHistory() {
+      const qfInput = document.querySelector("#search");
+      writeSearchToHistory.call(qfInput);
+    }
+    window.onload = resetIdleTimer;
+    window.onmousemove = resetIdleTimer;
+    window.onmousedown = resetIdleTimer; // catches touchscreen presses as well
+    window.ontouchstart = resetIdleTimer; // catches touchscreen swipes as well
+    window.onclick = resetIdleTimer; // catches touchpad clicks as well
+    window.onkeydown = resetIdleTimer;
+    window.addEventListener("scroll", resetIdleTimer, true); // improved; see comments
+
+    function resetIdleTimer() {
+      clearTimeout(t);
+      t = setTimeout(saveSearchParamToHistory, 5000); // time is in milliseconds
+    }
+    function writeSearchToHistory() {
+      let theURL = new URL(window.location.toString());
+      theURL.search = window.location.search.substring(1); // copy current search-parameters without the '#' AS search-parameters
+      // Leave a blank search out of the address: adding it makes Analytics count a second page view
+      if (this.value) {
+        theURL.searchParams.set("search", this.value);
+      } else {
+        theURL.searchParams.delete("search");
+      }
+
+      if (window.location.toString() !== theURL.href) {
+        window.history.replaceState({}, "", theURL.href);
+      }
+    }
+  }
+  idleSave();
+
+  // Run as soon as the HTML is ready, without waiting for every icon to download
+  document.addEventListener("DOMContentLoaded", function () {
+    // Select Search Box Element
+    const qfInput = document.querySelector("#search");
+
+    // Fill Search Box with URL Search value
+    let theURL = new URL("https://dummy.com");
+    // create dummy url
+    theURL.search = window.location.search.substring(1);
+    // copy current search-parameters without the '#' AS search-parameters
+    qfInput.value = theURL.searchParams.get("search");
+
+    // Add Event Listeners for changes (After we set the search box value)
+    qfInput.addEventListener("input", scheduleFilter);
+    qfInput.addEventListener("change", scheduleFilter);
+    qfInput.focus({
+      preventScroll: true,
+    });
+    // Place Cursor in the search box, ready to type
+
+    // Create Promise to resolve after initial filtering is done
+    var loadScriptAsync = function () {
+      return new Promise((resolve, reject) => {
+        showOnlyMatchedPortals.call(qfInput);
+        document.documentElement.classList.remove("filter-pending");
+        resolve();
+      });
+    };
+    var scriptLoaded = loadScriptAsync();
+    scriptLoaded.then(function () {
+      if (window.location.hash != "") {
+        document.querySelectorAll(window.location.hash).forEach(function (anchorLink) {
+          if (anchorLink.parentNode.hidden === false) {
+            anchorLink.scrollIntoView({
+              preventScroll: true,
+              behavior: "smooth",
+              block: "start",
+            });
+          }
+        });
+      }
+    });
+  });
+</script>
+
+                
+                <form style="margin: 0; padding: 0; display: inline">
+    <label for="tenant_id" style="display: none">B2B Tenant ID:</label>
+    <input id="tenant_id" name="tenant_id" class="quickfilter" type="text" placeholder="B2B Tenant ID" />
+</form>
+
+<label id="b2b_only_label" class="b2b-only" hidden>
+    <input id="b2b_only" type="checkbox" /> Only B2B links
+</label>
+
+<div id="tenant_id_privacy_warning" style="display:none">
+    <strong>Privacy Note:</strong> You can save the current page as
+    a bookmark to store
+    the tenant ID, but the tenant ID will show up in logs.
+</div>
+
+<script type="text/javascript">
+
+    // A link with a tenant ID in it shows the note and the box straight away, so the page doesn't move down later
+    if (new URLSearchParams(window.location.search).get("tenant_id")) {
+        document.querySelector("#tenant_id_privacy_warning").style = "";
+        document.querySelector("#b2b_only_label").hidden = !document.querySelector("#search");
+    }
+
+    function replaceTenantId() {
+        let tenant_id = document.querySelector("#tenant_id").value;
+        let theURL = new URL(window.location.toString());
+
+        if (tenant_id == "") {
+            tenant_id = "00000000-0000-0000-0000-000000000000";
+            theURL.search = window.location.search.substring(1);
+            theURL.searchParams.delete("tenant_id");
+            document.querySelector("#tenant_id_privacy_warning").style = "display:none";
+        } else {
+            theURL.search = window.location.search.substring(1);
+            theURL.searchParams.set("tenant_id", tenant_id);
+            document.querySelector("#tenant_id_privacy_warning").style = "";
+        }
+
+        const links = document.getElementsByClassName("btn-B2B");
+        for (let i = 0; i < links.length; i++) {
+            // Replace twice, because URL components are escaped, whereas query components aren't
+            let template = links[i].getAttribute('data-tenant_id-template');
+            links[i].href = template.replace("{tenant_id}", tenant_id).replace("%7Btenant_id%7D", tenant_id);
+        }
+
+        // "Only B2B links" is offered once a tenant ID is entered, on pages with the quick filter
+        const b2bOnlyLabel = document.querySelector("#b2b_only_label");
+        const b2bOnly = document.querySelector("#b2b_only");
+        const hasTenant = document.querySelector("#tenant_id").value !== "";
+        b2bOnlyLabel.hidden = !hasTenant || !document.querySelector("#search");
+        const b2bOnlyChanged = !hasTenant && b2bOnly.checked;
+        if (b2bOnlyChanged) b2bOnly.checked = false;
+
+        // The quick filter searches link targets too, so let it pick up the new B2B links
+        if (typeof refreshPortalSearch === "function") refreshPortalSearch(b2bOnlyChanged);
+
+
+        if (window.location.toString() !== theURL.href) {
+            window.history.replaceState({}, "", theURL.href);
+        }
+    }
+
+    function reportClickWithoutTenantId(event) {
+        if (document.querySelector("#tenant_id").value === "" || typeof gtag !== "function") return;
+
+        const link = event.currentTarget;
+        // Keep the click from Analytics' own link tracking, which would send the full address
+        event.stopPropagation();
+        if (event.button === 2) return; // a right click only opens the menu
+        gtag("event", "click", {
+            link_url: link.getAttribute("data-tenant_id-template").replace(/(\{|%7B)tenant_id(\}|%7D)/gi, "(redacted)"),
+            link_domain: link.hostname,
+            link_classes: link.className,
+            outbound: true,
+        });
+    }
+
+    window.addEventListener("DOMContentLoaded", function () {
+
+        // Start by setting the data- attribute
+        const links = document.getElementsByClassName("btn-B2B");
+        for (let i = 0; i < links.length; i++) {
+            links[i].setAttribute('data-tenant_id-template', links[i].href);
+            // Analytics can only redact query parameters, so links with the tenant ID in the path report their own click
+            if (/^[^?#]*(\{|%7B)tenant_id/i.test(links[i].href)) {
+                links[i].addEventListener("click", reportClickWithoutTenantId);
+                links[i].addEventListener("auxclick", reportClickWithoutTenantId); // middle click
+            }
+        }
+
+        let theURL = new URL("https://dummy.com");
+        theURL.search = window.location.search.substring(1);
+        let tenant_id = theURL.searchParams.get("tenant_id");
+
+        const tenantInput = document.querySelector("#tenant_id");
+
+        if (tenant_id != null) {
+            tenantInput.value = tenant_id;
+        }
+
+        replaceTenantId();
+
+        // Add Event Listeners for changes (After we set the initial value)
+        tenantInput.addEventListener("change", replaceTenantId);
+        tenantInput.addEventListener("keyup", replaceTenantId);
+        document.querySelector("#b2b_only").addEventListener("change", function () {
+            if (typeof showOnlyMatchedPortals === "function") showOnlyMatchedPortals.call(document.querySelector("#search"));
+        });
+        // pages with a quick filter put the cursor there instead
+        if (!document.querySelector("#search")) {
+            tenantInput.focus({
+                preventScroll: true,
+            });
+        }
+    }, false);
+</script>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <div class="container">
+        <section id="main_content">
+            
+            <script>
+                // Set up the page as it is read, so nothing moves once it is on screen. site.js handles the clicks.
+                const groupState = {
+                    key: "collapsedGroups",
+                    // Long groups of pages inside a portal (e.g. "Admin - Entra Admin Center Pages") start collapsed until opened
+                    collapsedByDefault: /(Portal|Admin Center) Pages$/i,
+                    saved: {},
+                };
+                try {
+                    groupState.saved = JSON.parse(localStorage.getItem(groupState.key)) || {};
+                } catch (e) {
+                    // storage unavailable (private mode etc.) - groups start in their default state
+                }
+
+                // Only the letters and digits, to match a section's name to its link (#admin-entra-quick-links)
+                const plainName = (text) => text.toLowerCase().replace(/[^a-z0-9]/g, "");
+                const linkedGroup = plainName(window.location.hash);
+
+                // Called by each group right after its heading, before its rows are drawn
+                function startGroup(group) {
+                    const name = group.querySelector("h2").textContent.trim();
+                    const saved = groupState.saved[name];
+                    const collapsed = plainName(name) !== linkedGroup && (saved === undefined ? groupState.collapsedByDefault.test(name) : saved);
+                    group.dataset.groupName = name;
+                    group.classList.toggle("collapsed", collapsed);
+                    group.querySelector(".group-toggle").setAttribute("aria-expanded", collapsed ? "false" : "true");
+                }
+
+                // A search link (?search=) keeps the list out of sight until the quick filter has run
+                if ((new URLSearchParams(window.location.search).get("search") || "").trim().length >= 2) {
+                    document.documentElement.classList.add("filter-pending");
+                }
+            </script>
+            
+            
+            <div class="group-tools">
+                <details class="group-nav">
+                    <summary>Jump to a section</summary>
+                    <ul class="group-nav-list"></ul>
+                </details>
+                <div class="group-nav-actions">
+                    <button type="button" class="btn group-expand-all">Expand all</button>
+                    <button type="button" class="btn group-collapse-all">Collapse all</button>
+                </div>
+            </div>
+            
+            
+            <article class="page">
+
+    <h1>Training Links</h1>
+
+    <div class="entry">
+        <p>Microsoft has many certification, exam, and training options that we’ve listed here.
+Hint: Use the ‘Quick Filter’ above to enter an exam type e.g. AI-900, or Certification Category e.g. ‘Fundamentals’</p>
+
+<p>All Microsoft Certifications require one or more Exams. An Exam will have a code such as AZ-900, but the Certification will not have a code. 
+Example: ‘AZ-900: Microsoft Azure Fundamentals’ exam will give you the ‘Microsoft Certified: Azure Fundamentals’ certification.
+Occasionally an exam will have a prerequisite of one or more exams, and this is clearly visible on the Certification page that aligns with the exam.</p>
+
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Main Training Links"><span class="group-toggle-icon" aria-hidden="true"></span></button>Main Training Links<span class="group-count" data-count="15"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.1">❤</button>
+            Microsoft Learn Profile 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/users/me/" target="_blank" title="https://learn.microsoft.com/users/me/">learn.microsoft.com/users/me/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.2">❤</button>
+            Microsoft Applied Skills 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/browse/?credential_types=applied%20skills" target="_blank" title="https://learn.microsoft.com/credentials/browse/?credential_types=applied%20skills">learn.microsoft.com/credentials/browse/?crede…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.3">❤</button>
+            Microsoft Learn Blog 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://techcommunity.microsoft.com/t5/microsoft-learn-blog/bg-p/MicrosoftLearnBlog" target="_blank" title="https://techcommunity.microsoft.com/t5/microsoft-learn-blog/bg-p/MicrosoftLearnBlog">techcommunity.microsoft.com/t5/microsoft-lear…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.4">❤</button>
+            Microsoft Virtual Training Days 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://mvtd.events.microsoft.com" target="_blank" title="https://mvtd.events.microsoft.com">mvtd.events.microsoft.com</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.5">❤</button>
+            Microsoft Reactor 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://developer.microsoft.com/reactor/" target="_blank" title="https://developer.microsoft.com/reactor/">developer.microsoft.com/reactor/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.6">❤</button>
+            Microsoft Shows 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/shows/" target="_blank" title="https://learn.microsoft.com/shows/">learn.microsoft.com/shows/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.7">❤</button>
+            Microsoft Learn On Demand Instructor-led Training Series 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/shows/on-demand-instructor-led-training-series/" target="_blank" title="https://learn.microsoft.com/shows/on-demand-instructor-led-training-series/">learn.microsoft.com/shows/on-demand-instructo…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.8">❤</button>
+            Microsoft Learn Cloud Games 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/training/cloud-games" target="_blank" title="https://learn.microsoft.com/training/cloud-games">learn.microsoft.com/training/cloud-games</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.9">❤</button>
+            Microsoft Technical Quest 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://mtq.microsoft.com/" target="_blank" title="https://mtq.microsoft.com/">mtq.microsoft.com/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.10">❤</button>
+            ExpertZone 
+            <span class="portal-note">Requires free registration</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://expertzone.microsoft.com/" target="_blank" title="https://expertzone.microsoft.com/">expertzone.microsoft.com/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.11">❤</button>
+            Microsoft Learn Credentials 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/" target="_blank" title="https://learn.microsoft.com/credentials/">learn.microsoft.com/credentials/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/copilot/microsoft-365-copilot/2024-2026/microsoft-365-copilot-badge.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.12">❤</button>
+            AI Skills Navigator 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://aiskillsnavigator.microsoft.com" target="_blank" title="https://aiskillsnavigator.microsoft.com">aiskillsnavigator.microsoft.com</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.13">❤</button>
+            LinkedIn Learning 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.linkedin.com/learning/" target="_blank" title="https://www.linkedin.com/learning/">www.linkedin.com/learning/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/github-mark.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.14">❤</button>
+            GitHub Learn 
+            <span class="portal-note">Includes GitHub certifications</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.github.com" target="_blank" title="https://learn.github.com">learn.github.com</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="1.15">❤</button>
+            Microsoft Learn AI hub 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/ai/" target="_blank" title="https://learn.microsoft.com/ai/">learn.microsoft.com/ai/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Main Certification Links"><span class="group-toggle-icon" aria-hidden="true"></span></button>Main Certification Links<span class="group-count" data-count="13"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.1">❤</button>
+            Microsoft Certifications 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/browse/?credential_types=certification" target="_blank" title="https://learn.microsoft.com/credentials/browse/?credential_types=certification">learn.microsoft.com/credentials/browse/?crede…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.2">❤</button>
+            Microsoft Certification Renewal 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/renew-your-microsoft-certification" target="_blank" title="https://learn.microsoft.com/credentials/certifications/renew-your-microsoft-certification">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.3">❤</button>
+            Certification Poster - Become Microsoft Certified 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://arch-center.azureedge.net/Credentials/Certification-Poster_en-us.pdf" target="_blank" title="https://arch-center.azureedge.net/Credentials/Certification-Poster_en-us.pdf">arch-center.azureedge.net/Credentials/Certifi…</a>
+            </span>
+            
+            <span class="portal-secondary-urls">
+                &ensp;• <a class="btn-aka.ms btn-secondary btn" href="https://aka.ms/CertificationsPoster" target="_blank">aka.ms</a>&thinsp;
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.4">❤</button>
+            Applied Skills Certification Poster 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://arch-center.azureedge.net/Credentials/microsoft-applied-skills-poster.pdf" target="_blank" title="https://arch-center.azureedge.net/Credentials/microsoft-applied-skills-poster.pdf">arch-center.azureedge.net/Credentials/microso…</a>
+            </span>
+            
+            <span class="portal-secondary-urls">
+                &ensp;• <a class="btn-aka.ms btn-secondary btn" href="https://aka.ms/AppliedSkillsPoster" target="_blank">aka.ms</a>&thinsp;
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.5">❤</button>
+            Practice Assessments for Microsoft Certifications 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/practice-assessments-for-microsoft-certifications" target="_blank" title="https://learn.microsoft.com/credentials/certifications/practice-assessments-for-microsoft-certifications">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.6">❤</button>
+            Microsoft Exam Sandbox 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://go.microsoft.com/fwlink/?linkid=2226877" target="_blank" title="https://go.microsoft.com/fwlink/?linkid=2226877">go.microsoft.com/fwlink/?linkid=2226877</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.7">❤</button>
+            Microsoft Learn Exam Readiness Zone 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/shows/exam-readiness-zone/" target="_blank" title="https://learn.microsoft.com/shows/exam-readiness-zone/">learn.microsoft.com/shows/exam-readiness-zone/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.8">❤</button>
+            Microsoft Certified Trainer Program 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/mct-certification" target="_blank" title="https://learn.microsoft.com/credentials/certifications/mct-certification">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.9">❤</button>
+            My Microsoft Learn credentials 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/users/me/credentials" target="_blank" title="https://learn.microsoft.com/users/me/credentials">learn.microsoft.com/users/me/credentials</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.10">❤</button>
+            My Microsoft Learn transcript 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/users/me/transcript" target="_blank" title="https://learn.microsoft.com/users/me/transcript">learn.microsoft.com/users/me/transcript</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/portal-placeholder.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.11">❤</button>
+            Pearson VUE - Microsoft exams 
+            <span class="portal-note">Book and manage exams</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.pearsonvue.com/us/en/microsoft.html" target="_blank" title="https://www.pearsonvue.com/us/en/microsoft.html">www.pearsonvue.com/us/en/microsoft.html</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/portal-placeholder.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.12">❤</button>
+            Certiport 
+            <span class="portal-note">Microsoft Office Specialist exams</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://certiport.pearsonvue.com/" target="_blank" title="https://certiport.pearsonvue.com/">certiport.pearsonvue.com/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="2.13">❤</button>
+            Microsoft Training Services Partners 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/support/partners" target="_blank" title="https://learn.microsoft.com/credentials/support/partners">learn.microsoft.com/credentials/support/partners</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Microsoft Certified: Cloud &amp; AI Platforms"><span class="group-toggle-icon" aria-hidden="true"></span></button>Microsoft Certified: Cloud &amp; AI Platforms<span class="group-count" data-count="29"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.1">❤</button>
+            Azure Fundamentals (AZ-900) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-fundamentals/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-fundamentals/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.2">❤</button>
+            Azure AI Fundamentals (AI-901) 
+            <span class="portal-note">Replacement for Azure AI Fundamentals (AI-900).</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-ai-fundamentals/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-ai-fundamentals/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.3">❤</button>
+            Azure Data Fundamentals (DP-900) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-data-fundamentals" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-data-fundamentals">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.4">❤</button>
+            Azure Administrator Associate (AZ-104) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-administrator/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-administrator/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-bi/powerbi-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.5">❤</button>
+            Power BI Data Analyst Associate (PL-300) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/data-analyst-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/data-analyst-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.6">❤</button>
+            Azure Solutions Architect Expert (AZ-305) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-solutions-architect/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-solutions-architect/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.7">❤</button>
+            Azure AI Apps and Agents Developer Associate (AI-103) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-ai-apps-and-agents-developer-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-ai-apps-and-agents-developer-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.8">❤</button>
+            Azure AI Cloud Developer Associate (AI-200) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-ai-cloud-developer-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-ai-cloud-developer-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.9">❤</button>
+            Machine Learning Operations Engineer Associate (AI-300) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.10">❤</button>
+            Multi-Agent AI Solutions Expert (AI-500) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/multi-agent-ai-solutions-expert/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/multi-agent-ai-solutions-expert/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/fabric/fabric-256.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.11">❤</button>
+            Fabric Analytics Engineer Associate (DP-600) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/fabric-analytics-engineer-associate" target="_blank" title="https://learn.microsoft.com/credentials/certifications/fabric-analytics-engineer-associate">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/fabric-data-engineering/synapse-data-engineering-48-color.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.12">❤</button>
+            Fabric Data Engineer Associate (DP-700) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/fabric-data-engineer-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/fabric-data-engineer-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure-databricks/10787-icon-service-azure-databricks.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.13">❤</button>
+            Azure Databricks Data Engineer Associate (DP-750) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/implementing-data-engineering-solutions-using-azure-databricks" target="_blank" title="https://learn.microsoft.com/credentials/certifications/implementing-data-engineering-solutions-using-azure-databricks">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.14">❤</button>
+            SQL AI Developer Associate (DP-800) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/developing-ai-enabled-database-solutions" target="_blank" title="https://learn.microsoft.com/credentials/certifications/developing-ai-enabled-database-solutions">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.15">❤</button>
+            Azure Network Engineer Associate (AZ-700) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-network-engineer-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-network-engineer-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.16">❤</button>
+            Azure Database Administrator Associate (DP-300) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-database-administrator-associate" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-database-administrator-associate">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.17">❤</button>
+            Windows Server Administrator Associate (AZ-802) 
+            <span class="portal-note">Replacement for Windows Server Hybrid Administrator Associate (AZ-800/AZ-801).</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/windows-server-administrator-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/windows-server-administrator-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure-devops/10261-icon-service-azure-devops.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.18">❤</button>
+            DevOps Engineer Expert (AZ-400) 
+            <span class="portal-note">Retiring February 1, 2027.</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/devops-engineer" target="_blank" title="https://learn.microsoft.com/credentials/certifications/devops-engineer">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure-devops/10261-icon-service-azure-devops.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.19">❤</button>
+            Agentic DevOps Engineer Expert (AZ-401) 
+            <span class="portal-note">Beta.</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/agentic-devops-engineer-expert/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/agentic-devops-engineer-expert/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.20">❤</button>
+            Azure for SAP Workloads Specialty (AZ-120) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-for-sap-workloads-specialty/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-for-sap-workloads-specialty/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.21">❤</button>
+            Azure Virtual Desktop Specialty (AZ-140) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-virtual-desktop-specialty/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-virtual-desktop-specialty/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.22">❤</button>
+            Azure Cosmos DB AI Developer Associate (DP-420) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/azure-cosmos-db-developer-specialty" target="_blank" title="https://learn.microsoft.com/credentials/certifications/azure-cosmos-db-developer-specialty">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/github-mark.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.23">❤</button>
+            GitHub Foundations (GH-900) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/github-foundations/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/github-foundations/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/github-mark.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.24">❤</button>
+            GitHub Administration (GH-100) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/github-administration/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/github-administration/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/github-mark.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.25">❤</button>
+            GitHub Actions (GH-200) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/github-actions/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/github-actions/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/github-copilot/github-copilot---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.26">❤</button>
+            GitHub Copilot (GH-300) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/github-copilot/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/github-copilot/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/github-mark.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.27">❤</button>
+            GitHub Advanced Security (GH-500) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/github-advanced-security/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/github-advanced-security/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/github-mark.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.28">❤</button>
+            GitHub Agentic AI Developer (GH-600) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/agentic-ai-developer/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/agentic-ai-developer/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/github-mark.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="3.29">❤</button>
+            GitHub Agentic AI Business Professional (GH-700) 
+            <span class="portal-note">Beta.</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/agentic-ai-business-professional/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/agentic-ai-business-professional/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Microsoft Certified: AI Business Solutions"><span class="group-toggle-icon" aria-hidden="true"></span></button>Microsoft Certified: AI Business Solutions<span class="group-count" data-count="21"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.1">❤</button>
+            Microsoft 365 Copilot and Agent Administration Fundamentals (AB-900) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/copilot-and-agent-administration-fundamentals" target="_blank" title="https://learn.microsoft.com/credentials/certifications/copilot-and-agent-administration-fundamentals">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-platform/powerplatform-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.2">❤</button>
+            Power Platform Fundamentals (PL-900) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/power-platform-fundamentals/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/power-platform-fundamentals/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.3">❤</button>
+            Endpoint Administrator Associate (MD-102) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/modern-desktop/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/modern-desktop/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.4">❤</button>
+            Teams Administrator Associate (MS-700) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/m365-teams-administrator-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/m365-teams-administrator-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.5">❤</button>
+            Collaboration Communications Systems Engineer Associate (MS-721) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/m365-collaboration-communications-systems-engineer/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/m365-collaboration-communications-systems-engineer/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/copilot/microsoft-365-copilot/2024-2026/microsoft-365-copilot-badge.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.6">❤</button>
+            Agentic AI Business Solutions Architect Expert (AB-100) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/agentic-ai-business-solutions-architect/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/agentic-ai-business-solutions-architect/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.7">❤</button>
+            Dynamics 365 Sales AI Consultant Associate (AB-210) 
+            <span class="portal-note">Beta.</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/d365-sales-ai-consultant-associate" target="_blank" title="https://learn.microsoft.com/credentials/certifications/d365-sales-ai-consultant-associate">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.8">❤</button>
+            Dynamics 365 Contact Center AI Engineer Associate (AB-250) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/d365-contact-center-ai-engineer-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/d365-contact-center-ai-engineer-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.9">❤</button>
+            Supply Chain Management AI Consultant Associate (AB-330) 
+            <span class="portal-note">Beta.</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/supply-chain-management-ai-consultant-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/supply-chain-management-ai-consultant-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-apps/2020-2025-powerapps-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.10">❤</button>
+            Intelligent Applications Builder Associate (AB-410) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/intelligent-applications-builder-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/intelligent-applications-builder-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/copilot-studio/copilotstudio-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.11">❤</button>
+            AI Agent Builder Associate (AB-620) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/ai-agent-builder-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/ai-agent-builder-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/azure/azure.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.12">❤</button>
+            Microsoft 365 and AI Services Administrator Associate (AB-650) 
+            <span class="portal-note">Beta.</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/ai-services-administrator-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/ai-services-administrator-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/power-platform/powerplatform-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.13">❤</button>
+            Power Platform Developer Associate (AB-400) 
+            <span class="portal-note">Replacement for PL-400</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/power-platform-developer-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/power-platform-developer-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.14">❤</button>
+            Dynamics 365 Customer Service Functional Consultant Associate (MB-230) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/d365-functional-consultant-customer-service-v3/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/d365-functional-consultant-customer-service-v3/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.15">❤</button>
+            Dynamics 365 Supply Chain Management Functional Consultant Associate (MB-330) 
+            <span class="portal-note">Retiring February 1, 2027.</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/d365-functional-consultant-supply-chain-management/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/d365-functional-consultant-supply-chain-management/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.16">❤</button>
+            Dynamics 365 Finance Functional Consultant Associate (MB-310) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/d365-functional-consultant-financials/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/d365-functional-consultant-financials/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.17">❤</button>
+            Dynamics 365 Finance and Operations Apps Developer Associate (MB-500) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/d365-finance-and-operations-apps-developer-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/d365-finance-and-operations-apps-developer-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.18">❤</button>
+            Dynamics 365 Business Central Functional Consultant Associate (MB-800) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/d365-business-central-functional-consultant-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/d365-business-central-functional-consultant-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/dynamics-365/dynamics365-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.19">❤</button>
+            Dynamics 365 Business Central Developer Associate (MB-820) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/d365-business-central-developer-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/d365-business-central-developer-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/copilot/microsoft-365-copilot/2024-2026/microsoft-365-copilot-badge.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.20">❤</button>
+            AI Business Professional (AB-730) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/ai-business-professional" target="_blank" title="https://learn.microsoft.com/credentials/certifications/ai-business-professional">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/copilot/microsoft-365-copilot/2024-2026/microsoft-365-copilot-badge.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="4.21">❤</button>
+            AI Transformation Leader (AB-731) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/ai-transformation-leader" target="_blank" title="https://learn.microsoft.com/credentials/certifications/ai-transformation-leader">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Security - Microsoft Certified"><span class="group-toggle-icon" aria-hidden="true"></span></button>Security - Microsoft Certified<span class="group-count" data-count="6"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="5.1">❤</button>
+            Security, Compliance, and Identity Fundamentals (SC-900) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/security-compliance-and-identity-fundamentals/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/security-compliance-and-identity-fundamentals/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="5.2">❤</button>
+            Cloud and AI Security Engineer Associate (SC-500) 
+            <span class="portal-note">Replacement for Azure Security Engineer Associate (AZ-500).</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/cloud-and-ai-security-engineer-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/cloud-and-ai-security-engineer-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="5.3">❤</button>
+            Cybersecurity Architect Expert (SC-100) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/cybersecurity-architect-expert" target="_blank" title="https://learn.microsoft.com/credentials/certifications/cybersecurity-architect-expert">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/defender/defender-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="5.4">❤</button>
+            Security Operations Analyst Associate (SC-200) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/security-operations-analyst" target="_blank" title="https://learn.microsoft.com/credentials/certifications/security-operations-analyst">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/entra-id/microsoft-entra-id-filled-bw-icon.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="5.5">❤</button>
+            Identity and Access Administrator Associate (SC-300) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/identity-and-access-administrator" target="_blank" title="https://learn.microsoft.com/credentials/certifications/identity-and-access-administrator">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/purview/purview-scalable.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="5.6">❤</button>
+            Information Security Administrator Associate (SC-401) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/information-security-administrator/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/information-security-administrator/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Microsoft Certified: Business User"><span class="group-toggle-icon" aria-hidden="true"></span></button>Microsoft Certified: Business User<span class="group-count" data-count="11"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="6.1">❤</button>
+            Microsoft Office Specialist: Word Associate (Microsoft 365 Apps) (MO-110) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/mos-word-associate-m365-apps/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/mos-word-associate-m365-apps/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="6.2">❤</button>
+            Microsoft Office Specialist: Excel Associate (Microsoft 365 Apps) (MO-210) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/mos-excel-associate-m365-apps/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/mos-excel-associate-m365-apps/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="6.3">❤</button>
+            Microsoft Office Specialist: PowerPoint Associate (Microsoft 365 Apps) (MO-310) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/mos-powerpoint-associate-m365-apps/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/mos-powerpoint-associate-m365-apps/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="6.4">❤</button>
+            Microsoft Office Specialist: Associate (Microsoft 365 Apps) 
+            <span class="portal-note">Prerequisites: three of MO-110, MO-210 and MO-310 (MO-410 coming soon), or older 2019 equivalents.</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/microsoft-office-specialist-associate-m365-apps/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/microsoft-office-specialist-associate-m365-apps/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="6.5">❤</button>
+            Microsoft Office Specialist: Word Expert (Microsoft 365 Apps) (MO-111) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/mos-word-expert-m365-apps/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/mos-word-expert-m365-apps/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="6.6">❤</button>
+            Microsoft Office Specialist: Excel Expert (Microsoft 365 Apps) (MO-211) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/mos-excel-expert-m365-apps/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/mos-excel-expert-m365-apps/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="6.7">❤</button>
+            Microsoft Office Specialist: Excel for Accounting Associate (MO-220) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/mos-excel-for-accounting-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/mos-excel-for-accounting-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="6.8">❤</button>
+            Microsoft Office Specialist: Excel for Business Finance Associate (MO-230) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/mos-excel-for-business-finance-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/mos-excel-for-business-finance-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="6.9">❤</button>
+            Microsoft Office Specialist: Excel for Operational Management Associate (MO-240) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/mos-excel-for-operational-management-associate/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/mos-excel-for-operational-management-associate/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft-365/microsoft-365-620x620.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="6.10">❤</button>
+            Microsoft Office Specialist: Expert (Microsoft 365 Apps) 
+            <span class="portal-note">Prerequisites: MO-211, MO-111, and Microsoft Office Specialist: Associate (Microsoft 365 Apps), or older 2019 equivalents.</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/microsoft-office-specialist-expert-m365-apps/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/microsoft-office-specialist-expert-m365-apps/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="6.11">❤</button>
+            Microsoft Certified Educator (62-193) 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://learn.microsoft.com/credentials/certifications/microsoft-certified-educator/" target="_blank" title="https://learn.microsoft.com/credentials/certifications/microsoft-certified-educator/">learn.microsoft.com/credentials/certification…</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+<div class="portal-group">
+    <h2><button type="button" class="group-toggle" aria-label="Show or hide Other Training Resources (including third party)"><span class="group-toggle-icon" aria-hidden="true"></span></button>Other Training Resources (including third party)<span class="group-count" data-count="10"></span></h2>
+    <script>startGroup(document.currentScript.parentNode)</script>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/powerpoint/powerpoint-512.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="7.1">❤</button>
+            Microsoft Security, Compliance, and Identity training and certifications PowerPoint Deck 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/mcaps-CMMC-rt-pdf10.pdf" target="_blank" title="https://cdn-dynmedia-1.microsoft.com/is/content/microsoftcorp/microsoft/final/en-us/microsoft-brand/documents/mcaps-CMMC-rt-pdf10.pdf">cdn-dynmedia-1.microsoft.com/is/content/micro…</a>
+            </span>
+            
+            <span class="portal-secondary-urls">
+                &ensp;• <a class="btn-aka.ms btn-secondary btn" href="https://aka.ms/SecurityTrainCertDeck" target="_blank">aka.ms</a>&thinsp;
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/portal-placeholder.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="7.2">❤</button>
+            Microsoft Exam Updates 
+            <span class="portal-note">Mark O'Shea Microsoft MVP</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://intunedin.net/" target="_blank" title="https://intunedin.net/">intunedin.net/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/portal-placeholder.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="7.3">❤</button>
+            John Savill's Technical Training 
+            <span class="portal-note">YouTube Exam Study</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.youtube.com/channel/UCpIn7ox7j7bH_OFj7tYouOQ" target="_blank" title="https://www.youtube.com/channel/UCpIn7ox7j7bH_OFj7tYouOQ">www.youtube.com/channel/UCpIn7ox7j7bH_OFj7tYouOQ</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="7.4">❤</button>
+            Microsoft Mechanics 
+            <span class="portal-note">Microsoft run engineering updates</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.youtube.com/@MSFTMechanics" target="_blank" title="https://www.youtube.com/@MSFTMechanics">www.youtube.com/@MSFTMechanics</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/github-mark.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="7.5">❤</button>
+            Must Learn KQL 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://github.com/rod-trent/MustLearnKQL" target="_blank" title="https://github.com/rod-trent/MustLearnKQL">github.com/rod-trent/MustLearnKQL</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="./images/github-mark.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="7.6">❤</button>
+            AKS Learning Path 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://aks-learning.github.io/" target="_blank" title="https://aks-learning.github.io/">aks-learning.github.io/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/intune/intune.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="7.7">❤</button>
+            Intune Training 
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.youtube.com/@IntuneTraining" target="_blank" title="https://www.youtube.com/@IntuneTraining">www.youtube.com/@IntuneTraining</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="7.8">❤</button>
+            Microsoft Security Community 
+            <span class="portal-note">Microsoft run security content</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.youtube.com/@MicrosoftSecurityCommunity" target="_blank" title="https://www.youtube.com/@MicrosoftSecurityCommunity">www.youtube.com/@MicrosoftSecurityCommunity</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/entra/microsoft-entra-product-family.svg" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="7.9">❤</button>
+            Entra.News 
+            <span class="portal-note">Weekly Entra Newsletter Merill Fernando</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://entra.news/" target="_blank" title="https://entra.news/">entra.news/</a>
+            </span>
+            
+        </div>
+    </div>
+    
+    
+    
+    
+    
+    
+    
+    <div class="portal">
+        <span class="portal-name">
+            <img class="portal-icon" src="https://getyako.com/ms/logos/microsoft/microsoft-logo---256x256-padded.png" alt="" loading="lazy" onerror="this.onerror=null;this.src='/images/portal-placeholder.svg';" />
+            <button type="button" class="portal-add" title="Save to favourites" data-s="training" data-g="7.10">❤</button>
+            ITOpsTalk 
+            <span class="portal-note">Microsoft run ITOPSTalk TechCommunity Blog</span>
+            
+        </span>
+        <div class="portal-details">
+            <button type="button" class="portal-copy" title="Copy link">⧉</button>
+            <span class="portal-url">
+                <a href="https://www.youtube.com/@ITOpsTalk" target="_blank" title="https://www.youtube.com/@ITOpsTalk">www.youtube.com/@ITOpsTalk</a>
+            </span>
+            
+        </div>
+    </div>
+    
+</div>
+
+
+    </div>
+</article>
+            
+            <div class="nomatches">
+    <p>
+        No matches found 😢
+    </p>
+</div>
+            
+        </section>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/anchor-js/4.1.0/anchor.min.js"
+        integrity="sha256-lZaRhKri35AyJSypXXs4o6OPFTbTmUoltBbDCbdzegg=" crossorigin="anonymous"></script>
+    <script>anchors.add();</script>
+    <script src="./assets/js/site.js?v=test"></script>
+
+</body>
+
+</html>

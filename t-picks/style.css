@@ -49,6 +49,7 @@ select.on { border-color:var(--green); color:var(--green); }
 .card[hidden] { display:none; }
 .row-label { margin:0 0 8px; color:var(--green); font-size:13px; }
 #picks { margin-bottom:8px; }
+#picks-row .card { content-visibility:visible; } /* always on screen, so measure it before the list is placed */
 #picks .row-label:last-child { margin-top:18px; }
 .card h2 { margin:0; font-size:17px; font-weight:normal; }
 .card h2 a { color:var(--green); text-decoration:none; }
